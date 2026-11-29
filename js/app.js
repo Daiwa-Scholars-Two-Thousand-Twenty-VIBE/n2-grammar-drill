@@ -8,9 +8,9 @@
   const G = window.Sync || null; // gist sync (js/sync.js). Missing means sync stays off.
   // This build. version.json on the site holds the newest; a page left open on an older build stops
   // syncing and reloads itself, so old sync code never runs against newer progress. Bump both together.
-  const APP_VERSION = "2026-11-28.2";
+  const APP_VERSION = "2026-11-29.1";
   const app = document.getElementById("app");
-  const KEYS = { state: "n2drill.state.v2", settings: "n2drill.settings.v2", sync: "n2drill.sync.v1", wk: "n2drill.wk.v1" };
+  const KEYS = { state: "n2drill.state.v2", settings: "n2drill.settings.v2", sync: "n2drill.sync.v1", wk: "n2drill.wk.v1", pack: "n2drill.pack.v1" };
   // rlFrom: the day reading and listening join Today. Before it they show as optional blocks.
   const DEFAULTS = { upto: "all", size: 20, newPerDay: 12, maxReviews: 40, timer: true, eink: false, sound: false, missPause: 1500, examDate: "", wk: 27, kNew: 10, kSize: 30, vNew: 10, vSize: 20, rlFrom: "2026-11-16", lDaily: 8 };
   // Seconds the real paper allows, roughly: 問題7 and 問題8 per item, 問題9 per passage, vocab per item,
@@ -178,6 +178,12 @@
   const isR = (q) => q.type[0] === "r"; // r10 to r14
   // Reading notes (content/notes_*.json): the lesson shown after a text's questions.
   const NOTES = D.notes || {};
+  // Final-Week Revision Pack (content/revision_pack.json): separate study area with local checklist/quiz progress.
+  const PACK = D.pack || null;
+  const packModById = new Map(((PACK && PACK.modules) || []).map((m) => [m.id, m]));
+  const packState = Object.assign({ done: {}, days: {}, checks: {}, tries: {} }, load(KEYS.pack) || {});
+  const savePack = () => save(KEYS.pack, packState);
+  const packUI = { cat: "all", selfTest: false };
   // The traps the paper builds wrong choices from: a short name, and the check that beats it.
   const TRAPS = {
     opposite: ["Opposite of the text", "Check the direction: ない, わけではない, 逆に, かえって."],
@@ -438,6 +444,20 @@
       case "video":
         html = VID[arg] ? viewVideo(arg) : viewVideos();
         break;
+      case "pack": {
+        const [, sub, sub2] = screenOf();
+        if (!PACK) {
+          tab = "home";
+          html = viewToday();
+        } else if (sub === "autopsy") {
+          html = viewPackAutopsy(sub2);
+        } else if (sub && packModById.has(sub)) {
+          html = viewPackModule(packModById.get(sub));
+        } else {
+          html = viewPack();
+        }
+        break;
+      }
       default:
         tab = "home";
         html = viewToday();
@@ -589,6 +609,24 @@
           <li>Still working through the book? Set how far you have got in <button class="linkish" data-act="nav" data-to="settings">Settings</button>.</li>
         </ul></div>`;
     const streak = dayStreak();
+    const packCard = PACK
+      ? (() => {
+          const doneMods = PACK.modules.filter((m) => packState.done[m.id]).length;
+          const totalChecks = PACK.modules.reduce((a, m) => a + m.quiz.length, 0);
+          const rightChecks = PACK.modules.reduce((a, m) => a + m.quiz.filter((q) => packState.checks[q.id] && packState.checks[q.id].ok).length, 0);
+          return `<div class="card pack-banner">
+            <div class="row">
+              <div><span class="kicker">Separate study area · Mock #3 → 6 Dec</span><h3 style="margin:2px 0 0">${esc(PACK.title)}</h3></div>
+              <span class="pack-pill${doneMods === PACK.modules.length ? " ok" : ""}">${doneMods}/${PACK.modules.length} modules</span>
+            </div>
+            <p class="muted small" style="margin:0">In-depth N3 core-engine gap lessons, all 31 Mock #3 wrong answers with Self-Test mode, reading traps, and listening note grids${rightChecks ? ` · ${rightChecks}/${totalChecks} checks right` : ""}.</p>
+            <div class="row">
+              <button class="btn primary" data-act="nav" data-to="pack">Open revision pack</button>
+              <button class="btn" data-act="nav" data-to="pack/autopsy">Mock #3 misses (31)</button>
+            </div>
+          </div>`;
+        })()
+      : "";
     return `${header()}
       <div class="card today">
         <div><span class="kicker">Today · ${esc(date)}</span><h2>${next ? `About ${left} min` : "Done for today"}</h2>
@@ -596,6 +634,7 @@
         <div class="blocks">${rows}</div>
         ${main}
       </div>
+      ${packCard}
       <p class="muted small center" style="margin:0 0 2px">${streak ? `${streak}-day streak · ` : ""}${answered} answered today</p>
       ${syncNote()}
       ${firstTime}
@@ -659,10 +698,13 @@
     const audioNote = noAudio
       ? `<p class="muted small">${LALL.length - noAudio} of ${LALL.length} listening items have their recording so far. The rest appear here as their recordings are made${lFull ? "" : ", and the timed listening section appears once a whole section has audio"}.</p>`
       : "";
+    const packRow = PACK
+      ? section("Final-Week Revision Pack", row("nav", PACK.title, `${PACK.modules.length} N3/N2 deep-dive modules + all ${PACK.autopsy.items.length} Mock #3 misses with Self-Test`, 'data-to="pack"'))
+      : "";
     return `${header()}
       <h2>Practice</h2>
       <p class="muted small">Extra drills on top of Today. As the exam gets close, do a timed section twice a week.</p>
-      <div class="list">${section("Timed exam sections", exam)}${section("Reading 読解", reading)}${section("Listening 聴解", listening + audioNote)}${section("Weak spots", weak)}${section("One question type", byType)}${section("Get ahead", ahead)}</div>
+      <div class="list">${packRow}${section("Timed exam sections", exam)}${section("Reading 読解", reading)}${section("Listening 聴解", listening + audioNote)}${section("Weak spots", weak)}${section("One question type", byType)}${section("Get ahead", ahead)}</div>
       ${tabbar("practice")}`;
   }
 
@@ -969,6 +1011,7 @@
       <h2>Library</h2>
       <p class="muted small">Look things up. Nothing here is scheduled.</p>
       <div class="list">
+        ${PACK ? row("pack", PACK.title, `Mock #3 autopsy (${PACK.autopsy.items.length} misses) + ${PACK.modules.length} N3/N2 deep-dive modules`) : ""}
         ${row("browse", "Grammar points", `${D.points.length} points: connection, register, restrictions and an example`)}
         ${row("sets", "Confusable sets", "Look-alike forms and the one-line rule for each")}
         ${row("rules", "Cheat sheets", "Locked endings, connectives, register, もの・こと・わけ")}
@@ -1057,6 +1100,282 @@
       <div class="row" style="justify-content:flex-end"><button class="linkish" data-act="close-modal">Close</button></div>
       ${tipHead(t)}${tipBody(t)}</div>`;
     document.body.appendChild(el);
+  }
+
+  // ---------- Final-Week Revision Pack (#/pack) ----------
+  function packLinkBtn(ln) {
+    const attrs = [];
+    if (ln.to) attrs.push(`data-to="${esc(ln.to)}"`);
+    if (ln.id) attrs.push(`data-id="${esc(ln.id)}"`);
+    if (ln.t) attrs.push(`data-t="${esc(ln.t)}"`);
+    return `<button class="btn" data-act="${esc(ln.act)}" ${attrs.join(" ")}>${esc(ln.label)}</button>`;
+  }
+
+  function viewPack() {
+    const P = PACK;
+    const doneMods = P.modules.filter((m) => packState.done[m.id]).length;
+    const totalChecks = P.modules.reduce((a, m) => a + m.quiz.length, 0);
+    const rightChecks = P.modules.reduce((a, m) => a + m.quiz.filter((q) => packState.checks[q.id] && packState.checks[q.id].ok).length, 0);
+    const triedAutopsy = P.autopsy.items.filter((it) => packState.tries[it.q] !== undefined).length;
+    const rightAutopsy = P.autopsy.items.filter((it) => packState.tries[it.q] === it.ans).length;
+
+    const scores = P.summary.scores
+      .map((s) => `<div class="pack-stat"><span class="k">${esc(s.label)}</span><b>${esc(s.raw)} <span class="muted small" style="font-weight:500">${esc(s.pct)}</span></b><small>${esc(s.note)}</small></div>`)
+      .join("");
+
+    const levers = P.summary.levers.map((x) => `<li>${esc(x)}</li>`).join("");
+
+    const days = P.plan
+      .map((d) => {
+        const on = !!packState.days[d.id];
+        return `<div class="pack-day${on ? " done" : ""}">
+          <button class="tick${on ? " on" : ""}" data-act="pack-day" data-id="${esc(d.id)}" aria-label="Toggle ${esc(d.day)}">${on ? "✓" : ""}</button>
+          <div>
+            <b>${esc(d.day)} · ${esc(d.focus)}</b>
+            <ul>${d.tasks.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+          </div>
+        </div>`;
+      })
+      .join("");
+
+    const modRows = P.modules
+      .map((m) => {
+        const done = !!packState.done[m.id];
+        const qRight = m.quiz.filter((q) => packState.checks[q.id] && packState.checks[q.id].ok).length;
+        const qSeen = m.quiz.filter((q) => packState.checks[q.id]).length;
+        const meta = done
+          ? `<span class="st auto" title="Done">✓</span>`
+          : qSeen
+          ? `${qRight}/${m.quiz.length}`
+          : "›";
+        const refs = m.mockRefs && m.mockRefs.length ? ` · ${m.mockRefs.join(", ")}` : "";
+        return `<button class="item two" data-act="nav" data-to="pack/${esc(m.id)}">
+          <span>
+            <span class="form">${m.num}. <span class="jp">${esc(m.jp)}</span></span>
+            <span class="sub">${esc(m.title)} · ${esc(m.tag)}${esc(refs)}</span>
+          </span>
+          <span class="meta">${meta}</span>
+        </button>`;
+      })
+      .join("");
+
+    return `${header()}${back()}
+      <span class="kicker">Separate revision area · does not alter Today's SRS</span>
+      <h2 style="margin-top:2px">${esc(P.title)}</h2>
+      <p class="muted small">${esc(P.subtitle)}</p>
+
+      <div class="card">
+        <div class="row" style="justify-content:space-between;margin-bottom:6px">
+          <h3 style="margin:0">Mock #3 Snapshot</h3>
+          <span class="pack-pill${doneMods === P.modules.length ? " ok" : ""}">${doneMods}/${P.modules.length} modules · ${rightChecks}/${totalChecks} checks</span>
+        </div>
+        <p class="muted small" style="margin:0 0 8px">${esc(P.summary.paper)}</p>
+        <div class="pack-grid">${scores}</div>
+        <h3 style="margin:10px 0 4px">How to cross 90 / 180 in 7 days</h3>
+        <ol class="tiplist small">${levers}</ol>
+      </div>
+
+      <div class="card pack-banner">
+        <div class="row">
+          <div>
+            <span class="kicker">Every question you missed on Mock #3</span>
+            <h3 style="margin:2px 0 0">Wrong-Answer Autopsy (${P.autopsy.items.length} questions)</h3>
+          </div>
+          ${triedAutopsy ? `<span class="pack-pill ok">Retried ${rightAutopsy}/${triedAutopsy}</span>` : ""}
+        </div>
+        <p class="muted small" style="margin:0">All 16 Vocab, 10 Grammar, and 5 Reading misses — exact Japanese, what you picked vs right answer, trap breakdown, and a Self-Test toggle to retry them blind.</p>
+        <div class="row">
+          <button class="btn primary" data-act="nav" data-to="pack/autopsy">Open all ${P.autopsy.items.length} misses</button>
+          <button class="btn" data-act="nav" data-to="pack/autopsy/grammar">Grammar (10)</button>
+          <button class="btn" data-act="nav" data-to="pack/autopsy/reading">Reading (5)</button>
+        </div>
+      </div>
+
+      <div class="lesson-h">Deep-Dive Teaching Modules (${P.modules.length})</div>
+      <p class="muted small" style="margin:0 0 8px">Each module teaches the rule deeply, maps it to your Mock #3 miss, and ends with an interactive exam-style check.</p>
+      <div class="list">${modRows}</div>
+
+      <div class="lesson-h" style="margin-top:18px">6-Day Countdown Plan (Mon 30 Nov → Sat 5 Dec)</div>
+      <p class="muted small" style="margin:0 0 8px">Tick off each day as you finish it. Stored locally on this device.</p>
+      ${days}`;
+  }
+
+  function viewPackModule(m) {
+    const idx = PACK.modules.findIndex((x) => x.id === m.id);
+    const prev = idx > 0 ? PACK.modules[idx - 1] : null;
+    const next = idx < PACK.modules.length - 1 ? PACK.modules[idx + 1] : null;
+    const done = !!packState.done[m.id];
+
+    const secs = m.sections
+      .map((s) => {
+        const p = s.p ? `<p>${esc(s.p)}</p>` : "";
+        const steps = s.steps ? `<ol>${s.steps.map((x) => `<li class="jp">${esc(x)}</li>`).join("")}</ol>` : "";
+        const list = s.list ? `<ul>${s.list.map((x) => `<li class="jp">${esc(x)}</li>`).join("")}</ul>` : "";
+        const tbl = s.table
+          ? `<div class="twrap"><table><thead><tr>${s.table.cols.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${s.table.rows
+              .map((r) => `<tr>${r.map((c) => `<td class="jp">${esc(c)}</td>`).join("")}</tr>`)
+              .join("")}</tbody></table></div>`
+          : "";
+        const note = s.note ? `<p class="small muted" style="margin-top:8px">${esc(s.note)}</p>` : "";
+        const callout = s.callout ? `<div class="pack-callout jp">${esc(s.callout)}</div>` : "";
+        return `<div class="card pack-sec"><h3>${esc(s.h)}</h3>${p}${steps}${tbl}${list}${note}${callout}</div>`;
+      })
+      .join("");
+
+    const links = m.links && m.links.length ? `<div class="pack-links">${m.links.map(packLinkBtn).join("")}</div>` : "";
+
+    const qSeen = m.quiz.filter((q) => packState.checks[q.id]).length;
+    const qRight = m.quiz.filter((q) => packState.checks[q.id] && packState.checks[q.id].ok).length;
+    const checks = m.quiz
+      .map((q, qi) => {
+        const rec = packState.checks[q.id];
+        const opts = q.c
+          .map((txt, i) => {
+            let cls = "pack-opt";
+            let badge = "";
+            if (rec) {
+              if (i === q.ans) {
+                cls += " right";
+                badge = `<span class="badge">✓ Correct</span>`;
+              } else if (i === rec.picked) {
+                cls += " wrong";
+                badge = `<span class="badge">✕ Your pick</span>`;
+              }
+            }
+            return `<button class="${cls}" data-act="pack-check" data-qid="${esc(q.id)}" data-i="${i}"${rec ? " disabled" : ""}><span class="n">${i + 1}</span><span>${esc(txt)}</span>${badge}</button>`;
+          })
+          .join("");
+        const fb = rec
+          ? `<div class="pack-fb">
+              <p class="small muted">${esc(q.en)}</p>
+              <p class="tell">${rec.ok ? "✓ " : "✕ "}${esc(q.tell)}</p>
+              <ul>${q.why.map((w, i) => `<li><b>${i + 1}.</b> ${esc(w)}</li>`).join("")}</ul>
+            </div>`
+          : "";
+        return `<div class="pack-q">
+          <div class="kicker">Check ${qi + 1} of ${m.quiz.length}</div>
+          <div class="prompt jp">${esc(q.s)}</div>
+          <div class="pack-choices">${opts}</div>
+          ${fb}
+        </div>`;
+      })
+      .join("");
+
+    const refs = m.mockRefs && m.mockRefs.length ? ` · Mock #3: ${m.mockRefs.join(", ")}` : "";
+
+    return `${header()}${back("pack", "Revision Pack")}
+      <span class="kicker">Module ${m.num} of ${PACK.modules.length} · ${esc(m.tag)}${esc(refs)}</span>
+      <h2 style="margin:2px 0 4px"><span class="jp">${esc(m.jp)}</span> · ${esc(m.title)}</h2>
+      <div class="pack-why jp"><b>Why this matters from Mock #3:</b> ${esc(m.why)}</div>
+      ${links}
+      ${secs}
+      <div class="row" style="justify-content:space-between;margin:18px 0 8px">
+        <h3 style="margin:0">Check Yourself (${qRight}/${m.quiz.length} right${qSeen ? `, ${qSeen} tried` : ""})</h3>
+        ${qSeen ? `<button class="linkish small" data-act="pack-check-reset" data-id="${esc(m.id)}">Reset checks</button>` : ""}
+      </div>
+      ${checks}
+      <div class="card">
+        <div class="row">
+          <button class="btn ${done ? "" : "primary"} wide" data-act="pack-done" data-id="${esc(m.id)}">${done ? "✓ Completed (tap to unmark)" : "Mark Module " + m.num + " Complete"}</button>
+        </div>
+        <div class="row" style="margin-top:10px">
+          ${prev ? `<button class="btn" data-act="nav" data-to="pack/${esc(prev.id)}">← Module ${prev.num}</button>` : `<button class="btn" data-act="nav" data-to="pack">← Pack Hub</button>`}
+          ${next ? `<button class="btn" data-act="nav" data-to="pack/${esc(next.id)}">Module ${next.num} →</button>` : `<button class="btn" data-act="nav" data-to="pack/autopsy">Mock #3 Autopsy →</button>`}
+        </div>
+      </div>`;
+  }
+
+  function viewPackAutopsy(catArg) {
+    const A = PACK.autopsy;
+    const cat = ["all", "vocab", "grammar", "reading"].includes(catArg) ? catArg : "all";
+    packUI.cat = cat;
+    const counts = {
+      all: A.items.length,
+      vocab: A.items.filter((x) => x.cat === "vocab").length,
+      grammar: A.items.filter((x) => x.cat === "grammar").length,
+      reading: A.items.filter((x) => x.cat === "reading").length,
+    };
+    const list = cat === "all" ? A.items : A.items.filter((x) => x.cat === cat);
+    const tabs = [
+      ["all", `All (${counts.all})`],
+      ["grammar", `Grammar (${counts.grammar})`],
+      ["reading", `Reading (${counts.reading})`],
+      ["vocab", `Vocab (${counts.vocab})`],
+    ]
+      .map(([k, lab]) => `<button class="${cat === k ? "on" : ""}" data-act="pack-autopsy-cat" data-cat="${k}">${lab}</button>`)
+      .join("");
+
+    const tried = list.filter((it) => packState.tries[it.q] !== undefined).length;
+    const right = list.filter((it) => packState.tries[it.q] === it.ans).length;
+
+    const cards = list
+      .map((it) => {
+        const mod = packModById.get(it.moduleId);
+        const myTry = packState.tries[it.q];
+        const revealed = !packUI.selfTest || myTry !== undefined;
+
+        const opts = it.c
+          .map((txt, i) => {
+            let cls = "pack-opt";
+            let badge = "";
+            if (revealed) {
+              if (i === it.ans) {
+                cls += " right";
+                badge = `<span class="badge">✓ Answer</span>`;
+              } else if (packUI.selfTest && myTry === i) {
+                cls += " wrong";
+                badge = `<span class="badge">✕ Retry pick</span>`;
+              } else if (i === it.picked) {
+                cls += " wrong";
+                badge = `<span class="badge">✕ Mock #3 pick</span>`;
+              }
+            }
+            const tag = packUI.selfTest && !revealed ? `data-act="pack-autopsy-try" data-q="${it.q}" data-i="${i}"` : "disabled";
+            return `<button class="${cls}" ${tag}><span class="n">${i + 1}</span><span>${esc(txt)}</span>${badge}</button>`;
+          })
+          .join("");
+
+        const statusPill = packUI.selfTest && myTry !== undefined
+          ? `<span class="pack-pill ${myTry === it.ans ? "ok" : "bad"}">${myTry === it.ans ? "✓ Fixed on retry" : "✕ Missed again"}</span>`
+          : `<span class="pack-pill bad">Picked ${it.picked + 1} · Ans ${it.ans + 1}</span>`;
+
+        const fb = revealed
+          ? `<div class="pack-fb">
+              <p><span class="traptag">${esc(it.trap)}</span></p>
+              <p><b>Why #${it.picked + 1} failed:</b> ${esc(it.whyWrong)}</p>
+              <p><b>Why #${it.ans + 1} works:</b> ${esc(it.whyRight)}</p>
+              <p><b>How to approach:</b> ${esc(it.approach)}</p>
+              ${mod ? `<p style="margin-top:4px"><button class="linkish small" data-act="nav" data-to="pack/${esc(mod.id)}">Study Module ${mod.num}: ${esc(mod.title)} →</button></p>` : ""}
+            </div>`
+          : `<p class="muted small" style="margin:0">Tap a choice above to test yourself before seeing your Mock #3 pick and explanation.</p>`;
+
+        return `<div class="pack-q">
+          <div class="row" style="justify-content:space-between;margin-bottom:4px">
+            <span class="kicker">Q${it.q} · ${esc(it.part)}</span>
+            ${revealed ? statusPill : `<span class="pack-pill">Self-test</span>`}
+          </div>
+          ${it.excerpt ? `<div class="excerpt jp">${esc(it.excerpt)}</div>` : ""}
+          <div class="prompt jp">${esc(it.prompt)}</div>
+          <div class="pack-choices">${opts}</div>
+          ${fb}
+        </div>`;
+      })
+      .join("");
+
+    const notes = A.notes && A.notes.length
+      ? `<div class="card"><h3 style="margin:0 0 6px">Two important paper notes</h3><ul class="tiplist small">${A.notes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`
+      : "";
+
+    return `${header()}${back("pack", "Revision Pack")}
+      <h2>${esc(A.title)}</h2>
+      <p class="muted small">${esc(A.intro)}</p>
+      <div class="row" style="margin-bottom:10px">
+        <button class="btn ${packUI.selfTest ? "primary" : ""}" data-act="pack-autopsy-mode">${packUI.selfTest ? "Self-Test Mode: ON (tap to show all)" : "Turn on Self-Test Mode (hide answers)"}</button>
+        ${tried ? `<button class="linkish small" data-act="pack-autopsy-reset">Reset retries (${right}/${tried} right)</button>` : ""}
+      </div>
+      <div class="tabs">${tabs}</div>
+      ${notes}
+      ${cards}`;
   }
 
   // ---------- lesson videos (第2部 and 第3部) ----------
@@ -3497,6 +3816,53 @@
         return clearWkToken();
       case "wk-reload":
         return loadRadicals(true);
+      case "pack-day": {
+        packState.days[a.id] = !packState.days[a.id];
+        savePack();
+        return render(true);
+      }
+      case "pack-done": {
+        packState.done[a.id] = !packState.done[a.id];
+        savePack();
+        return render(true);
+      }
+      case "pack-check": {
+        const q = PACK && PACK.modules.flatMap((m) => m.quiz).find((x) => x.id === a.qid);
+        if (!q || packState.checks[q.id]) return;
+        const picked = Number(a.i);
+        packState.checks[q.id] = { picked, ok: picked === q.ans };
+        savePack();
+        return render(true);
+      }
+      case "pack-check-reset": {
+        const mod = packModById.get(a.id);
+        if (mod) {
+          for (const q of mod.quiz) delete packState.checks[q.id];
+          savePack();
+          return render(true);
+        }
+        return;
+      }
+      case "pack-autopsy-cat": {
+        packUI.cat = a.cat;
+        return nav(a.cat === "all" ? "pack/autopsy" : `pack/autopsy/${a.cat}`);
+      }
+      case "pack-autopsy-mode": {
+        packUI.selfTest = !packUI.selfTest;
+        return render();
+      }
+      case "pack-autopsy-try": {
+        const qn = Number(a.q);
+        if (packState.tries[qn] !== undefined) return;
+        packState.tries[qn] = Number(a.i);
+        savePack();
+        return render(true);
+      }
+      case "pack-autopsy-reset": {
+        packState.tries = {};
+        savePack();
+        return render(true);
+      }
     }
   });
 

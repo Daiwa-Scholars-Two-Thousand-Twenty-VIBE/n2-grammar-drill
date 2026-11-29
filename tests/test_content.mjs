@@ -189,3 +189,42 @@ test("lesson videos belong to 第2部 or 第3部 points, and each has its file a
     assert.ok(v.mb < 20, `${id} is ${v.mb} MB: too big to stream on a phone`);
   }
 });
+
+test("revision pack validates: modules, checks, links and autopsy items", () => {
+  const packFile = path.join(CONTENT, "revision_pack.json");
+  assert.ok(fs.existsSync(packFile), "content/revision_pack.json exists");
+  const pack = readJSON(packFile);
+  assert.ok(Array.isArray(pack.modules) && pack.modules.length >= 6, "has teaching modules");
+  const modIds = new Set(pack.modules.map((m) => m.id));
+  assert.equal(modIds.size, pack.modules.length, "module ids are unique");
+  const checkIds = new Set();
+  for (const m of pack.modules) {
+    assert.ok(m.title && m.jp && m.why, `${m.id}: needs title, jp and why`);
+    assert.ok(Array.isArray(m.sections) && m.sections.length >= 2, `${m.id}: needs sections`);
+    assert.ok(Array.isArray(m.quiz) && m.quiz.length >= 4, `${m.id}: needs 4+ check questions`);
+    for (const q of m.quiz) {
+      assert.ok(!checkIds.has(q.id), `duplicate check id ${q.id}`);
+      checkIds.add(q.id);
+      assert.equal(q.c.length, 4, `${q.id}: needs 4 choices`);
+      assert.equal(q.why.length, 4, `${q.id}: needs 4 why notes`);
+      assert.ok(q.ans >= 0 && q.ans < 4, `${q.id}: valid answer index`);
+      assert.ok(q.s && q.tell, `${q.id}: needs sentence and tell`);
+    }
+    for (const ln of m.links || []) {
+      if (ln.act === "point-drill") assert.ok(catalog.pointIds.has(ln.id), `${m.id}: unknown point-drill ${ln.id}`);
+    }
+  }
+  const items = (pack.autopsy && pack.autopsy.items) || [];
+  assert.ok(items.length >= 25, "autopsy has wrong answers");
+  const qs = new Set();
+  for (const it of items) {
+    assert.ok(!qs.has(it.q), `duplicate autopsy Q${it.q}`);
+    qs.add(it.q);
+    assert.ok(["vocab", "grammar", "reading"].includes(it.cat), `Q${it.q}: valid category`);
+    assert.ok(modIds.has(it.moduleId), `Q${it.q}: unknown moduleId ${it.moduleId}`);
+    assert.equal(it.c.length, 4, `Q${it.q}: needs 4 choices`);
+    assert.ok(it.picked >= 0 && it.picked < 4 && it.ans >= 0 && it.ans < 4, `Q${it.q}: valid picked/ans`);
+    assert.notEqual(it.picked, it.ans, `Q${it.q}: picked must differ from ans`);
+    assert.ok(it.prompt && it.whyWrong && it.whyRight && it.approach, `Q${it.q}: full explanation`);
+  }
+});

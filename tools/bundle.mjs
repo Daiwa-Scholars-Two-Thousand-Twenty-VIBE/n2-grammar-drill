@@ -88,6 +88,8 @@ for (const file of noteFiles()) {
 }
 const tipsFile = path.join(CONTENT, "read_tips.json");
 const tips = fs.existsSync(tipsFile) ? readJSON(tipsFile) : null;
+const packFile = path.join(CONTENT, "revision_pack.json");
+const pack = fs.existsSync(packFile) ? readJSON(packFile) : null;
 
 // The same sentence must not appear twice anywhere (web or deck).
 const norm = (s) => s.replace(/[\s（）()「」『』、。・]/g, "");
@@ -134,6 +136,7 @@ const data = {
   videos,
   tips,
   notes,
+  pack,
 };
 const json = JSON.stringify(data);
 const version = crypto.createHash("sha1").update(json).digest("hex").slice(0, 8);

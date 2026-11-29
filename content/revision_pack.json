@@ -1,0 +1,1704 @@
+{
+  "title": "Final-Week Revision Pack",
+  "subtitle": "Mock #3 Autopsy & N3/N2 Gap Repair · 29 Nov → 6 Dec 2026",
+  "summary": {
+    "date": "2026-11-29",
+    "exam": "2026-12-06",
+    "paper": "Official 2018-07 N2 (+ 2016-12 問題8) & Bunpro Listening Test 2",
+    "scores": [
+      { "label": "文字・語彙", "raw": "16 / 32", "pct": "50%", "note": "問題1–3 = 13/15 (87%) · 問題4–6 = 3/17" },
+      { "label": "文法", "raw": "12 / 22", "pct": "55%", "note": "問題8–9 = 8/10 · 問題7 = 4/12 (6/8 N3 gaps)" },
+      { "label": "言語知識 計", "raw": "28 / 54", "pct": "~31 / 60", "note": "Up from 21/54 in Sep · clears 19 cutoff" },
+      { "label": "読解", "raw": "8 / 21", "pct": "~23 / 60", "note": "5/10 read (50%) · 3/11 timed-out guesses" },
+      { "label": "聴解 (Bunpro)", "raw": "16 / 31", "pct": "~31 / 60", "note": "問題2+4 = 13/17 · 問題1+5 = 1/9" },
+      { "label": "Rough Total", "raw": "~85 / 180", "pct": "Pass = 90", "note": "All 3 cutoffs cleared · +5 pts needed" }
+    ],
+    "levers": [
+      "Reclaim 20 lost minutes by enforcing the hard minute-15 (Vocab) and minute-35 (Reading) walls → +6 to +9 scaled points in Reading alone.",
+      "Patch the 4 N3 core-engine switches that caused 6 of 8 問題7 misses (causative-passive, 自他動詞, keigo direction, 〜たがる / soft proposals) → +3 to +5 raw points in Grammar.",
+      "Spot the 5 JLPT reading traps that caused all 5 attempted Reading misses (footnotes, buzzword copies, swapped A/B contrast, rejected もちろん, flipped cause/effect) + upgrade listening notes from linear transcript to cross-off/grid."
+    ]
+  },
+  "plan": [
+    {
+      "id": "d1",
+      "day": "Mon 30 Nov",
+      "focus": "Voice & Transitivity (Modules 1–2)",
+      "tasks": [
+        "Work through Module 1 (Passive / Causative / Causative-Passive) & pass all 6 checks",
+        "Work through Module 2 (自他動詞 & Result States) & pass all 6 checks",
+        "Review Grammar Autopsy Q41 & Q43, then do Today's grammar + kanji reviews"
+      ]
+    },
+    {
+      "id": "d2",
+      "day": "Tue 1 Dec",
+      "focus": "Keigo, Perspective & Proposals (Modules 3–4)",
+      "tasks": [
+        "Work through Module 3 (Keigo Direction & Business Phrases) & pass all 6 checks",
+        "Work through Module 4 (Desire 〜たがる & Soft Proposals) & pass all 6 checks",
+        "Review Grammar Autopsy Q37, Q39, Q44 + 2 timed Reading Coach texts"
+      ]
+    },
+    {
+      "id": "d3",
+      "day": "Wed 2 Dec",
+      "focus": "Connectors, N2 Traps & Reading Traps (Modules 5–6)",
+      "tasks": [
+        "Work through Module 5 (というだけで・わけにはいかない・Adverbs・問題8/9)",
+        "Work through Module 6 (Reading Traps & 5-Step Survival Protocol)",
+        "Review all 5 Reading Autopsy misses (Q56, 57, 59, 60, 62) + 2–3 timed Reading Coach texts"
+      ]
+    },
+    {
+      "id": "d4",
+      "day": "Thu 3 Dec",
+      "focus": "Vocab Triage & Listening Note Grids (Modules 7–8)",
+      "tasks": [
+        "Work through Module 7 (Vocab Triage & 問題6 Rules) & scan Vocab Autopsy (16 misses)",
+        "Work through Module 8 (Hard-Wall Clock & Listening Cross-Off/Grid Notes)",
+        "Drill 5× 聴解 問題1 and 2× 問題5 in the app using the exact cross-off and 4-row grid"
+      ]
+    },
+    {
+      "id": "d5",
+      "day": "Fri 4 Dec",
+      "focus": "Full Speed Rehearsal (No New Material)",
+      "tasks": [
+        "Run Autopsy Self-Test Mode (hide answers) on all 10 Grammar + 5 Reading misses — aim for 14/15+",
+        "Do 1 timed Grammar mock (15m) + 1 half Reading section (25m) enforcing hard stops",
+        "Drill 10× 聴解 問題1/5 with structured notes"
+      ]
+    },
+    {
+      "id": "d6",
+      "day": "Sat 5 Dec",
+      "focus": "Light Polish & Exam-Day Lock-In",
+      "tasks": [
+        "Re-read the Module 8 hard-wall clock table and the 5 Reading Trap checks (10 min)",
+        "Re-test any check questions you missed across Modules 1–8",
+        "Pack pencils, eraser, watch, exam voucher. Sleep early — zero cramming after dinner."
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "m1-voice",
+      "num": 1,
+      "jp": "受身・使役・使役受身",
+      "title": "Passive, Causative & Causative-Passive",
+      "tag": "N3 Core-Engine Gap",
+      "mockRefs": ["Q43"],
+      "why": "On Q43 (新入社員は、まず電話の応対の練習を2週間 ___), you picked active causative させているところだ instead of causative-passive させられるそうだ. Whenever a sentence tests voice, check who sits before は/が first — that alone eliminates 2–3 choices in 3 seconds.",
+      "links": [
+        { "label": "Watch Lesson Video: 受身・使役・使役受身", "act": "nav", "to": "video/P3-6" },
+        { "label": "Drill P3-6 in the main bank", "act": "point-drill", "id": "P3-6" }
+      ],
+      "sections": [
+        {
+          "h": "The 5-Second Exam Decision Tree",
+          "p": "Never translate the whole sentence first. Find the subject (marked by は or が) and ask two yes/no questions:",
+          "steps": [
+            "1. Is the subject DOING the action, or HAVING it done to them? If the action happens TO the subject (e.g. 新入社員 is being trained, 私は足を踏まれた), active forms (する / させる / させている) are dead.",
+            "2. Is someone MAKING/LETTING the subject perform an action (often with an object marked を)? Subject = forced doer + を object → CAUSATIVE-PASSIVE (させられる / される). Subject = direct recipient with no separate task → plain PASSIVE (られる).",
+            "3. Check tense & aspect at the very end: そうだ (hearsay: 'I hear that…' for a general company policy like X社に入社すると…) vs ているところだ ('right in the middle of doing it right now' — impossible for a general rule!) vs たままだ ('left unchanged in that state')."
+          ]
+        },
+        {
+          "h": "The Four Voice Blueprints (Memorise the Particle Slots)",
+          "table": {
+            "cols": ["Voice", "Particle Blueprint", "Meaning", "Example"],
+            "rows": [
+              ["Active", "Doer は Obj を V", "Doer does V", "上司は新入社員に練習をさせる (causative)"],
+              ["Passive (受身)", "Receiver は Doer に V-(ら)れる", "Receiver is V-ed (often annoyed)", "満員電車で隣の人に足を踏まれた"],
+              ["Causative (使役)", "Boss は Doer に Obj を V-(さ)せる", "Boss makes/lets Doer do Obj", "部長は部下に資料を作らせた"],
+              ["Causative-Passive (使役受身)", "Doer は (Boss に) Obj を V-(さ)せられる", "Doer is MADE to do Obj", "新入社員は電話の練習を2週間させられる"]
+            ]
+          },
+          "note": "Notice Q43's fingerprint: [Doer = 新入社員] は [Obj = 練習] を [V = させられる]. If the subject were X社は (the company), active させる would fit. Because the subject is 新入社員は, it MUST be causative-passive."
+        },
+        {
+          "h": "Conjugation Cheat Sheet (Including the Shortened 〜される Trap)",
+          "table": {
+            "cols": ["Verb Group", "Causative", "Causative-Passive (Full)", "Shortened (Common on JLPT!)"],
+            "rows": [
+              ["Group 1 (書く・待つ・飲む・運ぶ)", "書かせる・待たせる・飲ませる", "書かせられる・待たせられる・飲ませられる", "書かされる・待たされる・飲まされる"],
+              ["Group 1 ending in す (話す・渡す・出す)", "話させる・渡させる", "話させられる・渡させられる", "NEVER shortens! (No 話さされる)"],
+              ["Group 2 (食べる・見る・辞める)", "食べさせる・見させる", "食べさせられる・見させられる", "Does NOT shorten"],
+              ["Irregular: する", "させる", "させられる", "Does NOT shorten"],
+              ["Irregular: 来る (くる)", "来させる (こさせる)", "来させられる (こさせられる)", "Does NOT shorten"]
+            ]
+          },
+          "callout": "JLPT favorite trap: Group 1 verbs like 待つ → 待たされる ('be made to wait'), 買う → 買わされる ('be forced to buy'), 行く → 行かされる ('be made to go'). Don't confuse 待たされる (causative-passive) with 待たせる (causative) or 待たれる (passive: 'be awaited')."
+        },
+        {
+          "h": "Two Extra N2 Voice Patterns Worth Knowing",
+          "list": [
+            "Adversity / Indirect Passive (迷惑の受身): Even intransitive verbs become passive when someone else's action inconveniences you — 雨に降られた ('got rained on'), 隣の人にタバコを吸われた ('had the person next to me smoke'), 父に死なれた ('my father passed away on me').",
+            "〜させていただく (Humble permission): Causative + いただく = 'humbly receive permission to do'. Always MY action, polite/business register — 明日休ませていただきたいのですが ('I'd like to ask permission to take tomorrow off'). NEVER use for someone else's action."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m1q1",
+          "s": "子どものころ、母に毎日ピアノを1時間（　　）。",
+          "en": "When I was a child, my mother made me practice the piano for an hour every day.",
+          "c": ["練習させられた", "練習させた", "練習された", "練習させている"],
+          "ans": 0,
+          "tell": "Subject = (私は), agent = 母に, object = ピアノを → I was MADE to practice → causative-passive 練習させられた.",
+          "why": [
+            "Correct: I (implicit subject) was made by my mother (母に) to practice (練習させられた).",
+            "練習させた means 'I made someone else practice' — backwards with 母に.",
+            "Plain passive 練習された would mean 'someone practiced (on/against me)', not that I did the practicing.",
+            "Present progressive させている clashes with 子どものころ (past) and flips the direction."
+          ]
+        },
+        {
+          "id": "m1q2",
+          "s": "病院がすごく混んでいて、受付で2時間も（　　）。",
+          "en": "The hospital was super crowded, and I was kept waiting for two whole hours at reception.",
+          "c": ["待たせた", "待たされた", "待っていた", "待たれている"],
+          "ans": 1,
+          "tell": "Shortened Group 1 causative-passive: 待つ → 待たされる ('be made to wait').",
+          "why": [
+            "待たせた means 'I made someone else wait'.",
+            "Correct: 待たされた (shortened from 待たせられた) = 'was made to wait', natural with 2時間も.",
+            "待っていた is neutral ('I waited'), missing the forced/annoyed nuance of 混んでいて…2時間も.",
+            "待たれている is plain passive ('is being awaited by people')."
+          ]
+        },
+        {
+          "id": "m1q3",
+          "s": "この会社では、入社して最初の1か月間、全員が工場で作業を（　　）。",
+          "en": "At this company, I hear that for the first month after joining, everyone is made to do factory work.",
+          "c": ["しているところだ", "させるそうだ", "させられるそうだ", "させられたままだ"],
+          "ans": 2,
+          "tell": "Just like Q43: 全員が (doer subject) + 作業を → causative-passive させられる + hearsay そうだ.",
+          "why": [
+            "ているところだ means 'right in the middle of doing it at this instant' — incompatible with a general company policy.",
+            "させるそうだ means 'everyone makes someone else do factory work'.",
+            "Correct: Everyone (全員が) is made to do the work (させられる) + そうだ ('I hear').",
+            "たままだ means 'left untouched in that state' — nonsensical for a 1-month training period."
+          ]
+        },
+        {
+          "id": "m1q4",
+          "s": "駅へ向かう途中で急に雨に（　　）、服がびしょぬれになった。",
+          "en": "On the way to the station I suddenly got rained on, and my clothes were soaked.",
+          "c": ["降って", "降らせて", "降られて", "降らされて"],
+          "ans": 2,
+          "tell": "雨に + [affecting ME negatively] → adversity passive 降られて.",
+          "why": [
+            "雨に降って is ungrammatical: rain as subject takes が (雨が降って), never に.",
+            "降らせて means 'made it rain'.",
+            "Correct: Adversity passive 雨に降られて ('got caught in the rain').",
+            "降らされて would mean 'was forced to fall (as rain)'."
+          ]
+        },
+        {
+          "id": "m1q5",
+          "s": "明日の会議ですが、少し体調が悪いので、オンラインで参加（　　）でしょうか。",
+          "en": "Regarding tomorrow's meeting, I'm feeling a bit unwell, so might I be allowed to join online?",
+          "c": ["されてもよろしい", "させていただける", "なさっていただける", "させられる"],
+          "ans": 1,
+          "tell": "Asking humble permission for MY action → 〜させていただけるでしょうか.",
+          "why": [
+            "されても is respectful/passive, wrong for your own action.",
+            "Correct: Causative + いただける = 'could you let me participate (online)?'.",
+            "なさる is respectful (for the listener's action), so it cannot pair with いただく for your own action.",
+            "させられる means 'will I be forced to participate?'."
+          ]
+        },
+        {
+          "id": "m1q6",
+          "s": "面接官は応募者一人一人に、学生時代に力を入れたことを（　　）。",
+          "en": "The interviewer had each applicant talk about what they put effort into during their student days.",
+          "c": ["話させた", "話させられた", "話された", "話さされた"],
+          "ans": 0,
+          "tell": "Subject = 面接官は (the boss/interviewer) + 応募者に → ACTIVE causative 話させた!",
+          "why": [
+            "Correct: 面接官は is the one causing 応募者に to speak → active causative 話させた.",
+            "話させられた would mean the interviewer was forced to speak by the applicants.",
+            "話された is plain passive ('was spoken to/by').",
+            "話さされた is not even a valid conjugation (verbs ending in す never shorten)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2-trans",
+      "num": 2,
+      "jp": "自動詞・他動詞と状態",
+      "title": "Transitive vs. Intransitive & Result States",
+      "tag": "N3 Core-Engine Gap",
+      "mockRefs": ["Q41"],
+      "why": "On Q41 (お客様には疲れた顔を ___), you picked 見えないもの (intransitive) instead of 見せないように (transitive + instruction). The single particle を before the blank instantly killed both 見えない choices.",
+      "links": [
+        { "label": "Watch Lesson Video: 自動詞・他動詞", "act": "nav", "to": "video/P3-4" },
+        { "label": "Drill P3-4 in the main bank", "act": "point-drill", "id": "P3-4" }
+      ],
+      "sections": [
+        {
+          "h": "Rule 1: The Particle Instant-Filter (を vs が)",
+          "p": "Before reading the meaning of the sentence, glance one word to the left of the blank:",
+          "steps": [
+            "Noun + を + [blank] → You almost certainly need a TRANSITIVE verb (他動詞): 顔を見せる, 窓を開ける, 予定を変える, 準備をしておく.",
+            "Noun + が + [blank] → Check for an INTRANSITIVE verb (自動詞: 顔が見える, 窓が開く, 予定が変わる) OR a passive/potential/てある form (窓が開けてある, 準備がしてある).",
+            "Watch out for 見える / 聞こえる: these are spontaneous perception verbs ('comes into view / is audible') and ALWAYS take が, never を! You show a tired face (疲れた顔を見せる), never 'a tired face is visible (を)'."
+          ]
+        },
+        {
+          "h": "The 16 Highest-Frequency JLPT Pairs",
+          "table": {
+            "cols": ["Intransitive (〜が)", "Transitive (〜を)", "Meaning", "Memory Cue"],
+            "rows": [
+              ["見える (みえる)", "見せる (みせる)", "be visible / show", "せる = make someone see"],
+              ["聞こえる (きこえる)", "聞かせる (きかせる)", "be audible / let hear", "せる = make someone hear"],
+              ["決まる (きまる)", "決める (きめる)", "be decided / decide", "-aru = auto, -eru = agent"],
+              ["始まる (はじまる)", "始める (はじめる)", "begin / start sth", "-aru = auto, -eru = agent"],
+              ["変わる (かわる)", "変える (かえる)", "change / alter sth", "-aru = auto, -eru = agent"],
+              ["集まる (あつまる)", "集める (あつめる)", "gather / collect sth", "-aru = auto, -eru = agent"],
+              ["止まる (とまる)", "止める (とめる)", "stop / stop sth", "-aru = auto, -eru = agent"],
+              ["増える (ふえる)", "増やす (ふやす)", "increase / increase sth", "-su is ALWAYS transitive"],
+              ["減る (へる)", "減らす (へらす)", "decrease / reduce sth", "-su is ALWAYS transitive"],
+              ["落ちる (おちる)", "落とす (おとす)", "fall / drop sth", "-su is ALWAYS transitive"],
+              ["直る (なおる)", "直す (なおす)", "be fixed / fix sth", "-su is ALWAYS transitive"],
+              ["壊れる (こわれる)", "壊す (こわす)", "break / break sth", "-su is ALWAYS transitive"],
+              ["消える (きえる)", "消す (けす)", "go out / turn off sth", "-su is ALWAYS transitive"],
+              ["開く (あく)", "開ける (あける)", "open / open sth", "窓が開く vs 窓を開ける"],
+              ["閉まる (しまる)", "閉める (しめる)", "close / close sth", "-aru = auto, -eru = agent"],
+              ["伝わる (つたわる)", "伝える (つたえる)", "be conveyed / convey", "-aru = auto, -eru = agent"]
+            ]
+          },
+          "callout": "Two golden morphology shortcuts: (1) Any pair member ending in 〜す (壊す・増やす・落とす・直す・消す・出す) is ALWAYS transitive (を). (2) Any pair member ending in 〜ある (決まる・始まる・変わる・集まる・閉まる・伝わる) is ALWAYS intransitive (が)."
+        },
+        {
+          "h": "Rule 2: 〜ている vs 〜てある vs 〜ておく (Also Tested on Q42!)",
+          "table": {
+            "cols": ["Pattern", "Verb Type", "Meaning", "Example"],
+            "rows": [
+              ["自動詞 + ている", "Intransitive", "Current state (neutral observation)", "窓が開いている (The window is open)"],
+              ["他動詞 + てある", "Transitive", "Deliberately done by someone, state remains", "窓が開けてある (Someone opened the window on purpose)"],
+              ["他動詞 + ておく", "Transitive", "Do in advance for a future purpose", "寝る前に明日の準備をしておきなさい (Q42!)"]
+            ]
+          },
+          "note": "Notice Q42 from Mock #3: 母「寝る前に必ず明日の準備を（しておきなさいよ）。」たかし「大丈夫、もう終わってるよ。」— ておく = do ahead of time; てある = already prepared and sitting there."
+        },
+        {
+          "h": "Rule 3: 〜ないように (Soft Instruction — Why Q41 Was #3)",
+          "list": [
+            "V-るように / V-ないように at the end of a quoted sentence = polite instruction/reminder (short for 〜ようにしてください / 気をつけてください): 「疲れた顔を見せないように。」('Make sure not to show a tired face.'), 「忘れ物をしないように。」('Don't forget anything.').",
+            "Why Q41 choice 1 (見せないために) failed: ために marks purpose ('in order not to…'), which needs a main action after it — it CANNOT end a spoken reminder.",
+            "Why Q41 choice 4 (見えないもの) failed: both wrong transitivity (見える takes が, not を) AND 〜もの at the end means 'one shouldn't' only with 〜ものではない, not bare 〜ないもの."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m2q1",
+          "s": "部長から「会議に遅れない（　　）。」と注意された。",
+          "en": "The manager warned me, 'Make sure you aren't late for the meeting.'",
+          "c": ["ために", "ように", "もの", "ことだ"],
+          "ans": 1,
+          "tell": "Quoted reminder/warning ending in a period → 〜ように (short for 〜ようにしてください).",
+          "why": [
+            "ために states a purpose and needs a main verb after it; it never ends a warning.",
+            "Correct: 遅れないように = 'make sure not to be late' (exact grammar of Q41!).",
+            "もの alone does not form a command (you would need ものではない for a general moral).",
+            "ことだ gives general advice ('the key is to…'), unnatural as a direct quote with 注意された."
+          ]
+        },
+        {
+          "id": "m2q2",
+          "s": "発表のときは、後ろの席の人にもはっきり声が（　　）大きく話してください。",
+          "en": "During your presentation, speak loudly so your voice can be clearly heard even by people in the back seats.",
+          "c": ["聞かせるように", "聞こえるように", "聞かせるために", "聞こえるために"],
+          "ans": 1,
+          "tell": "声が (particle が!) → intransitive 聞こえる + non-volitional goal → ように (never ために!).",
+          "why": [
+            "聞かせる is transitive and requires 声を, not 声が.",
+            "Correct: 声が聞こえる (intransitive) + ように (so that [non-volitional result] happens).",
+            "Wrong verb (聞かせる needs を) and wrong pairing.",
+            "ために cannot follow non-volitional verbs like 聞こえる / 見える / わかる — always use ように."
+          ]
+        },
+        {
+          "id": "m2q3",
+          "s": "明日の会議で使う資料は、もう机の上に（　　）ありますよ。",
+          "en": "The handouts for tomorrow's meeting are already laid out on the desk.",
+          "c": ["並んで", "並べて", "並ぶ", "並べる"],
+          "ans": 1,
+          "tell": "〜てある ONLY attaches to TRANSITIVE verbs (並べる → 並べてある).",
+          "why": [
+            "並ぶ is intransitive, so it takes ている (並んでいる), never てある.",
+            "Correct: Transitive 並べる + てある = intentionally arranged and sitting there ready.",
+            "Plain dictionary form cannot precede あります.",
+            "Plain dictionary form cannot precede あります."
+          ]
+        },
+        {
+          "id": "m2q4",
+          "s": "どんなにつらくても、子どもの前では弱いところを（　　）と決めている。",
+          "en": "No matter how hard things get, I've decided not to show my weak side in front of my kids.",
+          "c": ["見えないようにしよう", "見せないようにしよう", "見えまい", "見せないためにしよう"],
+          "ans": 1,
+          "tell": "弱いところを (を!) → transitive 見せる! Plus 〜ないようにする = make an effort not to.",
+          "why": [
+            "見える is intransitive — cannot follow 弱いところを.",
+            "Correct: Transitive 見せる + ないようにしよう ('try not to show').",
+            "見える cannot take を.",
+            "ためにしよう is not a valid Japanese structure; it's always ようにする."
+          ]
+        },
+        {
+          "id": "m2q5",
+          "s": "さっきまで雨が降っていたのに、いつのまにか雲が（　　）晴れてきた。",
+          "en": "It was raining just a moment ago, yet before I knew it the clouds vanished and it cleared up.",
+          "c": ["消して", "消えて", "消されて", "消させて"],
+          "ans": 1,
+          "tell": "雲が (が + natural phenomenon, no human agent) → intransitive 消えて.",
+          "why": [
+            "消す (-su!) is transitive ('extinguish/erase sth') and needs を.",
+            "Correct: 雲が消える (intransitive) = clouds disappear on their own.",
+            "Passive 消されて implies someone deliberately erased the clouds.",
+            "Causative 消させて means someone made someone else erase them."
+          ]
+        },
+        {
+          "id": "m2q6",
+          "s": "来週引っ越しをするので、今のうちにいらない物を（　　）。",
+          "en": "I'm moving next week, so I'll sort out the things I don't need while I have time.",
+          "c": ["片づけておこう", "片づいておこう", "片づけてある", "片づいている"],
+          "ans": 0,
+          "tell": "物を (を → transitive 片づける) + 今のうちに (in advance for next week) → 〜ておこう.",
+          "why": [
+            "Correct: Transitive 片づける + ておこう ('do in advance').",
+            "片づく is intransitive — cannot take 物を or ておく.",
+            "片づけてある means it is already done, clashing with 今のうちに (intention for now).",
+            "片づいている is intransitive and means already tidy."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3-keigo",
+      "num": 3,
+      "jp": "敬語とビジネス定型句",
+      "title": "Keigo Direction & Business Fixed Phrases",
+      "tag": "N3 Core-Engine Gap",
+      "mockRefs": ["Q39"],
+      "why": "On Q39 (私から一言ごあいさつ ___), you picked うかがいます instead of 申し上げます. Both are humble (謙譲語), so your direction instinct was right — the slip was confusing the verb meanings (申し上げる = humbly say/offer vs うかがう = humbly ask/visit/hear).",
+      "links": [
+        { "label": "Watch Lesson Video: やりもらい", "act": "nav", "to": "video/P3-7" },
+        { "label": "Drill P3-7 in the main bank", "act": "point-drill", "id": "P3-7" }
+      ],
+      "sections": [
+        {
+          "h": "Step 1: Lock the Direction (Who Is Doing the Action?)",
+          "steps": [
+            "If the OTHER person (customer, boss, guest, teacher) does the action → 尊敬語 (Respectful): いらっしゃる, おっしゃる, ご覧になる, なさる, お〜になる, 〜(ら)れる.",
+            "If I / MY company (私, 弊社, こちら) do the action → 謙譲語 (Humble): 申し上げる, うかがう, 拝見する, 参る, いたす, お〜する, お〜いたす.",
+            "On Q39, 私から immediately kills されます (respectful) and おっしゃいます (respectful). Only 2 humble verbs remain: うかがいます vs 申し上げます."
+          ]
+        },
+        {
+          "h": "The Big 12 Irregular Keigo Verbs (Must Be Instant)",
+          "table": {
+            "cols": ["Plain", "尊敬語 (Other does)", "謙譲語 (I do)", "Exam Fixed Phrases"],
+            "rows": [
+              ["言う (say)", "おっしゃる", "申し上げる / 申す", "ごあいさつ申し上げます · お礼申し上げます · お詫び申し上げます"],
+              ["聞く・訪ねる (ask/hear/visit)", "お聞きになる / いらっしゃる", "うかがう (伺う)", "お話をうかがう · 明日うかがいます · 一つうかがってもよろしいですか"],
+              ["見る (see/read)", "ご覧になる", "拝見する (はいけん)", "メールを拝見しました · ご覧ください"],
+              ["行く・来る (go/come)", "いらっしゃる / お越しになる", "参る (まいる) / うかがう", "お越しくださりありがとうございます · ただいま参ります"],
+              ["いる (be)", "いらっしゃる", "おる", "お待ちしております · 社長は席を外しております"],
+              ["する (do)", "なさる", "いたす", "まもなく開店いたします (Q34!) · ご案内いたします"],
+              ["食べる・飲む", "召し上がる", "いただく", "おいしくいただきました · どうぞ召し上がってください"],
+              ["知る (know)", "ご存じだ", "存じる / 存じ上げる", "ご存じだろうか (Q51!) · 存じ上げております"],
+              ["会う (meet)", "お会いになる", "お目にかかる", "初めてお目にかかります"],
+              ["あげる (give)", "—", "差し上げる", "こちらからご連絡差し上げます"],
+              ["もらう (receive)", "—", "いただく", "作成していただけないでしょうか (Q55!)"],
+              ["くれる (give to me)", "くださる", "—", "お越しくださりありがとうございます (Q39!)"]
+            ]
+          }
+        },
+        {
+          "h": "The Three High-Yield Business Contrasts (Also Tested in 聴解 問題4!)",
+          "list": [
+            "申し上げる vs うかがう: 申し上げる = OUTGOING speech from you to them (greeting, thanks, apology, congratulations: ごあいさつ・お礼・お詫び・お祝い + 申し上げます). うかがう = INCOMING info or visiting them (質問をうかがう, ご意見をうかがう, 御社へうかがう).",
+            "お/ご〜になる vs お/ご〜する: お読みになる = YOU (superior) read it. お読みする / お届けする = I read/deliver it FOR you. Look at the ending: になる = other, する/いたす = self.",
+            "〜ていただく vs 〜てくださる: 課長に確認していただく (I humbly get the manager to check — agent takes に). 課長が確認してくださる (The manager kindly checks for me — agent takes は/が)."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m3q1",
+          "s": "このたびは多大なご迷惑をおかけし、心よりお詫び（　　）。",
+          "en": "We sincerely apologize for causing you great inconvenience this time.",
+          "c": ["おっしゃいます", "うかがいます", "申し上げます", "なさいます"],
+          "ans": 2,
+          "tell": "Outgoing apology from us → お詫び申し上げます (same family as ごあいさつ申し上げます).",
+          "why": [
+            "おっしゃいます is respectful (for someone else speaking).",
+            "うかがいます means humbly ask/hear/visit — you don't 'ask' an apology.",
+            "Correct: お詫び申し上げます is the standard humble business apology.",
+            "なさいます is respectful (for someone else's action)."
+          ]
+        },
+        {
+          "id": "m3q2",
+          "s": "先生の新しいご著書、さっそく（　　）。とても勉強になりました。",
+          "en": "I read your new book right away, Professor. I learned a great deal from it.",
+          "c": ["ご覧になりました", "拝見いたしました", "うかがいました", "おっしゃいました"],
+          "ans": 1,
+          "tell": "I read the professor's book → humble for 見る/読む = 拝見いたしました.",
+          "why": [
+            "ご覧になる is respectful (meaning the professor read it).",
+            "Correct: 拝見する (+ いたす) is humble for looking at/reading someone's work.",
+            "うかがう is for hearing/asking/visiting, not reading a book.",
+            "おっしゃる is respectful for saying."
+          ]
+        },
+        {
+          "id": "m3q3",
+          "s": "ぜひ一度、社長のお考えを直接（　　）のですが、お時間はございますか。",
+          "en": "I would very much like to hear the president's thoughts directly — do you have time?",
+          "c": ["申し上げたい", "うかがいたい", "お聞きになりたい", "ご覧になりたい"],
+          "ans": 1,
+          "tell": "I want to HEAR the president's thoughts → humble for 聞く = うかがいたい.",
+          "why": [
+            "申し上げる means 'humbly tell/offer' — you're not telling the president their own thoughts.",
+            "Correct: お考えをうかがう = humbly hear/ask someone's thoughts.",
+            "お聞きになる is respectful (meaning the president wants to hear).",
+            "ご覧になる is respectful for seeing."
+          ]
+        },
+        {
+          "id": "m3q4",
+          "s": "お荷物をお持ち（　　）ので、どうぞこちらへお進みください。",
+          "en": "I will carry your luggage for you, so please proceed this way.",
+          "c": ["になります", "いたします", "くださいます", "なさいます"],
+          "ans": 1,
+          "tell": "I carry YOUR bag → humble お〜いたします (never お〜になります!).",
+          "why": [
+            "お持ちになる means YOU (the guest) carry it.",
+            "Correct: お〜いたす is humble for doing something for a guest.",
+            "くださいます means the guest kindly carries it for the staff.",
+            "なさいます is respectful for the guest's action."
+          ]
+        },
+        {
+          "id": "m3q5",
+          "s": "部長がわざわざ空港まで迎えに来て（　　）、本当に恐縮しました。",
+          "en": "The department head went out of their way to come pick me up at the airport, and I felt truly humbled.",
+          "c": ["いただいて", "差し上げて", "くださって", "申し上げて"],
+          "ans": 2,
+          "tell": "Subject = 部長が (not 部長に!) doing something kindly for me → くださって.",
+          "why": [
+            "いただく requires 部長に (I receive from the manager), not 部長が.",
+            "差し上げる means I give to a superior.",
+            "Correct: 部長が…来てくださって = the manager kindly came for me.",
+            "申し上げる means humbly say."
+          ]
+        },
+        {
+          "id": "m3q6",
+          "s": "お客様、こちらの書類に必要事項をご記入（　　）でしょうか。",
+          "en": "Excuse me, could you please fill in the required details on this form?",
+          "c": ["いただけます", "申し上げます", "いたします", "うかがえます"],
+          "ans": 0,
+          "tell": "Polite request for the customer to do something → お/ご〜いただけますでしょうか.",
+          "why": [
+            "Correct: ご記入いただけますでしょうか = 'could I humbly receive your filling this in?'.",
+            "申し上げます is for your own speech.",
+            "いたします means I (the staff) will fill it in.",
+            "うかがえます means 'can ask/visit'."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m4-perspective",
+      "num": 4,
+      "jp": "願望・人称と提案表現",
+      "title": "Desire (〜たい / 〜たがる / 〜てほしい) & Soft Proposals",
+      "tag": "N3 Core-Engine Gap",
+      "mockRefs": ["Q37", "Q44"],
+      "why": "On Q37 (うちの犬が、今日は散歩に ___), you picked 行ってほしくなかった instead of 行きたがらなかった. On Q44 (私はアンケートの分析方法を ___), you picked 取り上げようとするでしょうか instead of 取り上げてみてはどうかと思います. Both come down to perspective and natural Japanese endings.",
+      "links": [
+        { "label": "Watch Lesson Video: 文末の呼応", "act": "nav", "to": "video/P3-1" }
+      ],
+      "sections": [
+        {
+          "h": "The 1st-Person vs. 3rd-Person Wall (Why Q37 Was #1)",
+          "p": "In Japanese, you cannot directly declare another person's (or an animal's!) internal feelings or desires as raw fact. Every desire form has a strict owner:",
+          "table": {
+            "cols": ["Form", "Who Wants It?", "Who Does the Action?", "Example"],
+            "rows": [
+              ["〜たい / 〜たくない", "I (1st person) — or direct question to you", "Same person", "私は早く帰りたい。/ コーヒーを飲みたいですか。"],
+              ["〜たがる / 〜たがっている / 〜たがらなかった", "3rd person / animal (observed from outside)", "That 3rd person", "うちの犬が散歩に行きたがらなかった (Q37!)"],
+              ["〜てほしい / 〜てほしくない", "I want…", "SOMEONE ELSE (marked by に)", "子どもに野菜を食べてほしい。/ 雨は降ってほしくない。"],
+              ["〜たいと言っている / 〜たいようだ", "3rd person (via quote/appearance wrapper)", "That 3rd person", "弟は留学したいと言っている。"]
+            ]
+          },
+          "callout": "Look at Q37 again: 散歩が大好きなうちの犬が、今日は散歩に（行きたがらなかった）。具合でも悪いのだろうか。 Choice 4 (行きたくなかった) is blocked because a dog is 3rd person! Choice 3 (行ってほしくなかった) means 'the dog didn't want [someone else] to go' — wrong structure! Choice 2 (行かなければよかった) means 'regretted going'. Only #1 (行きたがらなかった = showed no desire to go) works."
+        },
+        {
+          "h": "Emotion Adjectives Follow the Exact Same 〜がる Rule",
+          "list": [
+            "い-adjectives drop い + がる: 怖い → 怖がる (act scared), 寂しい → 寂しがる (seem lonely), 欲しい → 欲しがる (want sth — 3rd person!), うれしい → うれしがる.",
+            "な-adjectives drop な + がる: 嫌だ → 嫌がる (dislike/reluctant), 残念だ → 残念がる (seem disappointed).",
+            "Particle shift! 私は犬が怖い (takes が) → 弟は犬を怖がっている (〜がる turns it into a transitive verb, so it takes を!)."
+          ]
+        },
+        {
+          "h": "Polite Proposals & Modal Endings (Why Q44 Was #4)",
+          "p": "In meetings and discussions (both 問題7 and 聴解!), Japanese speakers rarely say bare 'Let's do X'. They cushion suggestions with soft proposal endings:",
+          "table": {
+            "cols": ["Pattern", "Meaning", "Fits 私は… in a meeting?"],
+            "rows": [
+              ["V-てみてはどうかと思う / どうでしょうか", "'I think we might try ~ing / how about trying ~?'", "YES — exact polite proposal (Q44!)"],
+              ["V-てはどうですか / いかがでしょうか", "'How about ~ing?'", "YES — direct polite suggestion"],
+              ["V-たらどうですか / いいのではないかと思います", "'Wouldn't it be good if we ~?'", "YES — constructive proposal"],
+              ["V-ようとする", "'attempt to do / be about to do'", "NO — describes an attempt/moment, NOT a proposal"],
+              ["V-ようになる", "'come to be able to / reach a state where'", "NO — describes gradual change, NOT a proposal"],
+              ["V-たいのだろうと思う", "'I suppose [someone else] wants to ~'", "NO — だろう guesses another's mind, NEVER with 私は!"]
+            ]
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m4q1",
+          "s": "息子は小さいころから動物が好きで、ずっと犬を（　　）。",
+          "en": "My son has loved animals since he was little, and has always wanted to keep a dog.",
+          "c": ["飼いたい", "飼いたがっている", "飼ってほしい", "飼いたかった"],
+          "ans": 1,
+          "tell": "Subject = 息子は (3rd person) + ずっと (ongoing observed desire) → 飼いたがっている.",
+          "why": [
+            "飼いたい is for 1st person (I want to keep a dog).",
+            "Correct: 3rd-person ongoing desire observed from outside → 〜たがっている.",
+            "飼ってほしい means 'wants someone else to keep a dog'.",
+            "Plain 飼いたかった still declares a 3rd person's raw feeling without a wrapper."
+          ]
+        },
+        {
+          "id": "m4q2",
+          "s": "娘は暗い部屋を（　　）ので、寝るときはいつも小さな電気をつけている。",
+          "en": "Because my daughter is afraid of dark rooms, we always leave a small light on when she sleeps.",
+          "c": ["怖い", "怖がる", "怖くてほしい", "怖かった"],
+          "ans": 1,
+          "tell": "娘は (3rd person) + 暗い部屋を (を!) → verb 怖がる.",
+          "why": [
+            "怖い is for 1st person AND takes が, not を.",
+            "Correct: 怖がる is 3rd-person 'acts scared of' and takes を.",
+            "怖くてほしい is ungrammatical.",
+            "怖かった is 1st person and takes が."
+          ]
+        },
+        {
+          "id": "m4q3",
+          "s": "今度のイベントの宣伝ですが、SNSをもっと（　　）。",
+          "en": "Regarding promotion for the upcoming event, I think we might try making more use of SNS.",
+          "c": ["活用しようとするでしょうか", "活用するようになるでしょうか", "活用したいのだろうと思います", "活用してみてはどうかと思います"],
+          "ans": 3,
+          "tell": "Polite meeting proposal → 〜てみてはどうかと思います (exact pattern of Q44).",
+          "why": [
+            "ようとする means 'try/be about to', unnatural as a proposal question.",
+            "ようになる means 'gradually come to', not a proposal.",
+            "たいのだろう guesses someone else's desire.",
+            "Correct: 〜てみてはどうかと思います = 'I think we could try ~ing'."
+          ]
+        },
+        {
+          "id": "m4q4",
+          "s": "せっかく遠くから遊びに来てくれたのだから、ゆっくり（　　）。",
+          "en": "Since you came all this way to visit, I want you to relax and take it easy.",
+          "c": ["休みたい", "休みたがる", "休んでほしい", "休んでみてはどうかと思う"],
+          "ans": 2,
+          "tell": "I want YOU (someone else) to relax → 〜てほしい.",
+          "why": [
+            "休みたい means 'I want to rest'.",
+            "休みたがる means 'a 3rd person wants to rest'.",
+            "Correct: 〜てほしい = I want you to rest.",
+            "〜てみてはどうかと思う is a formal meeting proposal, too stiff for hosting a friend."
+          ]
+        },
+        {
+          "id": "m4q5",
+          "s": "最近、猫がえさを全然（　　）。病院に連れて行ったほうがいいかもしれない。",
+          "en": "Lately the cat hasn't wanted to eat its food at all. Maybe I should take it to the vet.",
+          "c": ["食べたくなかった", "食べたがらない", "食べてほしくない", "食べようにならない"],
+          "ans": 1,
+          "tell": "Subject = 猫が (3rd person / animal) + 最近 (present) → 食べたがらない.",
+          "why": [
+            "食べたくなかった is 1st-person past.",
+            "Correct: 3rd person/animal showing no desire to eat → 食べたがらない.",
+            "食べてほしくない means 'I don't want someone to eat it'.",
+            "食べようにならない is ungrammatical."
+          ]
+        },
+        {
+          "id": "m4q6",
+          "s": "お客さんが増えない原因を調べるために、まずアンケートを（　　）。",
+          "en": "To investigate why customer numbers aren't growing, why don't we try conducting a survey first?",
+          "c": ["とってみてはどうでしょうか", "とろうとするでしょうか", "とれるようになるでしょうか", "とりたいのだろうでしょうか"],
+          "ans": 0,
+          "tell": "Constructive suggestion in a work discussion → 〜てみてはどうでしょうか.",
+          "why": [
+            "Correct: 〜てみてはどうでしょうか = 'how about trying to run a survey?'.",
+            "とろうとするでしょうか asks whether someone will attempt to take one.",
+            "とれるようになるでしょうか asks whether it will become possible.",
+            "とりたいのだろうでしょうか is unnatural and guesses someone else's wish."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m5-connectors",
+      "num": 5,
+      "jp": "助詞・副詞・N2混同と接続",
+      "title": "Missing Particles, Adverbs, N2 Flips & 問題8/9",
+      "tag": "Grammar Precision",
+      "mockRefs": ["Q34", "Q38", "Q40", "Q46", "Q52"],
+      "why": "This covers the other 5 Grammar misses: Q40 (missing で in というだけで), Q38 (わけにはいかない vs ずにはいられない), Q34 (まもなく vs いまにも), Q52 (また vs すると in a passage), and Q46 (問題8 edge-anchoring).",
+      "links": [
+        { "label": "Drill 18-2: 〜わけにはいかない", "act": "point-drill", "id": "18-2" },
+        { "label": "Drill 25-3: 〜ずにはいられない", "act": "point-drill", "id": "25-3" },
+        { "label": "Watch Lesson Video: 接続表現", "act": "nav", "to": "video/P3-10" }
+      ],
+      "sections": [
+        {
+          "h": "1. Don't Drop the Connector Particle (Q40: というだけ vs というだけで)",
+          "p": "When a blank sits right before a comma (、) and leads into a second clause, check whether the choice actually CONNECTS to the next clause!",
+          "list": [
+            "というだけ (no で) is a NOUN PHRASE — it ends a sentence (ただ知っているというだけだ = 'it's just that I know them'). You CANNOT put a comma after bare というだけ and jump into 1万個も売れた.",
+            "というだけで (WITH で!) = 'by the mere fact that ~, [surprising result]': 人気歌手が愛用しているというだけで、1万個も売れたそうだ ('Merely because a popular singer uses it, 10,000 sold!').",
+            "Same rule: 〜だけで (merely by), 〜だけでなく (not only… but also), 〜という理由で (for the reason that). Always check if the clause after the comma needs で / に / から / のに to hook onto it."
+          ]
+        },
+        {
+          "h": "2. The Polarity Flip: わけにはいかない vs ずにはいられない (Q38)",
+          "table": {
+            "cols": ["Pattern", "Meaning", "Cue in Sentence"],
+            "rows": [
+              ["V-る わけにはいかない", "CANNOT do (social/moral/duty constraint)", "市長として・約束したから・反対が多いのだから (Q38!)"],
+              ["V-ない わけにはいかない", "MUST do (cannot afford NOT to)", "大事な試験だから・頼まれたから"],
+              ["V-ずにはいられない / ないではいられない", "CAN'T HELP doing (uncontrollable impulse/emotion)", "笑わずにはいられない・泣かずにはいられない・言わずにはいられない"],
+              ["V-る わけがない", "There is NO WAY ~ (strong logical denial)", "あんなに簡単な問題を間違えるわけがない"],
+              ["V-る わけではない", "It does NOT necessarily mean ~ (partial denial)", "必ずしも〜わけではない"]
+            ]
+          },
+          "callout": "On Q38, 市長として、反対している市民を無視して計画を（進めるわけにはいかない） = duty/social constraint stops him. 進めずにはいられない would mean 'he can't help pushing it forward (impulse)' — the exact opposite!"
+        },
+        {
+          "h": "3. High-Frequency Time Adverbs (Q34: まもなく vs いまにも)",
+          "table": {
+            "cols": ["Adverb", "Meaning", "Required Ending / Context"],
+            "rows": [
+              ["まもなく", "shortly / in a moment (scheduled)", "Formal announcements: まもなく開店いたします (Q34!) · まもなく電車が参ります"],
+              ["いまにも", "at any second (visual/emotional tension)", "ALWAYS pairs with 〜そうだ: いまにも雨が降りそうだ · いまにも泣き出しそうだ"],
+              ["もうすぐ", "soon (everyday)", "もうすぐ夏休みだ · もうすぐ着くよ"],
+              ["ようやく / やっと", "finally (after long effort/wait)", "ようやく完成した · やっと合格した"],
+              ["たちまち", "in an instant (rapid spread/change)", "噂がたちまち広まった"],
+              ["いつのまにか", "before one realized it (unnoticed change)", "いつのまにか眠っていた"]
+            ]
+          }
+        },
+        {
+          "h": "4. 問題9 Passage Connectors (Q52: また vs すると)",
+          "table": {
+            "cols": ["Connector", "Logical Job", "When to Pick It"],
+            "rows": [
+              ["また", "Adding a parallel point / 2nd example", "Para 2 = rain-draining roads. Para 3 = また、snow-crushing roads! (Q52)"],
+              ["すると", "Immediate next result after an action", "Narrative sequence: 'I did X. Thereupon, Y happened.' (ドアを開けた。すると猫が飛び出した)"],
+              ["こうして", "Summarizing a process just described", "'In this way, [result was achieved].'"],
+              ["したがって / そのため", "Logical consequence ('therefore')", "Cause stated in previous sentence → effect now."],
+              ["ところで", "Changing the subject abruptly", "'By the way…'"],
+              ["すなわち / つまり", "Restating in simpler words", "'In other words…'"]
+            ]
+          }
+        },
+        {
+          "h": "5. 問題8 Star-Scramble Edge-Anchoring (Q46)",
+          "p": "Never assemble from the middle. Lock Slot 1 (to the text BEFORE the blanks) and Slot 4 (to the text AFTER the blanks) first:",
+          "steps": [
+            "Q46: 就職したときに [ 1 ] [ 2 ] [ ★ ] [ 4 ] とうとう壊れたので… | Pieces: 1 ずっと / 2 買って以来 / 3 かばんが / 4 使っていた",
+            "Anchor Slot 1 to 就職したときに: you can only pair 'when I got a job' with a past action → [2 買って以来] ('ever since buying it when I got a job').",
+            "Anchor Slot 4 to とうとう壊れた: what broke? A noun + が → [3 かばんが] MUST be Slot 4!",
+            "Fill the middle (Slots 2 & ★): what modifies かばんが? An adverb + verb → [1 ずっと] [★ 4 使っていた] [3 かばんが]. Order: 2 - 1 - ★4 - 3!"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m5q1",
+          "s": "（駅のアナウンス）「（　　）1番線に電車が参ります。黄色い線の内側にお下がりください。」",
+          "en": "(Station announcement) 'A train will shortly arrive at Platform 1. Please step behind the yellow line.'",
+          "c": ["いまにも", "まもなく", "ようやく", "いつのまにか"],
+          "ans": 1,
+          "tell": "Scheduled imminent announcement → まもなく (いまにも requires 〜そうだ!).",
+          "why": [
+            "いまにも requires 〜そうだ and describes visual tension, not a scheduled train.",
+            "Correct: まもなく = shortly (standard announcement adverb, just like Q34).",
+            "ようやく means 'finally after effort'.",
+            "いつのまにか means 'before anyone noticed'."
+          ]
+        },
+        {
+          "id": "m5q2",
+          "s": "空が真っ暗になって、（　　）大雨が降り出しそうだ。",
+          "en": "The sky turned pitch black, and it looks like heavy rain could start pouring at any second.",
+          "c": ["まもなく", "いまにも", "ほとんど", "とうとう"],
+          "ans": 1,
+          "tell": "Cue: 〜出しそうだ → locked pairing with いまにも!",
+          "why": [
+            "まもなく states a fact/schedule, not visual apprehension with 〜そうだ.",
+            "Correct: いまにも + 〜そうだ = 'looks ready to ~ at any moment'.",
+            "ほとんど means 'almost all/hardly'.",
+            "とうとう means 'finally (it happened)' — clashes with そうだ."
+          ]
+        },
+        {
+          "id": "m5q3",
+          "s": "せっかく先輩が紹介してくれた仕事なのだから、簡単に断る（　　）。",
+          "en": "Since my senior went out of their way to introduce this job to me, I can't just turn it down lightly.",
+          "c": ["ずにはいられない", "わけにはいかない", "わけがない", "ことはない"],
+          "ans": 1,
+          "tell": "Social obligation (せっかく先輩が…) prevents refusing → 断るわけにはいかない.",
+          "why": [
+            "ずにはいられない means 'can't help refusing' (and needs 断らず, not 断る).",
+            "Correct: わけにはいかない = cannot in good conscience do X.",
+            "わけがない means 'there is no way I would refuse' (logical disbelief, not duty).",
+            "ことはない means 'no need to refuse'."
+          ]
+        },
+        {
+          "id": "m5q4",
+          "s": "テレビで紹介された（　　）、翌日には店の前に長い行列ができた。",
+          "en": "Merely because it was featured on TV, a long line formed in front of the shop the very next day.",
+          "c": ["というだけ", "というだけで", "とすること", "とすることを"],
+          "ans": 1,
+          "tell": "Comma + surprising result in main clause → MUST have で (というだけで, just like Q40!).",
+          "why": [
+            "Bare というだけ cannot connect to the next clause.",
+            "Correct: というだけで = 'by that fact alone, [surprising result]'.",
+            "とすること does not link causes to results.",
+            "とすることを has no transitive verb taking it as an object."
+          ]
+        },
+        {
+          "id": "m5q5",
+          "s": "この町は海が近く、新鮮な魚が食べられる。（　　）、山もすぐそばにあり、ハイキングも楽しめる。",
+          "en": "This town is near the sea, so you can eat fresh fish. In addition, mountains are right nearby, so you can also enjoy hiking.",
+          "c": ["すると", "また", "したがって", "こうして"],
+          "ans": 1,
+          "tell": "Adding a second parallel feature (sea + ALSO mountains) → また (exact logic of Q52).",
+          "why": [
+            "すると links an action to an immediate narrative event, not two parallel facts.",
+            "Correct: また introduces an additional parallel point.",
+            "したがって ('therefore') implies mountains exist *because* the sea is near.",
+            "こうして ('in this way') summarizes a process."
+          ]
+        },
+        {
+          "id": "m5q6",
+          "s": "子どものころの写真を整理していたら、懐かしくて思わず（　　）。",
+          "en": "While sorting through childhood photos, I felt so nostalgic that I couldn't help smiling.",
+          "c": ["笑うわけにはいかなかった", "笑わずにはいられなかった", "笑わないわけにはいかなかった", "笑うわけがなかった"],
+          "ans": 1,
+          "tell": "Cue: 懐かしくて思わず (uncontrollable emotional impulse) → 笑わずにはいられなかった.",
+          "why": [
+            "笑うわけにはいかなかった means 'I wasn't allowed to laugh'.",
+            "Correct: 〜ずにはいられない = uncontrollable emotional reaction.",
+            "笑わないわけにはいかなかった means 'social duty forced me to laugh'.",
+            "笑うわけがなかった means 'there was no way I'd laugh'."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m6-reading-traps",
+      "num": 6,
+      "jp": "読解のわな対策",
+      "title": "Reading Traps & The 5-Step Survival Protocol",
+      "tag": "Reading Core",
+      "mockRefs": ["Q56", "Q57", "Q59", "Q60", "Q62"],
+      "why": "Every single one of your 5 attempted Reading misses fell for a textbook JLPT trap — NOT because you couldn't understand the topic. Fixing these 5 traps turns your 50% attempted accuracy into 75–80%.",
+      "links": [
+        { "label": "Run Reading Coach Tour (1 of each part + lesson)", "act": "read-tour" },
+        { "label": "Open Full Reading Traps Sheet", "act": "nav", "to": "tip/traps" }
+      ],
+      "sections": [
+        {
+          "h": "The 5 Traps That Caught You on Mock #3 (Every One Mapped)",
+          "table": {
+            "cols": ["Trap Name", "What Happened on Mock #3", "Your Counter-Check"],
+            "rows": [
+              ["1. Ignoring the Footnotes (注)", "Q60 had (注2) 先入観：思い込み → Answer #3 was literally 思い込みから誤解が生まれる. Q56 had (注3) 平坦な：同じ高さの → Answer #4 started with 同じ高さで.", "Read EVERY (注) before scanning choices! Footnote glosses are frequently pasted straight into the right answer."],
+              ["2. Verbatim Buzzword Copy", "Q62 text: 自然に多様性が生まれる. You picked #4 (多様な考えを自然に受け入れられるようになる) because it copied 多様 & 自然に, missing the swapped verb! Right answer #1 paraphrased it as いろいろな考えが生まれる.", "If a choice copies 2+ distinctive words verbatim from the text, READ ITS ENDING TWICE — it is usually a trap. Expect the right answer to use simpler synonyms."],
+              ["3. Swapped A / B Contrast", "Q56 contrasted 高いところ (反応は鈍くなる) vs 一方で、平坦なところ (活発な意見交換). You picked #3 (同じ高さで話すと、反応しにくい) — attaching A's trait to B!", "Whenever you see 一方で / それに対して / ところが / 逆に, draw a quick margin split: [高: 反応鈍い] vs [平: 活発]. Match the choice's subject to the right column."],
+              ["4. Rejected Concession + Extreme Word", "Q59: もちろん全面的に真似るのは非難されても仕方がない。しかしながら、いいところを参考にして工夫するのはまともだ。 You picked #3 (真似を続けていれば、必ず成功できる).", "Everything inside もちろん / 確かに is a setup the author is about to REJECT after しかし / しかしながら. And 必ず / すべて / 全く in a choice is almost always wrong."],
+              ["5. Flipped Cause & Effect", "Q57: 考えつづけることを実践するのはかなり勇気が要る (takes courage to do). You picked #4 (考えつづけていれば、さらに勇気が持てるようになる = gives you courage).", "Check the arrow: does A REQUIRE B, or does A PRODUCE B? Never match on shared nouns (勇気) alone."]
+            ]
+          }
+        },
+        {
+          "h": "The 5-Step Survival Routine (For Every Reading Text)",
+          "steps": [
+            "1. Read the QUESTION STEM first (and for 問題14, read all 4 choices too). Know what you are hunting for: reason? author's claim? contrast?",
+            "2. Glance at the (注) footnotes at the bottom — they take 3 seconds and often reveal the exact keyword the answer paraphrases.",
+            "3. Mark the page with your pencil as you read: BOX turns (しかし・ところが・一方で・むしろ・つまり), UNDERLINE claim endings (〜のだ・〜べきだ・〜てほしい・〜のではないだろうか).",
+            "4. Kill 2 choices fast: cross out any choice that is (a) the rejected もちろん view, (b) attached to the wrong side of an 一方で contrast, or (c) stronger than the text (必ず・絶対に).",
+            "5. Between the last 2 choices, pick the PARAPHRASE whose verb/ending you can point to on one exact line — NOT the one that merely echoes familiar nouns."
+          ]
+        },
+        {
+          "h": "What About Speed? (How to Never Leave Q63–73 Blank Again)",
+          "list": [
+            "You hit 50% on questions you read vs 27% on blind guesses. Starting reading at minute 35 (not minute 55!) instantly adds 20 minutes — enough for 2 full 問題11 texts + 問題12.",
+            "In 問題11 (mid-length, 3 questions): DO THE UNDERLINED QUESTIONS FIRST. They usually live in the 2 lines before and after the underline — you don't need to re-read the whole essay.",
+            "In 問題13 (long essay, 3 questions): if you only have 5 minutes left, read the FIRST and LAST paragraphs and answer the main-point question (筆者が最も言いたいこと) first, then scan for the underlined detail."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m6q1",
+          "s": "【短文】確かに最新技術を使えば作業は速くなる。しかし、人が手を動かして工夫する過程を省いてしまうと、新しい発想は生まれにくい。\n問：筆者の考えに合うのはどれか。",
+          "en": "Certainly using the latest tech speeds up work. However, if we skip the process of devising things by hand, new ideas are unlikely to emerge.",
+          "c": ["最新技術を使えば、必ず新しい発想が生まれる。", "作業の速さだけを求めて過程を省くと、独創的な考えが出にくくなる。", "最新技術を使うことは絶対に避けるべきだ。", "作業が速くなるので、最新技術を積極的に導入すべきだ。"],
+          "ans": 1,
+          "tell": "確かに (concession) → しかし (real point!) + paraphrase: 新しい発想は生まれにくい → 独創的な考えが出にくくなる.",
+          "why": [
+            "Opposite + extreme word 必ず.",
+            "Correct: Paraphrases 過程を省く + 新しい発想は生まれにくい cleanly without overstating.",
+            "Too extreme (絶対に避けるべき) — the writer never bans technology.",
+            "Falls for the rejected 確かに clause before しかし."
+          ]
+        },
+        {
+          "id": "m6q2",
+          "s": "【短文】オンライン会議は移動時間が不要な点が便利だ。一方で、対面会議では雑談から思わぬアイデアが出ることがある。ところがオンラインではそうした余白が失われがちだ。\n（注）余白：ここでは、ゆとりや余裕\n問：筆者の考えに合うのはどれか。",
+          "en": "Online meetings are convenient in needing no travel time. On the other hand, in face-to-face meetings unexpected ideas can come from small talk. Yet online, such 'margins' tend to be lost.",
+          "c": ["対面会議は移動時間が不要なので便利だ。", "オンライン会議では雑談から思わぬアイデアが出やすい。", "オンライン会議には移動がない利点があるが、ゆとりが減りやすい。", "対面会議では余白が失われがちなので注意が必要だ。"],
+          "ans": 2,
+          "tell": "Split 一方で (Online vs Face-to-face) AND use the footnote (注) 余白：ゆとり!",
+          "why": [
+            "Swapped A/B trap: no travel time belongs to Online, not Face-to-face.",
+            "Swapped A/B trap: small-talk ideas belong to Face-to-face, not Online.",
+            "Correct: Matches Online's pro + uses the footnote gloss ゆとり for 余白!",
+            "Swapped A/B trap + buzzword copy (余白が失われがち belongs to Online)."
+          ]
+        },
+        {
+          "id": "m6q3",
+          "s": "【短文】失敗を恐れずに挑戦し続けるには、周囲の信頼が欠かせない。だからこそ、日頃から小さな約束を守ることが大切になる。\n問：この文章の内容に合うのはどれか。",
+          "en": "To keep taking on challenges without fearing failure, the trust of those around you is indispensable. That is precisely why keeping small promises day to day becomes important.",
+          "c": ["挑戦し続ければ、自然と周囲の信頼が得られるようになる。", "小さな約束を守ることで信頼を築くことが、挑戦を支える土台になる。", "失敗を恐れなければ、小さな約束を守る必要はない。", "周囲の信頼を得るには、大きな挑戦を成功させなければならない。"],
+          "ans": 1,
+          "tell": "Check the cause→effect arrow (like Q57!): Trust is NEEDED for challenges, not automatically produced by them.",
+          "why": [
+            "Flipped cause & effect trap (just like Q57's 勇気が要る vs 勇気が持てる!).",
+            "Correct: Keeping small promises → trust → supports taking challenges.",
+            "Opposite of the text.",
+            "Not in text + reversed logic."
+          ]
+        },
+        {
+          "id": "m6q4",
+          "s": "【短文】子どもに本を好きになってほしいなら、親が「読みなさい」と命じるより、親自身が楽しそうに読書する姿を見せるほうが効果的だ。\n問：筆者が最も言いたいことは何か。",
+          "en": "If you want children to like books, rather than ordering 'Read!', it is more effective for parents themselves to show themselves happily reading.",
+          "c": ["子どもに読書を命じれば、本を好きになる効果がある。", "親が読書を楽しむ姿を見せることが、子どもの読書意欲につながる。", "親自身が本を好きでない限り、子どもは絶対に本を読まない。", "子どもに「読みなさい」と言うときは、親も一緒に読むべきだ。"],
+          "ans": 1,
+          "tell": "A より B のほうが効果的 → B is the claim! Paraphrase: 楽しそうに読書する姿 → 読書意欲につながる.",
+          "why": [
+            "Opposite — picks the rejected A side of AよりB.",
+            "Correct: Clean paraphrase of the B claim.",
+            "Extreme word 絶対に — stronger than the text.",
+            "Distorts the contrast: the writer recommends NOT ordering them."
+          ]
+        },
+        {
+          "id": "m6q5",
+          "s": "【短文】街の古い商店街が寂れていくのは、大型店の進出だけが原因ではない。住民の生活リズムが変わり、夕方に買い物へ行く人が減ったことも大きく影響している。\n（注）寂れる：にぎやかさがなくなる\n問：筆者の考えに合うのはどれか。",
+          "en": "The decline of old local shopping streets is not caused solely by big-box stores moving in. Changes in residents' daily rhythms, reducing evening shoppers, also have a major impact.",
+          "c": ["大型店の進出は商店街が寂れる原因とは関係がない。", "住民の生活の変化も、商店街のにぎやかさが失われる一因だ。", "夕方に買い物をする人が増えれば、大型店は撤退する。", "商店街が寂れていく最大の原因は大型店の進出だ。"],
+          "ans": 1,
+          "tell": "A だけが原因ではない + B も影響している + footnote (注) 寂れる：にぎやかさがなくなる!",
+          "why": [
+            "Too strong: だけではない means big stores ARE one cause, just not the only one.",
+            "Correct: Uses the footnote gloss にぎやかさ + captures も ('also a factor').",
+            "Not in the text (nothing about big stores withdrawing).",
+            "Distorts だけではない into 最大の原因."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m7-vocab",
+      "num": 7,
+      "jp": "語彙トリアージと用法（問題4–6）",
+      "title": "Vocab Triage & High-Frequency Usage Rules",
+      "tag": "Vocab & Strategy",
+      "mockRefs": ["Q4", "Q9", "Q17", "Q19", "Q20", "Q21", "Q22", "Q23", "Q24", "Q25", "Q27", "Q28", "Q29", "Q30", "Q31", "Q32"],
+      "why": "Your Kanji & Word Formation (問題1–3) jumped to 13/15 (87%)! All 14 other vocab misses were in 問題4–6, including 0/5 on 問題6. You can't memorize 3,000 new words in 7 days — instead, master the 4 問題6 elimination rules and cap 問題6 at 3 minutes so it never steals Reading's time again.",
+      "links": [
+        { "label": "Drill 問題4 (Context)", "act": "vocab-type", "t": "v4" },
+        { "label": "Drill 問題5 (Synonyms)", "act": "vocab-type", "t": "v5" },
+        { "label": "Drill 問題6 (Usage)", "act": "vocab-type", "t": "v6" }
+      ],
+      "sections": [
+        {
+          "h": "Exam-Day Vocab Triage (15 Minutes Total — Hard Cap!)",
+          "steps": [
+            "問題1–3 (Q1–15): 6 minutes total. This is your strongest area (13/15) — trust your kanji instincts and move briskly.",
+            "問題4–5 (Q16–27): 6 minutes total (~30s/item). If you don't recognize the word after 15 seconds, eliminate anything with the wrong part of speech/tone, pick, and move.",
+            "問題6 (Q28–32): HARD 3-MINUTE CAP! Reading 20 full sentences when unsure eats 6–8 minutes. Scan for the ONE sentence where the word's exact object/domain fits (using the 4 rules below). At minute 15:00, leave Vocab and start Grammar Q33."
+          ]
+        },
+        {
+          "h": "The 4 問題6 Elimination Rules (Illustrated by Your Q28–32 Misses)",
+          "table": {
+            "cols": ["Rule", "Mock #3 Word", "What It ACTUALLY Pairs With", "The Trap You Picked"],
+            "rows": [
+              ["1. Check the exact Object / Domain", "解約 (Q30) · 演説 (Q31)", "解約 = cancel a CONTRACT / ACCOUNT / SUBSCRIPTION (口座を解約). 演説 = POLITICAL / PUBLIC persuasive speech (国会での演説).", "赤字を解約 (red ink is 解消, not a contract!) · 卒業式での演説 (graduation is 挨拶/答辞, not a campaign speech!)"],
+              ["2. Space vs. Time Lock", "最寄り (Q29)", "最寄り = nearest IN PHYSICAL DISTANCE ONLY (最寄りの駅・店・バス停).", "最寄りの試験は来月 (nearest in time = 直近/次の, NEVER 最寄り!)"],
+              ["3. Assigned Role vs. Personal Habit", "役目 (Q28)", "役目 = duty/responsibility assigned to a position (課長の役目, 案内役).", "毎朝散歩することが役目 (personal daily routine = 日課 / 習慣, not 役目!)"],
+              ["4. Exact Adverb Collocation", "きっぱり (Q32)", "きっぱり = decisively/flatly in speech/decisions (きっぱり断る / やめる).", "きっぱり思い出せない (clarity of vision/memory = はっきり, NOT きっぱり!)"]
+            ]
+          }
+        },
+        {
+          "h": "High-Value Mock #3 Vocab Lock-In (All 16 Missed Items)",
+          "table": {
+            "cols": ["Word", "Reading / Gloss", "Must-Know Partner / Synonym"],
+            "rows": [
+              ["湿る (Q4)", "しめる (damp/humid)", "まだ湿っている (wet/damp) ≠ 凍る(こおる) / 濁る(にごる) / 溜まる(たまる)"],
+              ["警備 (Q9)", "けいび (security guard)", "警(warning/police) + 備(prepare/equip) — NOT 係備"],
+              ["アレンジ (Q17)", "adapt/tweak (food/music)", "味付けをアレンジする (tweak a recipe to taste) ≠ デザイン"],
+              ["欠かさない (Q19)", "かかさない (never skip)", "朝の運動を欠かさない · 毎日欠かさず練習する"],
+              ["でたらめに (Q20)", "at random / nonsense", "でたらめに答える ≠ ぎざぎざ(jagged) / ごちゃごちゃ(jumbled)"],
+              ["達する (Q21)", "たっする (reach a level)", "マイナス20度に達した · 目標に達する (numbers/milestones!)"],
+              ["着々と (Q22)", "ちゃくちゃくと (steadily)", "準備が着々と進んでいる ≠ いちいち(every single time, annoyed)"],
+              ["当てる (Q23)", "あてる (hit against)", "= ぶつける (車にボールを当てて = ぶつけて)"],
+              ["あわれな (Q24)", "pathetic / pitiful", "= かわいそうな (あわれな人生)"],
+              ["当分 (Q25)", "とうぶん (for the time being)", "= しばらく (当分は使わない予定です)"],
+              ["じたばたする (Q27)", "flail / panic helplessly", "= 慌てる (あわてる) — 前日になってじたばたしてもしかたない"]
+            ]
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m7q1",
+          "s": "【用法】「最寄り」の使い方として最もよいものはどれか。",
+          "en": "Which sentence uses 最寄り (nearest) correctly?",
+          "c": ["最寄りの会議は来週の月曜日です。", "彼女は職場で最寄りの同僚だ。", "最寄りの駅から会社までバスで10分かかる。", "最寄りの予定をカレンダーに書き込んだ。"],
+          "ans": 2,
+          "tell": "最寄り = nearest IN PHYSICAL SPACE ONLY (駅・店・バス停・病院).",
+          "why": [
+            "Wrong: 最寄り is never used for time (use 次の / 直近の).",
+            "Wrong: 最寄り is never used for emotional closeness (use 親しい).",
+            "Correct: 最寄りの駅 is the textbook spatial collocation.",
+            "Wrong: Cannot be used for upcoming schedules."
+          ]
+        },
+        {
+          "id": "m7q2",
+          "s": "【用法】「きっぱり」の使い方として最もよいものはどれか。",
+          "en": "Which sentence uses きっぱり (flatly/decisively) correctly?",
+          "c": ["眼鏡を新しくしたら、黒板の字がきっぱり見えた。", "健康のために、たばこをきっぱりやめることにした。", "昨日の夢の内容がきっぱり思い出せない。", "雨がやんで、空がきっぱり晴れた。"],
+          "ans": 1,
+          "tell": "きっぱり = decisive refusal/quitting (きっぱり断る / きっぱりやめる). Vision & memory use はっきり!",
+          "why": [
+            "Vision clarity = はっきり見えた.",
+            "Correct: Decisively quitting smoking → きっぱりやめる.",
+            "Memory clarity = はっきり思い出せない (the exact Q32 trap!).",
+            "Weather clearing = すっきり晴れた / からっと晴れた."
+          ]
+        },
+        {
+          "id": "m7q3",
+          "s": "【用法】「解約」の使い方として最もよいものはどれか。",
+          "en": "Which sentence uses 解約 (cancel a contract/subscription) correctly?",
+          "c": ["急な用事ができたので、友達とのランチの約束を解約した。", "使わなくなった動画配信サービスを今月末で解約する。", "新しいルールを導入して、長年の問題点を解約した。", "間違った発言をしたことを認めて、前のコメントを解約した。"],
+          "ans": 1,
+          "tell": "解約 = formal contracts, accounts, subscriptions, leases ONLY.",
+          "why": [
+            "Casual plans with a friend = キャンセルする / 取り消す.",
+            "Correct: Video streaming subscription = formal contract → 解約する.",
+            "Solving problems/deficits = 解消する / 解決する (the exact Q30 trap!).",
+            "Retracting a statement = 撤回する / 取り消す."
+          ]
+        },
+        {
+          "id": "m7q4",
+          "s": "今年の来場者数は、ついに100万人に（　　）。",
+          "en": "This year's visitor count finally reached one million.",
+          "c": ["減った", "達した", "沈んだ", "欠かした"],
+          "ans": 1,
+          "tell": "[Number / temperature / milestone] に 達する = reach that level (Q21).",
+          "why": [
+            "減った means 'decreased' (and wouldn't take ついに with a 1M milestone).",
+            "Correct: 100万人に達した = reached 1 million.",
+            "沈んだ means 'sank'.",
+            "欠かした means 'skipped/missed'."
+          ]
+        },
+        {
+          "id": "m7q5",
+          "s": "引越し先の家具がまだ届かないので、（　　）ホテルに泊まることにした。",
+          "en": "The furniture for my new place hasn't arrived yet, so I decided to stay at a hotel for the time being.",
+          "c": ["着々と", "当分", "いちいち", "でたらめに"],
+          "ans": 1,
+          "tell": "当分 (= しばらく) = for the time being / for a while (Q25).",
+          "why": [
+            "着々と means 'steadily (progressing)'.",
+            "Correct: 当分 = for the time being.",
+            "いちいち means 'one by one / every single time (annoyed)'.",
+            "でたらめに means 'at random / recklessly'."
+          ]
+        },
+        {
+          "id": "m7q6",
+          "s": "彼は毎日ジョギングを（　　）続けているおかげで、60歳を過ぎても元気だ。",
+          "en": "Thanks to jogging every day without fail, he stays healthy even past 60.",
+          "c": ["離さず", "欠かさず", "奪わず", "空けず"],
+          "ans": 1,
+          "tell": "Never skip a daily habit → 欠かさない / 欠かさず (Q19!).",
+          "why": [
+            "離さず means 'without letting go (physically)'.",
+            "Correct: 欠かさず = without skipping a single day.",
+            "奪わず means 'without stealing/depriving'.",
+            "空けず means 'without leaving empty/open'."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m8-clock-listen",
+      "num": 8,
+      "jp": "当日の時間配分と聴解メモ術",
+      "title": "Exam-Day Hard-Wall Clock & Structured Listening Notes",
+      "tag": "Exam Execution",
+      "mockRefs": ["Pacing +20m", "Listening 問題1 (1/5)", "Listening 問題5 (0/4)"],
+      "why": "Two pure execution changes can add +10 scaled points with zero new Japanese: (1) obeying the minute-35 wall so Reading gets 70 minutes instead of 50, and (2) upgrading your blank-paper listening notes from linear writing to a Cross-Off List (問題1) and 4-Row Grid (問題5).",
+      "links": [
+        { "label": "Practice 聴解 問題1 (use Cross-Off)", "act": "listen-type", "t": "l1" },
+        { "label": "Practice 聴解 問題5 (use 4-Row Grid)", "act": "listen-type", "t": "l5" }
+      ],
+      "sections": [
+        {
+          "h": "Part 1: The 105-Minute Hard-Wall Schedule (Fix the +20 Min Bleed)",
+          "p": "On Mock #3, Vocab took 22m (+7) and Grammar took 33m (+13), pushing Reading to minute 55. On Sunday 6 Dec, treat 0:15 and 0:35 as unbreakable walls:",
+          "table": {
+            "cols": ["Clock", "Section", "Max Budget", "Hard-Wall Rule"],
+            "rows": [
+              ["0:00 → 0:15", "問題1–6 文字・語彙 (Q1–32)", "15 min", "問題1–3 in 6m · 問題4–5 in 6m · 問題6 MAX 3m. At 0:15, leave Vocab."],
+              ["0:15 → 0:35", "問題7–9 文法 (Q33–54)", "20 min", "問題7 9m · 問題8 5m · 問題9 6m. At 0:35, HARD STOP → flip to 問題14!"],
+              ["0:35 → 0:43", "問題14 情報検索 (Q74–75)", "8 min", "Choices first, scan conditions. Check bubble numbers 74–75! (You hit 2/2!)"],
+              ["0:43 → 0:58", "問題10 短文 ×5 (Q55–59)", "15 min", "STRICT 3 min per text. Pick & move when 3m is up."],
+              ["0:58 → 1:25", "問題11 中文 ×3 (Q60–68)", "27 min", "9 min per text. Underline questions FIRST."],
+              ["1:25 → 1:33", "問題12 統合理解 A・B (Q69–70)", "8 min", "Questions first → scan A & B for agreements/differences."],
+              ["1:33 → 1:43", "問題13 長文 (Q71–73)", "10 min", "Short on time? First + last paragraph → main-point question first."],
+              ["1:43 → 1:45", "Blank sweep", "2 min", "Fill EVERY empty bubble with one fixed number (never leave a 0-pt blank)."]
+            ]
+          },
+          "callout": "Math check: On Mock #3, reading 10 questions gave 5/10 (50%); guessing 11 gave 3/11 (27%). Getting 20 minutes back lets you read ~5 more questions — turning ~1.3 lucky guesses into ~3.5 real hits (+2.2 raw = +6 to +7 scaled points!)."
+        },
+        {
+          "h": "Part 2: Why Linear Notes Failed on Listening 問題1 (1/5) → The Cross-Off Method",
+          "p": "You already take notes throughout listening — great habit. The trap is that writing down every phrase linearly makes the FIRST task mentioned look loudest on your page (like the manager's data summary on Bunpro Q1 that got handed to someone else!).",
+          "steps": [
+            "1. Before the dialogue starts, the narrator asks: 男の人 / 女の人 はこの後まず何をしますか？ Circle ONLY that target speaker (e.g. write big 男 or 女) and skim the 4 printed choices.",
+            "2. As they talk, write the choice numbers 1 2 3 4 (or 2-char keywords) vertically. Put a tiny dot next to any task assigned to the target speaker.",
+            "3. THE KILL MOVE: The instant someone says 「それは私がやっておく」「もう終わっている」「後でいい」「佐藤さんに頼もう」— PHYSICALLY CROSS OUT (✕) that choice!",
+            "4. When the dialogue ends, IGNORE what you remember first — pick the LAST UN-CROSSED item still assigned to your target speaker, especially after 「じゃ、先に〜」「まず〜」."
+          ]
+        },
+        {
+          "h": "Part 3: Upgrading Notes for Listening 問題5 (0/4) → The 4-Row Grid",
+          "p": "問題5 throws 4 options + 2–3 attributes per option + 2 speakers' preferences at you. Linear notes turn into soup. Draw this grid in 3 seconds BEFORE the audio starts:",
+          "table": {
+            "cols": ["Row", "Write 2-Char Attributes While Listening", "Mark When Speakers React"],
+            "rows": [
+              ["1", "安・遠・予約要", "女✕ (too far) → slash row 1 for 女"],
+              ["2", "高・駅近・静", "男✕ (too expensive) → slash row 2 for 男"],
+              ["3", "中・新・狭", "男◯ (likes new) ← survives!"],
+              ["4", "広・古・駅近", "女◯ (needs space) ← survives!"]
+            ]
+          },
+          "list": [
+            "Keep each note to 1–2 kanji or symbols (安/高, 近/遠, 広/狭, 静, 夜, 無料). Never write full sentences — writing sentences makes you miss the next clause!",
+            "For 1-question 問題5 (no printed choices): the 4 options are ALWAYS introduced in order 1 → 2 → 3 → 4 during the first monologue. Number your 4 rows as they speak!",
+            "For 2-question 問題5 (printed choices on the page): write the attributes right next to the printed options 1–4, then track 男 and 女 separately as they eliminate options."
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "m8q1",
+          "s": "【時間管理】試験開始から35分。問題9の空欄がまだ2問残っている。次にとるべき行動は？",
+          "en": "35 minutes into the exam. You still have 2 blanks left in 問題9. What should you do next?",
+          "c": ["問題9はあと3分あれば解けそうなので最後まで粘る。", "残り2問を直感でマークし、すぐ問題14（情報検索）へ移る。", "問題9を飛ばして、問題10の最初から始める。", "空欄のままにして、後で戻るつもりで読解へ進む。"],
+          "ans": 1,
+          "tell": "Minute 35 is an UNBREAKABLE wall: bubble the 2 blanks immediately (never leave empty!) and jump to 問題14.",
+          "why": [
+            "That 'just 3 more minutes' is exactly how Mock #3 slipped to minute 55.",
+            "Correct: Mark them now so nothing stays blank, and protect your 70-minute reading window starting with 問題14.",
+            "Skipping 問題14 wastes your highest-accuracy reading points (2/2!).",
+            "Never leave blanks — if time runs out at 105m you lose the 25% guess odds."
+          ]
+        },
+        {
+          "id": "m8q2",
+          "s": "【聴解 問題1】上司「データのまとめ、君にお願いしようと思ってたんだけど、田中くんがもうやってくれたんだ。だから先に会議室の予約をして、資料の印刷は午後でいいよ。」\n問：部下はこの後まず何をしますか。",
+          "en": "Boss: 'I was going to ask you to summarize the data, but Tanaka already did it. So book the meeting room first; printing the handouts can wait until the afternoon.' What does the subordinate do first?",
+          "c": ["データをまとめる", "田中くんに連絡する", "会議室を予約する", "資料を印刷する"],
+          "ans": 2,
+          "tell": "Cross off 1 (もうやってくれた ✕) and 4 (午後でいい = later ✕) → survivor with 先に = #3!",
+          "why": [
+            "Reassigned/done trap (もうやってくれた ✕) — exact pattern that got you on Bunpro Q1!",
+            "Not requested.",
+            "Correct: 先に会議室の予約をして — the only uncrossed immediate task.",
+            "Deferred task (午後でいい ✕) — question asks まず (first)."
+          ]
+        },
+        {
+          "id": "m8q3",
+          "s": "【聴解 問題5 メモ訓練】4つの研修コースがある。\n1：無料・土日　2：有料・平日夜　3：無料・平日夜　4：有料・土日\n女「土日は子どもの用事があるし、できればお金はかけたくないな。」\n問：女の人はどのコースを選びますか。",
+          "en": "4 training courses: 1 Free/Wknd, 2 Paid/Wkday eve, 3 Free/Wkday eve, 4 Paid/Wknd. Woman: 'I have kid stuff on weekends, and I'd rather not spend money.' Which course does she pick?",
+          "c": ["1番", "2番", "3番", "4番"],
+          "ans": 2,
+          "tell": "Slash 土日 (1✕, 4✕) → slash 有料 (2✕) → only Row 3 (無料・平日夜) survives!",
+          "why": [
+            "Eliminated by 土日✕.",
+            "Eliminated by 有料✕.",
+            "Correct: Only row 3 survives both dealbreakers.",
+            "Eliminated by both 土日✕ and 有料✕."
+          ]
+        },
+        {
+          "id": "m8q4",
+          "s": "【時間管理】試験開始から13分。問題6（用法）に入ったばかりだが、1問目から迷っている。どうする？",
+          "en": "13 minutes in. You just reached 問題6 (Usage) and are stuck on the first word. What do you do?",
+          "c": ["4つの文を全部じっくり訳して確実に取る。", "1問30秒で対象・空間/時間・コロケーションだけ確認し、15分ちょうどで文法へ移る。", "問題6は全部空欄にして文法へ行く。", "問題6に8分使ってでも満点を狙う。"],
+          "ans": 1,
+          "tell": "Cap 問題6 at minute 15! Scan for domain/collocation in 30s each, mark, and start Q33 on time.",
+          "why": [
+            "Spending 7+ minutes on 問題6 cost you 11 reading questions on Mock #3.",
+            "Correct: Fast elimination + hard 0:15 exit protects Grammar and Reading.",
+            "Never leave blanks — always mark your best elimination.",
+            "Mock #3 showed 問題6 has the lowest points-per-minute ROI for you right now."
+          ]
+        }
+      ]
+    }
+  ],
+  "autopsy": {
+    "title": "Mock #3 Wrong-Answer Autopsy (All 31 Attempted Misses)",
+    "intro": "Every question you attempted and missed on Official 2018-07 N2 (+ 2016-12 問題8). Toggle Self-Test Mode to hide your old choice and the answer key so you can retry them cold before reading the breakdown.",
+    "notes": [
+      "Q53 (問題9, 道路のひみつ) was actually RIGHT — you chose 4 (工夫も見られる), which fits the existing heat-blocking pavement described in paragraph 4; the restored Chinese answer key had a typo (2).",
+      "Q63–73 (11 Reading questions: 問題11 texts 2–3, 問題12, 問題13) were untouched when the 105-minute clock ran out; bubbling '1' scored 3/11 (Q65, Q67, Q69). Reclaiming 20 minutes from Vocab/Grammar via Module 8 directly unlocks these."
+    ],
+    "items": [
+      {
+        "q": 4,
+        "cat": "vocab",
+        "part": "問題1 漢字読み",
+        "moduleId": "m7-vocab",
+        "prompt": "まだ【湿って】いるから、もう少し待ちましょう。",
+        "c": ["こおって", "にごって", "しめって", "たまって"],
+        "picked": 3,
+        "ans": 2,
+        "trap": "Kanji reading mix-up (湿る vs 溜まる)",
+        "whyWrong": "たまって is 溜まって ('accumulated'). 湿 (damp/humidity, as in 湿度 しつど) has the kun'yomi しめる.",
+        "whyRight": "湿っている (しめっている) = still damp/wet, so wait a bit longer (for laundry/paint/ground to dry).",
+        "approach": "Link 湿 to 湿度 (しつど, humidity) → wet/damp → しめる. Cross out こおる (凍る, freeze), にごる (濁る, muddy), たまる (溜まる, pile up)."
+      },
+      {
+        "q": 9,
+        "cat": "vocab",
+        "part": "問題2 表記",
+        "moduleId": "m7-vocab",
+        "prompt": "工場の入り口には夜間でも【けいび】の人がいる。",
+        "c": ["警秘", "警備", "係備", "係秘"],
+        "picked": 2,
+        "ans": 1,
+        "trap": "Sound-alike kanji swap (警 vs 係)",
+        "whyWrong": "係 (かかり/ケイ, person in charge/connection) does not mean guard/warn. Security uses 警 (as in 警察 けいさつ).",
+        "whyRight": "警備 (けいび) = security/guarding (警 warning/police + 備 prepare/defend).",
+        "approach": "Split the compound by meaning: 'security guard' needs 警 (police/alert, 警察) + 備 (defend/equip, 準備), not 係 (clerk) or 秘 (secret)."
+      },
+      {
+        "q": 17,
+        "cat": "vocab",
+        "part": "問題4 文脈規定",
+        "moduleId": "m7-vocab",
+        "prompt": "料理本を見ながら、自分の好みに合うように味付けを（　　）する。",
+        "c": ["コメント", "デザイン", "アレンジ", "ケア"],
+        "picked": 1,
+        "ans": 2,
+        "trap": "Katakana loanword shift (wasei-eigo)",
+        "whyWrong": "デザイン is visual design (buildings, clothes, websites) — you don't 'design' seasoning.",
+        "whyRight": "アレンジ in Japanese means 'adapt/tweak an existing recipe, hairstyle, or song to your own taste'.",
+        "approach": "With 料理 / 味付け / レシピ + 自分の好みに合うように, the standard Japanese katakana verb is always アレンジする."
+      },
+      {
+        "q": 19,
+        "cat": "vocab",
+        "part": "問題4 文脈規定",
+        "moduleId": "m7-vocab",
+        "prompt": "父は、どんなに忙しいときでも、朝の運動を（　　）。",
+        "c": ["空けない", "離さない", "奪わない", "欠かさない"],
+        "picked": 1,
+        "ans": 3,
+        "trap": "Collocation gap (運動を欠かさない)",
+        "whyWrong": "離さない means 'doesn't let go of / doesn't separate from' (hands, objects).",
+        "whyRight": "欠かさない (from 欠かす, leave out/skip) = never skips a daily habit: 朝の運動を欠かさない.",
+        "approach": "Cue: どんなに忙しいときでも + 朝の運動 (daily routine) → fixed N2 collocation 〜を欠かさない / 欠かさず."
+      },
+      {
+        "q": 20,
+        "cat": "vocab",
+        "part": "問題4 文脈規定",
+        "moduleId": "m7-vocab",
+        "prompt": "クイズの答えがわからなくて（　　）答えたのに、正解だった。",
+        "c": ["でたらめに", "わがままに", "ぎざぎざに", "ごちゃごちゃに"],
+        "picked": 2,
+        "ans": 0,
+        "trap": "Mimetic/adverb confusion",
+        "whyWrong": "ぎざぎざ means 'jagged/serrated' (like a saw blade or coin edge) — physical shape only.",
+        "whyRight": "でたらめに = at random / haphazardly / making it up blindly (答えたのに、正解だった!).",
+        "approach": "Check category: ぎざぎざ (shape), ごちゃごちゃ (messy pile), わがまま (selfish) — only でたらめに modifies answering a quiz."
+      },
+      {
+        "q": 21,
+        "cat": "vocab",
+        "part": "問題4 文脈規定",
+        "moduleId": "m7-vocab",
+        "prompt": "昨夜はこの冬でいちばんの寒さとなり、最低気温はマイナス20度に（　　）。",
+        "c": ["減った", "達した", "通じた", "沈んだ"],
+        "picked": 0,
+        "ans": 1,
+        "trap": "Direction/particle mismatch (〜に減る)",
+        "whyWrong": "減る means 'decrease in quantity/amount' (人数が減った), not temperature hitting a mark — and temperature dropping would use 下がった, not 減った.",
+        "whyRight": "達する (たっする) = reach a level/figure/extreme (マイナス20度に達した = reached -20°C).",
+        "approach": "Cue: [specific number/extreme] + に + [blank] → 達した (reach that mark, whether high or low extreme)."
+      },
+      {
+        "q": 22,
+        "cat": "vocab",
+        "part": "問題4 文脈規定",
+        "moduleId": "m7-vocab",
+        "prompt": "来月の結婚式に向けて準備が（　　）進んでいる。",
+        "c": ["着々と", "慎重に", "いちいち", "ぐんぐん"],
+        "picked": 2,
+        "ans": 0,
+        "trap": "Adverb tone mismatch",
+        "whyWrong": "いちいち means 'one by one / every single time (with annoyance)', e.g., いちいち文句を言う.",
+        "whyRight": "着々と (ちゃくちゃくと) = steadily, step by step according to plan — textbook partner of 準備が進んでいる.",
+        "approach": "Memorise the pair 準備が着々と進む (steady planned progress). ぐんぐん is rapid growth (背がぐんぐん伸びる); 慎重に is careful deliberation."
+      },
+      {
+        "q": 23,
+        "cat": "vocab",
+        "part": "問題5 類義語",
+        "moduleId": "m7-vocab",
+        "prompt": "車にボールを【当てて】、しかられた。",
+        "c": ["ぶつけて", "隠して", "落として", "詰めて"],
+        "picked": 3,
+        "ans": 0,
+        "trap": "Missed common verb synonym",
+        "whyWrong": "詰める (つめる) means 'pack/stuff in' (箱に詰める).",
+        "whyRight": "ぶつける = hit/crash something against something — exact synonym of ボールを車に当てる.",
+        "approach": "Visualize the scene: throwing a ball so it hits (当てる = ぶつける) a car and getting scolded."
+      },
+      {
+        "q": 24,
+        "cat": "vocab",
+        "part": "問題5 類義語",
+        "moduleId": "m7-vocab",
+        "prompt": "その作家は【あわれな】人生を送った。",
+        "c": ["退屈な", "おかしな", "かわいそうな", "不安な"],
+        "picked": 0,
+        "ans": 2,
+        "trap": "Unknown adjective guess",
+        "whyWrong": "退屈な (たいくつな) means 'boring/tedious'.",
+        "whyRight": "あわれな (哀れな) = pitiful / miserable / tragic = かわいそうな.",
+        "approach": "Link あわれ to 哀 (sorrow/pity, as in 悲哀) → かわいそうな."
+      },
+      {
+        "q": 25,
+        "cat": "vocab",
+        "part": "問題5 類義語",
+        "moduleId": "m7-vocab",
+        "prompt": "【当分】は使わない予定です。",
+        "c": ["これから", "全部", "今回", "しばらく"],
+        "picked": 2,
+        "ans": 3,
+        "trap": "Kanji literal guess (当 = this time)",
+        "whyWrong": "今回 means 'this one time'. 当分 is a span of time ('for the foreseeable future / for a while'), not a single occasion.",
+        "whyRight": "当分 (とうぶん) = for the time being / for a while = しばらく.",
+        "approach": "High-frequency N2/N3 word: 当分 = しばらく (often paired with 〜ない: 当分は使わない / 当分雨が続きそうだ)."
+      },
+      {
+        "q": 27,
+        "cat": "vocab",
+        "part": "問題5 類義語",
+        "moduleId": "m7-vocab",
+        "prompt": "テストの前日になって【じたばたしても】しかたない。",
+        "c": ["慌てても", "心配しても", "緊張しても", "悩んでも"],
+        "picked": 2,
+        "ans": 0,
+        "trap": "Close-emotion distractor (緊張 vs 慌てる)",
+        "whyWrong": "緊張する (きんちょう) is feeling tense/nervous internally, not frantically scrambling.",
+        "whyRight": "じたばたする = flail around / panic / scramble frantically at the last minute = 慌てる (あわてる).",
+        "approach": "じたばた has a physical thrashing/scrambling image → matches 慌てる (flustered panic), not quiet 心配/緊張/悩む."
+      },
+      {
+        "q": 28,
+        "cat": "vocab",
+        "part": "問題6 用法",
+        "moduleId": "m7-vocab",
+        "prompt": "【役目】の使い方として最もよいものはどれか。",
+        "c": [
+          "次の公演で、私は医者の役目を演じる。",
+          "健康のために、毎朝散歩することが役目になっている。",
+          "池田さんが今日の掃除の役目だ。",
+          "部下に仕事を教えるのは、課長の役目の一つだ。"
+        ],
+        "picked": 1,
+        "ans": 3,
+        "trap": "Role vs. personal habit (役目 vs 日課)",
+        "whyWrong": "#2 describes a personal daily habit — that's 日課 (にっか) or 習慣, not an assigned duty (役目). (#1 is 役 'acting role'; #3 is 当番 'person on duty'.)",
+        "whyRight": "#4: Teaching subordinates their job is one of a section chief's duties/roles (課長の役目の一つだ).",
+        "approach": "Test 役目 by replacing it with 'duty/responsibility of a role'. Only #4 fits 'a manager's duty'."
+      },
+      {
+        "q": 29,
+        "cat": "vocab",
+        "part": "問題6 用法",
+        "moduleId": "m7-vocab",
+        "prompt": "【最寄り】の使い方として最もよいものはどれか。",
+        "c": [
+          "最寄りの店までは、歩いて30分だ。",
+          "彼女は私の最寄りの友達だ。",
+          "最寄りの試験は来月にある。",
+          "電車の中で最寄りの人に足を踏まれた。"
+        ],
+        "picked": 2,
+        "ans": 0,
+        "trap": "Space vs. Time lock (最寄り = place only!)",
+        "whyWrong": "#3 uses 最寄り for time ('next exam'). 最寄り NEVER describes time or people (#2 親しい, #4 隣の) — only nearest place/facility.",
+        "whyRight": "#1: 'It is a 30-minute walk to the nearest shop (最寄りの店).' Pure physical distance.",
+        "approach": "Instant 問題6 kill rule: 最寄り = nearest STATION / SHOP / STOP (place only). Kill time & people sentences in 3 seconds."
+      },
+      {
+        "q": 30,
+        "cat": "vocab",
+        "part": "問題6 用法",
+        "moduleId": "m7-vocab",
+        "prompt": "【解約】の使い方として最もよいものはどれか。",
+        "c": [
+          "大臣は、内容に誤りがあったと述べ、昨日の発言を解約した。",
+          "1年の留学を終えて国へ帰るので、銀行の口座を解約した。",
+          "やむをえない理由により、A社との面会を解約した。",
+          "あの会社は今年は赤字を解約することができた。"
+        ],
+        "picked": 3,
+        "ans": 1,
+        "trap": "Kanji look-alike confusion (解約 vs 解消)",
+        "whyWrong": "#4 confuses 解約 ('cancel a contract') with 解消 ('eliminate a deficit/stress': 赤字を解消). #1 is 撤回 (retract); #3 is キャンセル/取り消し (meeting).",
+        "whyRight": "#2: Closing/canceling a bank account (銀行の口座を解約した) is a formal contract termination.",
+        "approach": "Look at 約 = 契約 (contract). Scan the 4 sentences for a CONTRACT, ACCOUNT, LEASE, or SUBSCRIPTION — only #2 has one!"
+      },
+      {
+        "q": 31,
+        "cat": "vocab",
+        "part": "問題6 用法",
+        "moduleId": "m7-vocab",
+        "prompt": "【演説】の使い方として最もよいものはどれか。",
+        "c": [
+          "卒業生代表の森さんは卒業式での演説で、先生方への感謝の気持ちを述べた。",
+          "首相は昨日の国会での演説で、経済対策を最優先するとの決意を述べた。",
+          "決勝進出が決まった中島選手は試合後の演説で、必ず優勝すると述べた。",
+          "A社の社長は記者会見の演説で、今後の事業方針について述べた。"
+        ],
+        "picked": 0,
+        "ans": 1,
+        "trap": "Domain/register scope (演説 = political/public address)",
+        "whyWrong": "#1 graduation speech is 挨拶 / 答辞 (とうじ) / スピーチ, not 演説. (#3 post-game = インタビュー; #4 press conference = 発表/挨拶.)",
+        "whyRight": "#2: The Prime Minister's policy address in the Diet (国会での演説) is the exact domain of 演説.",
+        "approach": "演説 = public political/ideological speech to persuade an audience (選挙演説・国会での演説・街頭演説)."
+      },
+      {
+        "q": 32,
+        "cat": "vocab",
+        "part": "問題6 用法",
+        "moduleId": "m7-vocab",
+        "prompt": "【きっぱり】の使い方として最もよいものはどれか。",
+        "c": [
+          "めがねをかけると、遠くの物もきっぱり見えるようになる。",
+          "このラーメンはもう何度も食べたので、きっぱり飽きてしまった。",
+          "鈴木さんは石川さんからのデートの誘いをきっぱり断った。",
+          "むかしのことはなかなかきっぱり思い出せない。"
+        ],
+        "picked": 3,
+        "ans": 2,
+        "trap": "Sound-alike adverb swap (きっぱり vs はっきり)",
+        "whyWrong": "#4 (and #1) test visual/memory clarity — that's はっきり! (#2 is すっかり 'completely'.)",
+        "whyRight": "#3: きっぱり断った ('flatly/firmly refused the date invitation') — decisive speech/action.",
+        "approach": "Lock the exact pair: きっぱり = 断る / やめる / 言う (decisive cut). はっきり = 見える / 思い出す / わかる (clear)."
+      },
+      {
+        "q": 34,
+        "cat": "grammar",
+        "part": "問題7 文法形式判断",
+        "moduleId": "m5-connectors",
+        "prompt": "（店の前で）\n客「すみません、開店はまだですか。」\n店員「（　　）開店いたしますので、もう少々お待ちください。」",
+        "c": ["いまにも", "まもなく", "ほとんど", "いつのまに"],
+        "picked": 0,
+        "ans": 1,
+        "trap": "Adverb pairing (いまにも requires 〜そうだ)",
+        "whyWrong": "いまにも ('at any second') expresses visual apprehension and MUST pair with 〜そうだ (e.g. いまにも泣き出しそうだ). It never goes with polite factual announcements.",
+        "whyRight": "まもなく = shortly / in just a moment — the exact formal adverb for scheduled openings, trains, and events.",
+        "approach": "See formal announcement (いたしますので、もう少々お待ちください) → まもなく. Only pick いまにも when you spot 〜そうだ."
+      },
+      {
+        "q": 37,
+        "cat": "grammar",
+        "part": "問題7 文法形式判断",
+        "moduleId": "m4-perspective",
+        "prompt": "散歩が大好きなうちの犬が、今日は散歩に（　　）。具合でも悪いのだろうか。",
+        "c": ["行きたがらなかった", "行かなければよかった", "行ってほしくなかった", "行きたくなかった"],
+        "picked": 2,
+        "ans": 0,
+        "trap": "N3 Core-Engine: 3rd-person desire (〜たがる vs 〜てほしい)",
+        "whyWrong": "行ってほしくなかった means 'didn't want [someone else] to go' — wrong grammatical owner! And #4 行きたくなかった is blocked for a 3rd person/animal.",
+        "whyRight": "行きたがらなかった = (3rd person/dog) showed no desire to go for a walk today.",
+        "approach": "Subject = うちの犬が (3rd person) + 具合でも悪いのだろうか (guessing from outside) → MUST use 〜たがる!"
+      },
+      {
+        "q": 38,
+        "cat": "grammar",
+        "part": "問題7 文法形式判断",
+        "moduleId": "m5-connectors",
+        "prompt": "市長は、記者会見で「高速道路建設に反対している市民も少なくないのだから、市長として、そのことを無視して建設計画を（　　）。」と述べた。",
+        "c": ["進めそうにない", "進めてもかまわない", "進めずにはいられない", "進めるわけにはいかない"],
+        "picked": 2,
+        "ans": 3,
+        "trap": "N2 Polarity flip (ずにはいられない vs わけにはいかない)",
+        "whyWrong": "進めずにはいられない means 'I can't help pushing the plan forward' (uncontrollable impulse) — the exact opposite of respecting citizens' opposition!",
+        "whyRight": "進めるわけにはいかない = 'as mayor, I cannot in good conscience push the plan forward while ignoring opposing citizens'.",
+        "approach": "Spot role/duty cue (市長として + 反対している市民も少なくないのだから) → moral/social restraint → 〜わけにはいかない."
+      },
+      {
+        "q": 39,
+        "cat": "grammar",
+        "part": "問題7 文法形式判断",
+        "moduleId": "m3-keigo",
+        "prompt": "（スピーチで）\n「本日は弊社創立50周年記念パーティーにお越しくださりありがとうございます。社長の小林でございます。社を代表して、私から一言ごあいさつ（　　）。」",
+        "c": ["されます", "うかがいます", "申し上げます", "おっしゃいます"],
+        "picked": 1,
+        "ans": 2,
+        "trap": "N3 Core-Engine: Humble verb confusion (うかがう vs 申し上げる)",
+        "whyWrong": "Good job eliminating respectful #1/#4 because of 私から! But うかがいます means 'humbly ask / hear / visit' — you don't ask/visit a greeting.",
+        "whyRight": "ごあいさつ申し上げます = 'I humbly offer a few words of greeting' — fixed formal speech phrase.",
+        "approach": "Memorise the 4 outgoing humble offers: ごあいさつ / お礼 / お詫び / お祝い + 申し上げます."
+      },
+      {
+        "q": 40,
+        "cat": "grammar",
+        "part": "問題7 文法形式判断",
+        "moduleId": "m5-connectors",
+        "prompt": "そのバッグは、どこにでもあるような物なのに、人気歌手が愛用している（　　）、1万個も売れたそうだ。",
+        "c": ["とすること", "というだけ", "とすることを", "というだけで"],
+        "picked": 1,
+        "ans": 3,
+        "trap": "Missing clause-linking particle (で)",
+        "whyWrong": "Bare というだけ is a noun phrase that cannot link across a comma into 1万個も売れたそうだ.",
+        "whyRight": "というだけで = 'merely by the fact that [a popular singer uses it], 10,000 sold!'. The で turns it into a reason/means clause.",
+        "approach": "Blank right before a comma (、) followed by a surprising result (のに…も売れた) → check that the choice ends with a linking particle (で)!"
+      },
+      {
+        "q": 41,
+        "cat": "grammar",
+        "part": "問題7 文法形式判断",
+        "moduleId": "m2-trans",
+        "prompt": "ホテルのフロント係として働き始めたころは、「どんなに忙しくてもお客様には疲れた顔を（　　）。」と先輩によく注意された。",
+        "c": ["見せないために", "見えないこと", "見せないように", "見えないもの"],
+        "picked": 3,
+        "ans": 2,
+        "trap": "N3 Core-Engine: 自他動詞 (を → 見せる) + instruction ending",
+        "whyWrong": "疲れた顔を has particle を, which immediately kills intransitive 見えない (#2 and #4)! And #1 ために cannot end a quoted reminder.",
+        "whyRight": "見せないように = '(make sure) not to show a tired face' — transitive 見せる + polite instruction ように.",
+        "approach": "Two 2-second checks: (1) を → transitive 見せる (#1/#3 only). (2) Quoted warning with 注意された → ように (#3)."
+      },
+      {
+        "q": 43,
+        "cat": "grammar",
+        "part": "問題7 文法形式判断",
+        "moduleId": "m1-voice",
+        "prompt": "X社に入社すると、新入社員は、まず電話の応対の練習を2週間（　　）。",
+        "c": ["させられるそうだ", "させるつもりだ", "させられたままだ", "させているところだ"],
+        "picked": 3,
+        "ans": 0,
+        "trap": "N3 Core-Engine: Causative-passive & aspect",
+        "whyWrong": "させているところだ is (a) active causative ('new hires are making someone else practice') AND (b) right-this-second aspect ('in the middle of doing it now'), clashing with general company rule X社に入社すると.",
+        "whyRight": "させられるそうだ = '(I hear that) new hires are made to practice phone etiquette for two weeks'.",
+        "approach": "Subject = 新入社員は (the ones being trained) + 練習を → causative-passive させられる! Then general policy → hearsay そうだ."
+      },
+      {
+        "q": 44,
+        "cat": "grammar",
+        "part": "問題7 文法形式判断",
+        "moduleId": "m4-perspective",
+        "prompt": "田中「次回の勉強会のテーマは何にしましょうか。」\n山下「私は消費者心理に興味があります。」\n石川「それも面白そうですが、私はアンケートの分析方法を（　　）。」",
+        "c": [
+          "取り上げようとするでしょうか",
+          "取り上げるようになるでしょうか",
+          "取り上げたいのだろうと思います",
+          "取り上げてみてはどうかと思います"
+        ],
+        "picked": 0,
+        "ans": 3,
+        "trap": "N3 Core-Engine: Polite meeting proposal ending",
+        "whyWrong": "取り上げようとするでしょうか means 'will I/we attempt to take up…?' — ようとする describes trying/about-to, not making a polite suggestion.",
+        "whyRight": "取り上げてみてはどうかと思います = 'I think it might be good to try taking up survey analysis methods' — standard Japanese meeting proposal.",
+        "approach": "Dialogue context = choosing a topic (何にしましょうか) + 私は… → look for a soft proposal ending (〜てみてはどうかと思います / 〜てはどうでしょうか)."
+      },
+      {
+        "q": 46,
+        "cat": "grammar",
+        "part": "問題8 並べ替え★ (2016-12)",
+        "moduleId": "m5-connectors",
+        "prompt": "就職したときに　＿＿　＿＿　★　＿＿　とうとう壊れたので、買い換えることにした。",
+        "c": ["ずっと", "買って以来", "かばんが", "使っていた"],
+        "picked": 1,
+        "ans": 3,
+        "trap": "Slot ordering (edge-anchoring miss)",
+        "whyWrong": "買って以来 ('ever since buying it') must attach straight to 就職したときに in Slot 1, NOT the ★ (Slot 3).",
+        "whyRight": "Full order: 就職したときに [2 買って以来] [1 ずっと] [★4 使っていた] [3 かばんが] とうとう壊れたので… ('The bag I'd been using ever since buying it when I started work finally broke').",
+        "approach": "Anchor both edges first: 就職したときに → [2 買って以来] (Slot 1); [3 かばんが] → とうとう壊れた (Slot 4). Middle = [1 ずっと] [★4 使っていた]."
+      },
+      {
+        "q": 52,
+        "cat": "grammar",
+        "part": "問題9 文章の文法",
+        "moduleId": "m5-connectors",
+        "prompt": "（『道路のひみつ』：第2段落＝雨水を逃がす道路の例。第3段落の冒頭）\n［ 52 ］、寒い地域では雪や氷が原因でスリップ事故が多発する。そのため、雪や氷を砕く機能をもった道路が開発されている。",
+        "c": ["また", "すると", "こうして", "したがって"],
+        "picked": 1,
+        "ans": 0,
+        "trap": "Passage connector confusion (また vs すると)",
+        "whyWrong": "すると ('thereupon / and then') links a specific action to an immediate surprising result in a narrative — snow accidents don't happen *as a result* of rain-draining highways.",
+        "whyRight": "また ('in addition / also') introduces the 2nd parallel example of clever road technology (Example 1: rain → また、Example 2: snow/ice).",
+        "approach": "Map the essay skeleton: Para 2 = 例えば (rain), Para 3 = また (snow), Para 4 = 温度を下げる工夫も見られる (heat). Parallel list → また!"
+      },
+      {
+        "q": 56,
+        "cat": "reading",
+        "part": "問題10 短文",
+        "moduleId": "m6-reading-traps",
+        "excerpt": "学生や聴衆より一段高いところに立って話す。するとビックリするほど場の隅々まで見通せるのだが、聞き手からの反応は鈍くなる。…一方で、平坦なところから、則ち同一の目線で話しかけると、活発な意見交換が期待できる。ところが今度は全体に目が配れない。\n（注3）平坦な：ここでは、同じ高さの",
+        "prompt": "話すときの高さについて、筆者の考えに合うのはどれか。",
+        "c": [
+          "高い場所から話すと、聞き手の反応が見にくい。",
+          "高い場所から話すと、聞き手が反対意見を言いやすくなる。",
+          "同じ高さで話すと、聞き手が反応しにくい。",
+          "同じ高さで話すと、聞き手が発言しやすくなる。"
+        ],
+        "picked": 2,
+        "ans": 3,
+        "trap": "Swapped A / B contrast (一方で)",
+        "whyWrong": "#3 attached 'listeners react less' (反応は鈍くなる — which belongs to 高いところ!) to 同じ高さ (same height). Classic A/B swap!",
+        "whyRight": "#4: Same height (平坦なところ = 注3 同じ高さの) → 活発な意見交換が期待できる → paraphrased as 聞き手が発言しやすくなる.",
+        "approach": "Box 一方で and split two columns: [高: 見通せる / 反応鈍い] vs [同: 活発な意見交換 / 目が配れない]. Check choice's subject against the right column."
+      },
+      {
+        "q": 57,
+        "cat": "reading",
+        "part": "問題10 短文",
+        "moduleId": "m6-reading-traps",
+        "excerpt": "しかし行動を止めてまでして考えるのは避けよう。行動があなたの思考を止めることはない。むしろ思考を加速させ、改善させる効果があることを知ってほしい。\n行動し、変化する状況の中で考えつづけることを実践するのはかなり勇気が要るだろう。…しかし、そうすることで最速の思考が生み出されるのだ。",
+        "prompt": "筆者の考えに合うのはどれか。",
+        "c": [
+          "行動を止めずに考えつづけることで、思考はより加速する。",
+          "行動を止めて、深く思考することも必要だ。",
+          "変化する状況の中で、行動を加速することが大切だ。",
+          "考えつづけていれば、さらに勇気が持てるようになる。"
+        ],
+        "picked": 3,
+        "ans": 0,
+        "trap": "Flipped cause & effect (勇気が要る vs 勇気が持てる)",
+        "whyWrong": "#4 reverses the sentence: the text says practicing this *requires* courage (勇気が要る), NOT that thinking *produces* more courage (勇気が持てるようになる).",
+        "whyRight": "#1 combines 行動を止めるな + 考えつづける + 思考を加速させ / 最速の思考が生み出される — the writer's exact thesis.",
+        "approach": "Box しかし and むしろ! Never pick a choice just because it repeats a vivid noun (勇気) — verify the verb and cause→effect arrow."
+      },
+      {
+        "q": 59,
+        "cat": "reading",
+        "part": "問題10 短文",
+        "moduleId": "m6-reading-traps",
+        "excerpt": "もちろん、人の成功を見て、それを全面的に「真似る」のは、アイデアを盗んだとか、猿真似をしたとかいわれて、非難されても仕方がない。\nしかしながら、人のいいところを参考にして、自分なりの方法を工夫して努力していくのは、まともな人のすることである。",
+        "prompt": "筆者の考えに合うのはどれか。",
+        "c": [
+          "成功を目指して何も考えずに努力することが大切だ。",
+          "人の成功例は参考にしないほうがいい。",
+          "人の真似を続けていれば、必ず成功できる。",
+          "人のいいところを見て工夫すれば、成功につながる。"
+        ],
+        "picked": 2,
+        "ans": 3,
+        "trap": "Rejected もちろん view + extreme word (必ず)",
+        "whyWrong": "#3 has TWO huge red flags: (1) the writer explicitly criticizes blind copying (真似る) inside もちろん, and (2) 必ず ('guaranteed') is far stronger than the text's 確率はかなり高い.",
+        "whyRight": "#4 matches the claim right after しかしながら: 人のいいところを参考にして、自分なりの方法を工夫して → 成功につながる.",
+        "approach": "Box もちろん (reject what follows!) and しかしながら (real claim!). Kill any choice containing 必ず unless the text guarantees it."
+      },
+      {
+        "q": 60,
+        "cat": "reading",
+        "part": "問題11 中文 (Text 1)",
+        "moduleId": "m6-reading-traps",
+        "excerpt": "大学の先生のイメージとは、一般的にはどのようなものだろうか。…確かにそれに近い人はいるのだが、もちろんそうでない人も多い。これは政治家、警察官、医者などにも当てはまることであり、私たちはどうしても先入観を持ってしまうため、それが誤解を生む原因になるのだ。\n（注2）先入観：思い込み",
+        "prompt": "大学の先生の例を挙げて、筆者が述べていることは何か。",
+        "c": [
+          "職業の一般的なイメージは実態と合っている。",
+          "周囲と違うイメージを持つと誤解が生まれる。",
+          "思い込みから誤解が生まれる。",
+          "誰でも誤解をしてしまうことがある。"
+        ],
+        "picked": 1,
+        "ans": 2,
+        "trap": "Missed footnote gloss + buzzword copy (周囲 / イメージ)",
+        "whyWrong": "#2 grabbed the words 周囲 and イメージ from earlier in the paragraph and invented 'having a different image from those around you' — the text says the opposite (having a *stereotyped* preconception!).",
+        "whyRight": "#3 literally substitutes the footnote gloss (注2) 先入観：思い込み into 先入観を持ってしまうため、それが誤解を生む原因になるのだ → 思い込みから誤解が生まれる.",
+        "approach": "Always check the (注) footnotes! When an example paragraph ends with 〜なのだ, that last line + its footnote IS the answer."
+      },
+      {
+        "q": 62,
+        "cat": "reading",
+        "part": "問題11 中文 (Text 1)",
+        "moduleId": "m6-reading-traps",
+        "excerpt": "また、誤解のプラスといえる面にも気が付いた。それは誤解によって人々の考えに自然に多様性が生まれるということだ。様々な意見があることは、健全な社会のための重要な要素である。",
+        "prompt": "筆者によると、誤解の良い点はどのようなことか。",
+        "c": [
+          "いろいろな考えが生まれることになる。",
+          "自分の考えの誤りに気付くことができる。",
+          "人に対する間違った見方が変えられる。",
+          "多様な考えを自然に受け入れられるようになる。"
+        ],
+        "picked": 3,
+        "ans": 0,
+        "trap": "Verbatim buzzword copy with swapped ending",
+        "whyWrong": "#4 copied 多様 and 自然に verbatim to bait your eyes, then swapped 生まれる ('are born/arise') into 受け入れられるようになる ('become able to accept') — NOT in the text!",
+        "whyRight": "#1 cleanly paraphrases 多様性が生まれる → いろいろな考えが生まれることになる (exact same verb, plain synonym for 多様性).",
+        "approach": "Textbook JLPT law: distrust choices that copy 2+ fancy words verbatim (多様・自然に); read to the final verb! Reward clean paraphrases (多様性 → いろいろな考え)."
+      }
+    ]
+  }
+}
