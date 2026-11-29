@@ -8,7 +8,7 @@
   const G = window.Sync || null; // gist sync (js/sync.js). Missing means sync stays off.
   // This build. version.json on the site holds the newest; a page left open on an older build stops
   // syncing and reloads itself, so old sync code never runs against newer progress. Bump both together.
-  const APP_VERSION = "2026-11-29.1";
+  const APP_VERSION = "2026-11-29.2";
   const app = document.getElementById("app");
   const KEYS = { state: "n2drill.state.v2", settings: "n2drill.settings.v2", sync: "n2drill.sync.v1", wk: "n2drill.wk.v1", pack: "n2drill.pack.v1" };
   // rlFrom: the day reading and listening join Today. Before it they show as optional blocks.
@@ -1216,9 +1216,31 @@
               .map((r) => `<tr>${r.map((c) => `<td class="jp">${esc(c)}</td>`).join("")}</tr>`)
               .join("")}</tbody></table></div>`
           : "";
+        const diag = s.diagram
+          ? `<div class="pack-diag">
+              ${s.diagram.caption ? `<p class="small muted" style="margin:0 0 8px">${esc(s.diagram.caption)}</p>` : ""}
+              <div class="pack-frames">${s.diagram.frames
+                .map(
+                  (fr) => `<div class="pack-frame">
+                    <div class="pf-head"><b>${esc(fr.step)}</b>${fr.target ? `<span class="pf-target jp">${esc(fr.target)}</span>` : ""}</div>
+                    ${fr.hear ? `<div class="pf-hear jp">${esc(fr.hear)}</div>` : ""}
+                    <div class="pack-paper">${fr.rows
+                      .map(
+                        (r) => `<div class="pf-row ${esc(r.st || "idle")}">
+                          <span class="pf-n">${esc(r.n)}</span>
+                          <span class="pf-txt jp">${esc(r.txt)}</span>
+                          ${r.tag ? `<span class="pf-tag jp">${esc(r.tag)}</span>` : ""}
+                        </div>`,
+                      )
+                      .join("")}</div>
+                  </div>`,
+                )
+                .join("")}</div>
+            </div>`
+          : "";
         const note = s.note ? `<p class="small muted" style="margin-top:8px">${esc(s.note)}</p>` : "";
         const callout = s.callout ? `<div class="pack-callout jp">${esc(s.callout)}</div>` : "";
-        return `<div class="card pack-sec"><h3>${esc(s.h)}</h3>${p}${steps}${tbl}${list}${note}${callout}</div>`;
+        return `<div class="card pack-sec"><h3>${esc(s.h)}</h3>${p}${steps}${diag}${tbl}${list}${note}${callout}</div>`;
       })
       .join("");
 

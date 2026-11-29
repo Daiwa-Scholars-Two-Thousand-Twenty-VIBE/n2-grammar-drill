@@ -1109,31 +1109,113 @@
           "callout": "Math check: On Mock #3, reading 10 questions gave 5/10 (50%); guessing 11 gave 3/11 (27%). Getting 20 minutes back lets you read ~5 more questions — turning ~1.3 lucky guesses into ~3.5 real hits (+2.2 raw = +6 to +7 scaled points!)."
         },
         {
-          "h": "Part 2: Why Linear Notes Failed on Listening 問題1 (1/5) → The Cross-Off Method",
-          "p": "You already take notes throughout listening — great habit. The trap is that writing down every phrase linearly makes the FIRST task mentioned look loudest on your page (like the manager's data summary on Bunpro Q1 that got handed to someone else!).",
+          "h": "Part 2: The 問題1 Cross-Off Method (Visual Walkthrough)",
+          "p": "You already take notes throughout listening — great habit. The reason linear notes still missed 4 of 5 on 問題1 is that writing every phrase down makes the FIRST task mentioned look loudest on the page (like the manager's data summary on Bunpro Q1 that got handed to someone else). On the real exam, mark directly on the 4 printed choices (or write 1–4 vertically) and PHYSICALLY SLASH every eliminated choice the instant you hear a kill phrase.",
           "steps": [
-            "1. Before the dialogue starts, the narrator asks: 男の人 / 女の人 はこの後まず何をしますか？ Circle ONLY that target speaker (e.g. write big 男 or 女) and skim the 4 printed choices.",
-            "2. As they talk, write the choice numbers 1 2 3 4 (or 2-char keywords) vertically. Put a tiny dot next to any task assigned to the target speaker.",
-            "3. THE KILL MOVE: The instant someone says 「それは私がやっておく」「もう終わっている」「後でいい」「佐藤さんに頼もう」— PHYSICALLY CROSS OUT (✕) that choice!",
-            "4. When the dialogue ends, IGNORE what you remember first — pick the LAST UN-CROSSED item still assigned to your target speaker, especially after 「じゃ、先に〜」「まず〜」."
-          ]
+            "1. Circle the TARGET SPEAKER (男 or 女) the instant the narrator asks the question (e.g. 「男の人はこの後まず何をしますか」). Ignore tasks assigned to the other speaker!",
+            "2. Skim the 4 printed choices during the pause — underline just 1 keyword per choice (資料, 会議室, コピー, メール).",
+            "3. As the dialogue runs, put a dot (・) beside any task linked to your target, and IMMEDIATELY SLASH (✕) any choice that gets handed to someone else, already finished, cancelled, or pushed to later.",
+            "4. At the end, trust your pencil, not your memory: pick the ONLY uncrossed choice (or the one circled ◎ after まず / 先に)."
+          ],
+          "diagram": {
+            "caption": "How your paper evolves in real time during one 問題1 item (Target: 男の人 — what does he do FIRST?)",
+            "frames": [
+              {
+                "step": "1. Before audio (5s)",
+                "target": "Target: 【男】まず?",
+                "hear": "Narrator:「男の人はこの後まず何をしますか。」",
+                "rows": [
+                  { "n": "1", "txt": "データをまとめる", "st": "idle", "tag": "" },
+                  { "n": "2", "txt": "会議室を予約する", "st": "idle", "tag": "" },
+                  { "n": "3", "txt": "資料をコピーする", "st": "idle", "tag": "" },
+                  { "n": "4", "txt": "メールを送る", "st": "idle", "tag": "" }
+                ]
+              },
+              {
+                "step": "2. Trap #1: Handed off",
+                "target": "Target: 【男】",
+                "hear": "女「データのまとめ、田中さんがもうやってくれたんだって。」",
+                "rows": [
+                  { "n": "1", "txt": "データをまとめる", "st": "cross", "tag": "✕ 済/他人" },
+                  { "n": "2", "txt": "会議室を予約する", "st": "idle", "tag": "" },
+                  { "n": "3", "txt": "資料をコピーする", "st": "idle", "tag": "" },
+                  { "n": "4", "txt": "メールを送る", "st": "idle", "tag": "" }
+                ]
+              },
+              {
+                "step": "3. Trap #2: Later / Other speaker",
+                "target": "Target: 【男】",
+                "hear": "女「メールは私が送っておくね。コピーは明日の朝でいいよ。」",
+                "rows": [
+                  { "n": "1", "txt": "データをまとめる", "st": "cross", "tag": "✕ 済" },
+                  { "n": "2", "txt": "会議室を予約する", "st": "idle", "tag": "" },
+                  { "n": "3", "txt": "資料をコピーする", "st": "cross", "tag": "✕ 明日" },
+                  { "n": "4", "txt": "メールを送る", "st": "cross", "tag": "✕ 女がやる" }
+                ]
+              },
+              {
+                "step": "4. Final Lock → Pick survivor!",
+                "target": "Target: 【男】→ #2!",
+                "hear": "女「じゃあ、先に会議室を押さえておいてもらえる？」男「わかりました。」",
+                "rows": [
+                  { "n": "1", "txt": "データをまとめる", "st": "cross", "tag": "✕" },
+                  { "n": "2", "txt": "会議室を予約する", "st": "win", "tag": "◎ 先に!" },
+                  { "n": "3", "txt": "資料をコピーする", "st": "cross", "tag": "✕" },
+                  { "n": "4", "txt": "メールを送る", "st": "cross", "tag": "✕" }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "h": "問題1 Kill Phrases (✕) vs. Lock Phrases (◎) & The Order Trap",
+          "p": "Train your ear to react physically with your pencil the millisecond you hear these cues:",
+          "table": {
+            "cols": ["Pencil Move", "What You Hear", "Meaning"],
+            "rows": [
+              ["✕ SLASH (Other person)", "私がやっておく / こちらでやります / 〜さんに頼んだ / 〜さんが引き受けてくれた", "Not the target speaker's job anymore — kill it!"],
+              ["✕ SLASH (Already done)", "もう済んでいる / さっき終わった / すでに送った", "Already completed — kill it!"],
+              ["✕ SLASH (Wrong time)", "〜は後でいい / 午後にして / 明日でいい / 今はしなくていい", "Not what they do FIRST — kill it!"],
+              ["✕ SLASH (Cancelled)", "〜はやめておこう / 〜は不要になった / やっぱりいいよ", "Dropped from the plan — kill it!"],
+              ["◎ CIRCLE (Immediate lock)", "まず〜 / 先に〜 / とりあえず〜 / じゃあ、〜お願いできる？", "Confirmed first action — circle this choice!"]
+            ]
+          },
+          "callout": "THE ORDER TRAP (worth 1–2 questions per paper!): When BOTH A and B belong to the target speaker, watch the connector: 「Aしてから、Bをして」 → A is FIRST (◎A, ✕B). 「Bをする前に、Aをして」 → A is STILL FIRST (✕B, ◎A)! Never just pick the last verb you heard — check てから vs 前に!"
         },
         {
           "h": "Part 3: Upgrading Notes for Listening 問題5 (0/4) → The 4-Row Grid",
-          "p": "問題5 throws 4 options + 2–3 attributes per option + 2 speakers' preferences at you. Linear notes turn into soup. Draw this grid in 3 seconds BEFORE the audio starts:",
-          "table": {
-            "cols": ["Row", "Write 2-Char Attributes While Listening", "Mark When Speakers React"],
-            "rows": [
-              ["1", "安・遠・予約要", "女✕ (too far) → slash row 1 for 女"],
-              ["2", "高・駅近・静", "男✕ (too expensive) → slash row 2 for 男"],
-              ["3", "中・新・狭", "男◯ (likes new) ← survives!"],
-              ["4", "広・古・駅近", "女◯ (needs space) ← survives!"]
+          "p": "問題5 throws 4 options + 2–3 attributes per option + 2 speakers' preferences at you. Linear notes turn into soup. Draw 4 rows (1–4) in 3 seconds BEFORE the audio starts, jot 2-character tags only, and slash rows on every dealbreaker:",
+          "diagram": {
+            "caption": "Visual 4-Row Grid for 問題5 (2-question type: which option do the Man and Woman each choose?)",
+            "frames": [
+              {
+                "step": "1. Monologue: fill 2-char tags",
+                "target": "4 options introduced 1→4",
+                "hear": "説明「1番は安いが遠い、2番は高いが駅近で静か、3番は新しく中価格だが狭い、4番は広いが古い…」",
+                "rows": [
+                  { "n": "1", "txt": "安・遠・予約要", "st": "dot", "tag": "" },
+                  { "n": "2", "txt": "高・駅近・静", "st": "dot", "tag": "" },
+                  { "n": "3", "txt": "中・新・狭", "st": "dot", "tag": "" },
+                  { "n": "4", "txt": "広・古・駅近", "st": "dot", "tag": "" }
+                ]
+              },
+              {
+                "step": "2. Dialogue: slash dealbreakers",
+                "target": "Track 男 & 女 separately",
+                "hear": "男「高いのは無理、古いのも嫌だな」→ 2✕ 4✕ (and too far 1✕) → 男=3! 女「狭いのは困る、遠いのも…」→ 1✕ 3✕ (high price 2✕) → 女=4!",
+                "rows": [
+                  { "n": "1", "txt": "安・遠・予約要", "st": "cross", "tag": "男✕ 女✕ (遠)" },
+                  { "n": "2", "txt": "高・駅近・静", "st": "cross", "tag": "男✕ 女✕ (高)" },
+                  { "n": "3", "txt": "中・新・狭", "st": "win", "tag": "◎ 男 (新) · 女✕(狭)" },
+                  { "n": "4", "txt": "広・古・駅近", "st": "win", "tag": "◎ 女 (広) · 男✕(古)" }
+                ]
+              }
             ]
           },
           "list": [
-            "Keep each note to 1–2 kanji or symbols (安/高, 近/遠, 広/狭, 静, 夜, 無料). Never write full sentences — writing sentences makes you miss the next clause!",
+            "Keep each tag to 1–2 kanji or symbols (安/高, 近/遠, 広/狭, 静, 夜, 無料). Never write full sentences — writing sentences makes you miss the next clause!",
             "For 1-question 問題5 (no printed choices): the 4 options are ALWAYS introduced in order 1 → 2 → 3 → 4 during the first monologue. Number your 4 rows as they speak!",
-            "For 2-question 問題5 (printed choices on the page): write the attributes right next to the printed options 1–4, then track 男 and 女 separately as they eliminate options."
+            "For 2-question 問題5 (printed choices on the page): write the 2-char tags right beside printed choices 1–4, then mark 男✕ / 女✕ as they eliminate options."
           ]
         }
       ],
@@ -1192,6 +1274,34 @@
             "Correct: Fast elimination + hard 0:15 exit protects Grammar and Reading.",
             "Never leave blanks — always mark your best elimination.",
             "Mock #3 showed 問題6 has the lowest points-per-minute ROI for you right now."
+          ]
+        },
+        {
+          "id": "m8q5",
+          "s": "【聴解 問題1・順序トラップ】先輩「会場のいすを並べる前に、まず受付の看板を出しておいて。あ、マイクのテストは私がやっておくね。」\n問：後輩はこの後まず何をしますか。",
+          "en": "Senior: 'Before lining up the chairs in the hall, first put out the reception sign. Oh, I'll handle the mic test myself.' What does the junior do first?",
+          "c": ["会場のいすを並べる", "受付の看板を出す", "マイクのテストをする", "先輩を手伝う"],
+          "ans": 1,
+          "tell": "Bの前に、まずA → slash B (いす ✕ later) and slash マイク (私がやっておく ✕) → ◎ #2 看板を出す!",
+          "why": [
+            "いすを並べる comes AFTER 前に — it is the second task, not first (✕ later).",
+            "Correct: 「並べる前に、まず受付の看板を出しておいて」 → #2 is first!",
+            "マイクのテスト is taken by the senior (私がやっておく ✕).",
+            "Not requested."
+          ]
+        },
+        {
+          "id": "m8q6",
+          "s": "【聴解 問題1・消去法】女「旅行のホテル予約、もう済んだ？」男「うん、さっき完了したよ。電車の切符も買っておこうか？」女「切符は明日一緒に買おう。それより先に、ガイドブックを図書館で借りてきてくれる？」\n問：男の人はこの後まず何をしますか。",
+          "en": "Woman: 'Did you book the hotel?' Man: 'Yep, just finished. Should I buy train tickets too?' Woman: 'Let's buy tickets together tomorrow. Before that, could you go borrow a guidebook from the library?' What does the man do first?",
+          "c": ["ホテルを予約する", "電車の切符を買う", "ガイドブックを借りに行く", "女の人と相談する"],
+          "ans": 2,
+          "tell": "Slash 1 (さっき完了 ✕ already done) + slash 2 (明日 ✕ tomorrow) → survivor with 先に = #3!",
+          "why": [
+            "Already finished (さっき完了 ✕).",
+            "Deferred until tomorrow (明日一緒に ✕).",
+            "Correct: それより先に、ガイドブックを図書館で借りてきて → #3!",
+            "Not a task asked of him."
           ]
         }
       ]

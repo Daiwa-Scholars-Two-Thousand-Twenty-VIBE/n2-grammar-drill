@@ -1056,3 +1056,86 @@ body.eink .traptag, body.eink .fell { color: #000; border-color: #000; }
 body.eink .pack-stat, body.eink .pack-why, body.eink .pack-callout, body.eink .pack-q .excerpt, body.eink .pack-sec th { background: #fff; }
 body.eink .pack-opt.right { border-width: 3px; }
 body.eink .pack-opt.wrong { border-style: dashed; }
+
+/* Revision Pack visual note-taking diagrams */
+.pack-diag { margin: 12px 0 6px; }
+.pack-frames {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.pack-frame {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel-2);
+  padding: 10px;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+.pf-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+}
+.pf-target {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  white-space: nowrap;
+}
+.pf-hear {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--muted);
+  border-left: 2px solid var(--line);
+  padding-left: 7px;
+}
+.pack-paper {
+  background: var(--panel);
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  padding: 6px 8px;
+  display: grid;
+  gap: 4px;
+}
+.pf-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 0.84rem;
+  padding: 3px 5px;
+  border-radius: 6px;
+}
+.pf-n {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.pf-txt { flex: 1; min-width: 0; }
+.pf-tag { font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
+.pf-row.cross .pf-txt { text-decoration: line-through 2px; color: var(--muted); opacity: 0.7; }
+.pf-row.cross .pf-n { border-style: dashed; opacity: 0.55; }
+.pf-row.cross .pf-tag { color: var(--bad); }
+.pf-row.win { background: var(--good-bg); border: 1.5px solid var(--good); font-weight: 700; }
+.pf-row.win .pf-n { border-color: var(--good); color: var(--good); }
+.pf-row.win .pf-tag { color: var(--good); }
+@media (max-width: 600px) {
+  .pack-frames { grid-template-columns: 1fr; }
+}
+body.eink .pack-frame, body.eink .pack-paper, body.eink .pf-row.win { background: #fff; }
+body.eink .pf-row.win { border: 2px solid #000; }
+body.eink .pf-target, body.eink .pf-row.cross .pf-tag, body.eink .pf-row.win .pf-tag { color: #000; border-color: #000; }
