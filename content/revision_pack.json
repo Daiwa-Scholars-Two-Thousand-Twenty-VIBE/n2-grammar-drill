@@ -91,8 +91,9 @@
       "mockRefs": ["Q43"],
       "why": "On Q43 (新入社員は、まず電話の応対の練習を2週間 ___), you picked active causative させているところだ instead of causative-passive させられるそうだ. Whenever a sentence tests voice, check who sits before は/が first — that alone eliminates 2–3 choices in 3 seconds.",
       "links": [
+        { "label": "Drill mixed 自他動詞 × 受身・使役 (12)", "act": "engine-drill", "t": "mixed" },
         { "label": "Watch Lesson Video: 受身・使役・使役受身", "act": "nav", "to": "video/P3-6" },
-        { "label": "Drill P3-6 in the main bank", "act": "point-drill", "id": "P3-6" }
+        { "label": "Drill 受身・使役 only (10)", "act": "engine-drill", "t": "voice" }
       ],
       "sections": [
         {
@@ -235,8 +236,9 @@
       "mockRefs": ["Q41"],
       "why": "On Q41 (お客様には疲れた顔を ___), you picked 見えないもの (intransitive) instead of 見せないように (transitive + instruction). The single particle を before the blank instantly killed both 見えない choices.",
       "links": [
+        { "label": "Drill mixed 自他動詞 × 受身・使役 (12)", "act": "engine-drill", "t": "mixed" },
         { "label": "Watch Lesson Video: 自動詞・他動詞", "act": "nav", "to": "video/P3-4" },
-        { "label": "Drill P3-4 in the main bank", "act": "point-drill", "id": "P3-4" }
+        { "label": "Drill 自他動詞 only (10)", "act": "engine-drill", "t": "jita" }
       ],
       "sections": [
         {

@@ -8,7 +8,7 @@
   const G = window.Sync || null; // gist sync (js/sync.js). Missing means sync stays off.
   // This build. version.json on the site holds the newest; a page left open on an older build stops
   // syncing and reloads itself, so old sync code never runs against newer progress. Bump both together.
-  const APP_VERSION = "2026-11-29.2";
+  const APP_VERSION = "2026-12-01.1";
   const app = document.getElementById("app");
   const KEYS = { state: "n2drill.state.v2", settings: "n2drill.settings.v2", sync: "n2drill.sync.v1", wk: "n2drill.wk.v1", pack: "n2drill.pack.v1" };
   // rlFrom: the day reading and listening join Today. Before it they show as optional blocks.
@@ -181,9 +181,12 @@
   // Final-Week Revision Pack (content/revision_pack.json): separate study area with local checklist/quiz progress.
   const PACK = D.pack || null;
   const packModById = new Map(((PACK && PACK.modules) || []).map((m) => [m.id, m]));
-  const packState = Object.assign({ done: {}, days: {}, checks: {}, tries: {} }, load(KEYS.pack) || {});
+  const packState = Object.assign({ done: {}, days: {}, checks: {}, tries: {}, engineDays: {}, engineMiss: {} }, load(KEYS.pack) || {});
+  if (!packState.engineDays) packState.engineDays = {};
+  if (!packState.engineMiss) packState.engineMiss = {};
   const savePack = () => save(KEYS.pack, packState);
   const packUI = { cat: "all", selfTest: false };
+  const ENGINE_DAILY = 12;
   // The traps the paper builds wrong choices from: a short name, and the check that beats it.
   const TRAPS = {
     opposite: ["Opposite of the text", "Check the direction: ない, わけではない, 逆に, かえって."],
@@ -609,6 +612,30 @@
           <li>Still working through the book? Set how far you have got in <button class="linkish" data-act="nav" data-to="settings">Settings</button>.</li>
         </ul></div>`;
     const streak = dayStreak();
+    const engineCard = (() => {
+      const all = enginePool("mixed");
+      if (!all.length) return "";
+      const rec = packState.engineDays[today()] || { n: 0, right: 0 };
+      const leftN = Math.max(0, ENGINE_DAILY - rec.n);
+      const done = leftN === 0;
+      const misses = all.filter((q) => (packState.engineMiss[q.id] || 0) > 0).length;
+      const mins = Math.max(1, Math.round(((leftN || ENGINE_DAILY) * 25) / 60));
+      const pill = done
+        ? `<span class="pack-pill ok">✓ ${rec.n} done today (${rec.right} right)</span>`
+        : `<span class="pack-pill">${rec.n}/${ENGINE_DAILY} today</span>`;
+      return `<div class="card pack-banner">
+        <div class="row">
+          <div><span class="kicker">Daily weak-spot drill · ${all.length} mixed questions</span><h3 class="jp" style="margin:2px 0 0">自他動詞 × 受身・使役</h3></div>
+          ${pill}
+        </div>
+        <p class="muted small" style="margin:0">Alternates transitive/intransitive (が vs を, 〜てある/ている/ように) and passive/causative/causative-passive so you check subject &amp; particle every time${misses ? ` · ${misses} missed queued first` : ""}.</p>
+        <div class="row">
+          <button class="btn ${done ? "" : "primary"}" data-act="engine-drill" data-t="mixed">${done ? `Do another ${ENGINE_DAILY} mixed` : `Start ${leftN} mixed (~${mins} min)`}</button>
+          <button class="btn" data-act="engine-drill" data-t="jita">自他動詞 (10)</button>
+          <button class="btn" data-act="engine-drill" data-t="voice">受身・使役 (10)</button>
+        </div>
+      </div>`;
+    })();
     const packCard = PACK
       ? (() => {
           const doneMods = PACK.modules.filter((m) => packState.done[m.id]).length;
@@ -634,6 +661,7 @@
         <div class="blocks">${rows}</div>
         ${main}
       </div>
+      ${engineCard}
       ${packCard}
       <p class="muted small center" style="margin:0 0 2px">${streak ? `${streak}-day streak · ` : ""}${answered} answered today</p>
       ${syncNote()}
@@ -654,6 +682,7 @@
     ].join("");
     const mix = S.mixups(state, 3).filter((x) => pointById.has(x.a) && pointById.has(x.b));
     const weak = [
+      row("engine-drill", `<span class="jp">自他動詞 × 受身・使役</span> (daily weak-spot mix)`, `${enginePool("mixed").length} mixed questions · prioritizes misses & least-seen`, 'data-t="mixed"'),
       ...mix.map((x) => row("pair", `<span class="jp">${esc(pointById.get(x.a).form)}</span> <span class="muted">not</span> <span class="jp">${esc(pointById.get(x.b).form)}</span>`, `Your mix-up, ${x.n}× · drill the pair`, `data-a="${esc(x.a)}" data-b="${esc(x.b)}"`)),
       row("nav", "Confusable sets", `${D.sets.length} look-alike groups and the rule that splits them`, 'data-to="sets"'),
       row("weakest", "Weakest grammar", `Your ${settings.size} weakest points`),
@@ -1559,6 +1588,39 @@
     // Started inside this tap, so phones also let the later items play without one.
     if (mode === "lmock") playCurrent(false);
     nav("quiz");
+  }
+
+  function enginePool(kind = "mixed") {
+    const pts = kind === "jita" ? ["P3-4"] : kind === "voice" ? ["P3-6"] : ["P3-4", "P3-6"];
+    return D.questions.filter((q) => q.type === "p7" && pts.includes(q.point));
+  }
+  function startEngine(kind = "mixed") {
+    const rank = (xs) =>
+      S.shuffle(xs).sort((a, b) => (packState.engineMiss[b.id] || 0) - (packState.engineMiss[a.id] || 0) || seenQ(a.id) - seenQ(b.id));
+    if (kind === "jita" || kind === "voice") {
+      const items = rank(enginePool(kind)).slice(0, 10);
+      return begin("engine", kind === "jita" ? "自他動詞 drill" : "受身・使役 drill", items);
+    }
+    const rec = packState.engineDays[today()] || { n: 0 };
+    const want = rec.n > 0 && rec.n < ENGINE_DAILY ? ENGINE_DAILY - rec.n : ENGINE_DAILY;
+    const jita = rank(enginePool("jita"));
+    const voice = rank(enginePool("voice"));
+    const half = Math.ceil(want / 2);
+    const a = jita.slice(0, half);
+    const b = voice.slice(0, want - a.length);
+    // Interleave P3-4 and P3-6 so every question forces a fresh transitivity-vs-voice check.
+    const items = [];
+    const startWithA = Math.random() < 0.5;
+    for (let i = 0; i < Math.max(a.length, b.length); i++) {
+      if (startWithA) {
+        if (a[i]) items.push(a[i]);
+        if (b[i]) items.push(b[i]);
+      } else {
+        if (b[i]) items.push(b[i]);
+        if (a[i]) items.push(a[i]);
+      }
+    }
+    return begin("engine", "自他動詞 × 受身・使役", items);
   }
 
   function startToday(kind) {
@@ -2668,6 +2730,18 @@
       sess.ls = "answer";
     }
     record(q, point, ok, secs, ok || !b.cp ? null : b.cp[orig], qid);
+    if (sess.mode === "engine" && !q.retry) {
+      const t = today();
+      const dlog = packState.engineDays[t] || (packState.engineDays[t] = { n: 0, right: 0 });
+      dlog.n++;
+      if (ok) {
+        dlog.right++;
+        delete packState.engineMiss[q.id];
+      } else {
+        packState.engineMiss[q.id] = (packState.engineMiss[q.id] || 0) + 1;
+      }
+      savePack();
+    }
     if (isL(q)) {
       addHeard(q);
       saveState();
@@ -2900,8 +2974,18 @@
       const times = firsts.filter((x) => typeOf(x) === "p7").map((x) => x.secs);
       const med = times.length ? S.median(times) : null;
       const slow = firsts.filter((x) => x.ok && typeOf(x) === "p7" && x.secs > S.TARGET.p7 * 1.2).length;
+      const split =
+        r.mode === "engine"
+          ? (() => {
+              const p4 = firsts.filter((x) => itemOf(x).point === "P3-4");
+              const p6 = firsts.filter((x) => itemOf(x).point === "P3-6");
+              const parts = [p4.length ? `自他動詞 ${p4.filter((x) => x.ok).length}/${p4.length}` : "", p6.length ? `受身・使役 ${p6.filter((x) => x.ok).length}/${p6.length}` : ""].filter(Boolean);
+              return parts.length ? `<p class="jp">${parts.join(" · ")}</p>` : "";
+            })()
+          : "";
       top = `<div class="card"><span class="kicker">${esc(r.title)}</span>
         <div class="score">${ok}<small> / ${firsts.length} right</small></div>
+        ${split}
         <p class="muted small">${redoNote}${med !== null ? `Typical time per 問題7: ${fmtSecs(med)} (aim for 25 s). ` : ""}${slow ? `${slow} right but slow: those come back tomorrow. ` : ""}Time ${fmtSecs(used)}.</p></div>`;
     }
     const missed = [...new Set(res.filter((x) => !x.ok && !isMulti(itemOf(x))).map((x) => x.qid))];
@@ -2958,7 +3042,7 @@
     const main = next
       ? `<button class="btn primary wide go" data-act="${next.act}">Next: ${esc(next.name)}${blk && next.id === blk.id ? `, ${next.left > next.n ? `${next.n} of the ${next.left}` : `the last ${next.n}`} ${next.unit}` : ""}</button>`
       : `<button class="btn primary wide go" data-act="nav" data-to="home">Back to Today</button>`;
-    const more = `${missed.length ? `<button class="btn" data-act="again">Go again on the ${missed.length} I missed</button>` : ""}${r.mode === "read" ? `<button class="btn" data-act="read-today">Another reading set</button>` : ""}${next ? `<button class="btn" data-act="nav" data-to="home">Today</button>` : ""}`;
+    const more = `${missed.length ? `<button class="btn" data-act="again">Go again on the ${missed.length} I missed</button>` : ""}${r.mode === "engine" ? `<button class="btn" data-act="engine-drill" data-t="mixed">Another ${ENGINE_DAILY} mixed</button>` : ""}${r.mode === "read" ? `<button class="btn" data-act="read-today">Another reading set</button>` : ""}${next ? `<button class="btn" data-act="nav" data-to="home">Today</button>` : ""}`;
     return `${header()}${top}
       ${leftNote}
       ${main}
@@ -3693,6 +3777,9 @@
       case "more-new":
       case "weakest":
         return startToday(a.act);
+      case "engine-drill":
+        closeModal();
+        return startEngine(a.t || "mixed");
       case "mock":
         return begin("mock", "Mock", S.buildMock({ state, questions: pool() }));
       case "passage":

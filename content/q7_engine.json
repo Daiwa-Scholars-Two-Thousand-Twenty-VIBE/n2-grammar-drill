@@ -1231,5 +1231,1281 @@
     ],
     "tell": "Formal report → check every piece: では not じゃ, が not けど. One spoken bit spoils it.",
     "lv": 3
+  },
+  {
+    "id": "7-EN-040",
+    "type": "p7",
+    "point": "P3-4",
+    "set": "engine",
+    "s": "この新しいかばんは見た目は小さいのに、A4の書類が余裕で（　　）。",
+    "en": "Even though this new bag looks small, A4 documents fit inside easily.",
+    "c": [
+      "入る",
+      "入れる",
+      "入れられる",
+      "入らせる"
+    ],
+    "cp": [
+      "P3-4",
+      "P3-4",
+      "P3-6",
+      "P3-6"
+    ],
+    "why": [
+      "Capacity of a container takes the intransitive verb: A4の書類が入る (documents fit in).",
+      "入れる is transitive and needs を (書類を入れる = put documents in), not 書類が.",
+      "入れられる is passive/potential of the transitive verb; Japanese uses simple intransitive 入る for bag capacity.",
+      "入らせる is causative (make/let enter), which makes no sense for documents."
+    ],
+    "cue": [
+      "書類が",
+      "余裕で"
+    ],
+    "tell": "Container capacity (書類が + bag/room) -> 自動詞 入る, never 他動詞 入れる.",
+    "lv": 2
+  },
+  {
+    "id": "7-EN-041",
+    "type": "p7",
+    "point": "P3-4",
+    "set": "engine",
+    "s": "急いで電車を降りたとき、ホームに定期券を（　　）しまった。",
+    "en": "When I rushed off the train, I accidentally dropped my commuter pass on the platform.",
+    "c": [
+      "落として",
+      "落ちて",
+      "落とされて",
+      "落とさせて"
+    ],
+    "cp": [
+      "P3-4",
+      "P3-4",
+      "P3-6",
+      "P3-6"
+    ],
+    "why": [
+      "Particle を (定期券を) plus your own accidental action takes transitive 落とす: 落としてしまった.",
+      "落ちる is intransitive and takes が (定期券が落ちた), never を.",
+      "落とされて is passive (someone else dropped it on me), but no other actor is mentioned.",
+      "落とさせて is causative (made someone drop it), which makes no sense here."
+    ],
+    "cue": [
+      "定期券を"
+    ],
+    "tell": "Noun + を + own mistake -> 他動詞 (落としてしまった). 自動詞 落ちる cannot take を.",
+    "lv": 2
+  },
+  {
+    "id": "7-EN-042",
+    "type": "p7",
+    "point": "P3-4",
+    "set": "engine",
+    "s": "机の上に置いたはずのロッカーの鍵が、どこを探しても（　　）のだ。",
+    "en": "No matter where I look, the locker key I thought I left on the desk cannot be found.",
+    "c": [
+      "見つからない",
+      "見つけない",
+      "見つけられない",
+      "見つけさせない"
+    ],
+    "cp": [
+      "P3-4",
+      "P3-4",
+      "P3-6",
+      "P3-6"
+    ],
+    "why": [
+      "鍵が (particle が) + result after searching takes intransitive 見つかる: 鍵が見つからない.",
+      "見つける is transitive and means I am choosing not to find it (and takes 鍵を, not 鍵が).",
+      "見つけられない is forced; natural Japanese uses intransitive 見つからない for 'cannot be found'.",
+      "見つけさせない is causative (won't let someone find it), which doesn't fit 鍵が."
+    ],
+    "cue": [
+      "鍵が",
+      "どこを探しても"
+    ],
+    "tell": "Searched everywhere, still missing (鍵が) -> 自動詞 negative 見つからない.",
+    "lv": 2
+  },
+  {
+    "id": "7-EN-043",
+    "type": "p7",
+    "point": "P3-4",
+    "set": "engine",
+    "s": "私は最後に事務所の電気を（　　）、ドアに鍵をかけて帰った。",
+    "en": "I was the last one out, so I turned off the office lights, locked the door, and went home.",
+    "c": [
+      "消して",
+      "消えて",
+      "消されて",
+      "消させて"
+    ],
+    "cp": [
+      "P3-4",
+      "P3-4",
+      "P3-6",
+      "P3-6"
+    ],
+    "why": [
+      "私は + 電気を + same-actor sequence (〜て、鍵をかけて) requires transitive 消す (-su is always transitive).",
+      "消える is intransitive and takes 電気が, not 電気を.",
+      "消されて is passive (someone turned the lights off on me), clashing with 私は最後に.",
+      "消させて is causative (made someone else turn them off), with no other person present."
+    ],
+    "cue": [
+      "私は",
+      "電気を"
+    ],
+    "tell": "電気を + same actor across 〜て -> 他動詞 消して (-su verbs are always transitive).",
+    "lv": 1
+  },
+  {
+    "id": "7-EN-044",
+    "type": "p7",
+    "point": "P3-4",
+    "set": "engine",
+    "s": "強い雷が鳴った直後、部屋中の電気が急に（　　）、真っ暗になった。",
+    "en": "Right after a loud clap of thunder, all the lights in the room suddenly went out and it became pitch dark.",
+    "c": [
+      "消えて",
+      "消して",
+      "消されて",
+      "消させて"
+    ],
+    "cp": [
+      "P3-4",
+      "P3-4",
+      "P3-6",
+      "P3-6"
+    ],
+    "why": [
+      "電気が (particle が) + natural sudden event (雷が鳴った直後) takes intransitive 消える.",
+      "消す is transitive (someone intentionally turns it off) and requires 電気を.",
+      "消されて is passive (someone turned them off on us), not a lightning outage.",
+      "消させて is causative (made someone turn them off)."
+    ],
+    "cue": [
+      "雷が鳴った直後",
+      "電気が"
+    ],
+    "tell": "電気が + sudden event with no human agent -> 自動詞 消えて.",
+    "lv": 1
+  },
+  {
+    "id": "7-EN-045",
+    "type": "p7",
+    "point": "P3-4",
+    "set": "engine",
+    "s": "来月から当社の人事評価の制度が大きく（　　）ことになった。",
+    "en": "It has been decided that our company's personnel evaluation system will be majorly revised from next month.",
+    "c": [
+      "改まる",
+      "改める",
+      "改めさせる",
+      "改まらせる"
+    ],
+    "cp": [
+      "P3-4",
+      "P3-4",
+      "P3-6",
+      "P3-6"
+    ],
+    "why": [
+      "制度が (particle が) reports the institutional change itself: intransitive -aru verb 改まる.",
+      "改める is transitive (-eru partner) and requires 制度を, not 制度が.",
+      "改めさせる is causative (make someone revise it) and needs a subject/agent.",
+      "改まらせる is causative of the intransitive verb and unnatural for a system."
+    ],
+    "cue": [
+      "制度が"
+    ],
+    "tell": "-aru = 自動詞 (制度が改まる), -eru = 他動詞 (制度を改める). Check が vs を.",
+    "lv": 3
+  },
+  {
+    "id": "7-EN-046",
+    "type": "p7",
+    "point": "P3-4",
+    "set": "engine",
+    "s": "多くの住民から反対の声が上がり、市は開発計画の方針を（　　）ことにした。",
+    "en": "Voices of opposition rose from many residents, so the city decided to revise its development plan policy.",
+    "c": [
+      "改める",
+      "改まる",
+      "改められる",
+      "改まらせる"
+    ],
+    "cp": [
+      "P3-4",
+      "P3-4",
+      "P3-6",
+      "P3-6"
+    ],
+    "why": [
+      "市は (deliberate actor) + 方針を (particle を) + ことにした takes transitive 改める.",
+      "改まる is intransitive and takes 方針が, never 方針を.",
+      "改められる is passive/potential and does not match the city's deliberate decision (市は…ことにした).",
+      "改まらせる is causative of the intransitive verb and unnatural here."
+    ],
+    "cue": [
+      "市は",
+      "方針を"
+    ],
+    "tell": "Actor (市は) + 方針を + deliberate decision -> 他動詞 改める.",
+    "lv": 3
+  },
+  {
+    "id": "7-EN-047",
+    "type": "p7",
+    "point": "P3-4",
+    "set": "engine",
+    "s": "係員がていねいに説明すると、駅前の混乱はようやく（　　）。",
+    "en": "When the staff explained politely, the confusion in front of the station finally subsided.",
+    "c": [
+      "収まった",
+      "収めた",
+      "収めさせた",
+      "収まられた"
+    ],
+    "cp": [
+      "P3-4",
+      "P3-4",
+      "P3-6",
+      "P3-6"
+    ],
+    "why": [
+      "Subject is 混乱は (the confusion itself subsiding): intransitive -aru verb 収まった.",
+      "収める is transitive (someone brings confusion under control: 混乱を収める).",
+      "収めさせた is causative (made someone control it), which clashes with 混乱は as subject.",
+      "収まられた is passive of an intransitive verb and makes no sense here."
+    ],
+    "cue": [
+      "混乱は",
+      "ようやく"
+    ],
+    "tell": "混乱は (the state subsides on its own) -> 自動詞 収まった (-aru = 自).",
+    "lv": 3
+  },
+  {
+    "id": "7-EN-048",
+    "type": "p7",
+    "point": "P3-4",
+    "set": "engine",
+    "s": "明日の国際会議を開くための準備が、先ほどすべて（　　）。",
+    "en": "All preparations for holding tomorrow's international conference were just completed.",
+    "c": [
+      "整った",
+      "整えた",
+      "整えさせた",
+      "整わせた"
+    ],
+    "cp": [
+      "P3-4",
+      "P3-4",
+      "P3-6",
+      "P3-6"
+    ],
+    "why": [
+      "準備が (particle が) reports readiness as an achieved state: intransitive 整う (整った).",
+      "整える is transitive and requires 準備を (someone gets preparations ready).",
+      "整えさせた is causative (made someone prepare) and has no agent or を object.",
+      "整わせた is causative of intransitive 整う and unnatural here."
+    ],
+    "cue": [
+      "準備が",
+      "すべて"
+    ],
+    "tell": "準備が + achieved state of readiness -> 自動詞 整った (vs 他動詞 整える).",
+    "lv": 3
+  },
+  {
+    "id": "7-EN-049",
+    "type": "p7",
+    "point": "P3-4",
+    "set": "engine",
+    "s": "開場前にスタッフが急いで受付周りの環境を（　　）。",
+    "en": "Before the doors opened, the staff hurriedly put the reception area in order.",
+    "c": [
+      "整えた",
+      "整った",
+      "整えられた",
+      "整わせた"
+    ],
+    "cp": [
+      "P3-4",
+      "P3-4",
+      "P3-6",
+      "P3-6"
+    ],
+    "why": [
+      "スタッフが (active doer) + 環境を (particle を) requires transitive 整えた.",
+      "整った is intransitive and takes 環境が, not 環境を.",
+      "整えられた is passive (was put in order), which clashes with スタッフが as active subject.",
+      "整わせた is causative (made the environment get ready), unnatural when 整える exists."
+    ],
+    "cue": [
+      "スタッフが",
+      "環境を"
+    ],
+    "tell": "Doer (スタッフが) + 環境を -> 他動詞 整えた (-eru partner).",
+    "lv": 2
+  },
+  {
+    "id": "7-EN-050",
+    "type": "p7",
+    "point": "P3-4",
+    "set": "engine",
+    "s": "最近のニュースをきっかけに、若い世代の間で防災への関心が（　　）いる。",
+    "en": "Prompted by recent news, interest in disaster preparedness is rising among the younger generation.",
+    "c": [
+      "高まって",
+      "高めて",
+      "高められて",
+      "高まらせて"
+    ],
+    "cp": [
+      "P3-4",
+      "P3-4",
+      "P3-6",
+      "P3-6"
+    ],
+    "why": [
+      "関心が (particle が) describes interest rising naturally: intransitive -aru verb 高まって.",
+      "高める is transitive and requires 関心を, not 関心が.",
+      "高められて is passive (being raised by someone), unnatural with ニュースをきっかけに.",
+      "高まらせて is causative and cannot take 関心が as subject."
+    ],
+    "cue": [
+      "関心が"
+    ],
+    "tell": "関心が rises -> 自動詞 高まる (-aru). 意識を高める needs を (-eru).",
+    "lv": 2
+  },
+  {
+    "id": "7-EN-051",
+    "type": "p7",
+    "point": "P3-4",
+    "set": "engine",
+    "s": "今回の研修は、社員一人一人の安全意識を（　　）目的で行われる。",
+    "en": "This training is being held for the purpose of raising each employee's safety awareness.",
+    "c": [
+      "高める",
+      "高まる",
+      "高められる",
+      "高まらせる"
+    ],
+    "cp": [
+      "P3-4",
+      "P3-4",
+      "P3-6",
+      "P3-6"
+    ],
+    "why": [
+      "安全意識を (particle を) + deliberate goal (目的で) requires transitive 高める.",
+      "高まる is intransitive and cannot follow 安全意識を.",
+      "高められる is passive/potential and does not pair cleanly with 安全意識を + 目的で.",
+      "高まらせる is redundant causative when simple transitive 高める already exists."
+    ],
+    "cue": [
+      "安全意識を",
+      "目的で"
+    ],
+    "tell": "意識を + 目的で (deliberate goal) -> 他動詞 高める.",
+    "lv": 2
+  },
+  {
+    "id": "7-EN-052",
+    "type": "p7",
+    "point": "P3-4",
+    "set": "engine",
+    "s": "実際に現地の人々と話したことで、その地域の歴史への理解がぐっと（　　）。",
+    "en": "By actually speaking with local people, my understanding of the region's history deepened greatly.",
+    "c": [
+      "深まった",
+      "深めた",
+      "深められた",
+      "深まらせた"
+    ],
+    "cp": [
+      "P3-4",
+      "P3-4",
+      "P3-6",
+      "P3-6"
+    ],
+    "why": [
+      "理解が (particle が) focuses on the deepened state: intransitive -aru verb 深まった.",
+      "深める is transitive and requires 理解を, not 理解が.",
+      "深められた is passive (was deepened by someone), awkward with 理解がぐっと.",
+      "深まらせた is causative and cannot take 理解が as subject."
+    ],
+    "cue": [
+      "理解が",
+      "ぐっと"
+    ],
+    "tell": "理解が deepens -> 自動詞 深まった. 理解を深める needs を.",
+    "lv": 2
+  },
+  {
+    "id": "7-EN-053",
+    "type": "p7",
+    "point": "P3-4",
+    "set": "engine",
+    "s": "説明が専門的すぎたせいか、こちらの意図が相手に十分に（　　）。",
+    "en": "Perhaps because the explanation was too technical, our intention did not fully get across to the other side.",
+    "c": [
+      "伝わらなかった",
+      "伝えなかった",
+      "伝えさせなかった",
+      "伝わられなかった"
+    ],
+    "cp": [
+      "P3-4",
+      "P3-4",
+      "P3-6",
+      "P3-6"
+    ],
+    "why": [
+      "意図が (particle が) reports whether the message reached them: intransitive 伝わる (伝わらなかった).",
+      "伝える is transitive (I chose not to tell them) and requires 意図を.",
+      "伝えさせなかった is causative (didn't let someone convey it).",
+      "伝わられなかった is passive of an intransitive verb and ungrammatical here."
+    ],
+    "cue": [
+      "意図が",
+      "相手に"
+    ],
+    "tell": "意図が gets across (or doesn't) -> 自動詞 伝わる. 意図を伝える = actively tell.",
+    "lv": 2
+  },
+  {
+    "id": "7-EN-054",
+    "type": "p7",
+    "point": "P3-4",
+    "set": "engine",
+    "s": "SNSで紹介されたことがきっかけで、今年に入って売上が大きく（　　）。",
+    "en": "Prompted by being featured on social media, sales grew substantially this year.",
+    "c": [
+      "伸びた",
+      "伸ばした",
+      "伸ばされた",
+      "伸びさせた"
+    ],
+    "cp": [
+      "P3-4",
+      "P3-4",
+      "P3-6",
+      "P3-6"
+    ],
+    "why": [
+      "売上が (particle が) reports the measured result: intransitive 伸びる (伸びた).",
+      "伸ばす (-su!) is transitive and needs 売上を, not 売上が.",
+      "伸ばされた is passive (was extended by someone), unnatural with きっかけで.",
+      "伸びさせた is causative and cannot take 売上が as subject."
+    ],
+    "cue": [
+      "売上が",
+      "大きく"
+    ],
+    "tell": "売上が grows -> 自動詞 伸びた. 伸ばす (-su) is always 他動詞 and needs を.",
+    "lv": 2
+  },
+  {
+    "id": "7-EN-055",
+    "type": "p7",
+    "point": "P3-4",
+    "set": "engine",
+    "s": "新しい宣伝方法を取り入れたことで、店全体の売上を大幅に（　　）ことができた。",
+    "en": "By adopting a new advertising method, we were able to greatly increase the store's overall sales.",
+    "c": [
+      "伸ばす",
+      "伸びる",
+      "伸ばされる",
+      "伸びさせる"
+    ],
+    "cp": [
+      "P3-4",
+      "P3-4",
+      "P3-6",
+      "P3-6"
+    ],
+    "why": [
+      "売上を (particle を) + ことができた (deliberate achievement) requires transitive 伸ばす.",
+      "伸びる is intransitive and takes 売上が, never 売上を.",
+      "伸ばされる is passive (be increased by someone), clashing with ことができた.",
+      "伸びさせる is causative of the intransitive verb; Japanese uses the transitive partner 伸ばす."
+    ],
+    "cue": [
+      "売上を",
+      "ことができた"
+    ],
+    "tell": "売上を + ことができた -> 他動詞 伸ばす (-su = transitive).",
+    "lv": 2
+  },
+  {
+    "id": "7-EN-056",
+    "type": "p7",
+    "point": "P3-4",
+    "set": "engine",
+    "s": "思ったより早く今日の作業が（　　）ので、定時で帰ることにした。",
+    "en": "Today's tasks got finished earlier than I expected, so I decided to go home on time.",
+    "c": [
+      "片付いた",
+      "片付けた",
+      "片付けさせた",
+      "片付かせた"
+    ],
+    "cp": [
+      "P3-4",
+      "P3-4",
+      "P3-6",
+      "P3-6"
+    ],
+    "why": [
+      "作業が (particle が) focuses on the work reaching a finished state: intransitive 片付く (片付いた).",
+      "片付ける is transitive and requires 作業を (someone finishes the work).",
+      "片付けさせた is causative (made someone finish it), with no other actor mentioned.",
+      "片付かせた is causative of intransitive 片付く and unnatural here."
+    ],
+    "cue": [
+      "作業が",
+      "思ったより早く"
+    ],
+    "tell": "作業が gets done -> 自動詞 片付く. 作業を片付ける = actively finish it.",
+    "lv": 2
+  },
+  {
+    "id": "7-EN-057",
+    "type": "p7",
+    "point": "P3-4",
+    "set": "engine",
+    "s": "お客さんが来る前に部屋を暖めておこうと思ったら、もう（　　）あった。",
+    "en": "I thought I'd warm up the room before the guests arrived, but it had already been warmed up.",
+    "c": [
+      "暖めて",
+      "暖まって",
+      "暖められて",
+      "暖まらせて"
+    ],
+    "cp": [
+      "P3-4",
+      "P3-4",
+      "P3-6",
+      "P3-6"
+    ],
+    "why": [
+      "〜てある ALWAYS attaches to a TRANSITIVE verb (他動詞): 暖めてある = someone already warmed it on purpose.",
+      "暖まる is intransitive; intransitive verbs take 〜ている (暖まっている), NEVER 〜てある.",
+      "〜てある already expresses a resulting state from someone's act and never combines with passive られる.",
+      "Causative 暖まらせて does not combine with 〜てある."
+    ],
+    "cue": [
+      "もう",
+      "あった"
+    ],
+    "tell": "〜てある ALWAYS requires a 他動詞 (暖めてあった), never 自動詞 (暖まって) or passive.",
+    "lv": 3
+  },
+  {
+    "id": "7-EN-058",
+    "type": "p7",
+    "point": "P3-4",
+    "set": "engine",
+    "s": "廊下の壁に、来月の文化祭のポスターがきれいに（　　）ある。",
+    "en": "Posters for next month's cultural festival are neatly put up on the hallway wall.",
+    "c": [
+      "貼って",
+      "貼られて",
+      "貼らせて",
+      "貼ってしまって"
+    ],
+    "cp": [
+      "P3-4",
+      "P3-4",
+      "P3-6",
+      null
+    ],
+    "why": [
+      "〜てある takes a plain transitive て-form (貼ってある) even when the object is marked by が (ポスターが).",
+      "Do not stack passive onto 〜てある (貼られてある is wrong; use either 貼ってある or 貼られている).",
+      "貼らせてある is causative and means someone made someone else stick it.",
+      "てしまってある is not a valid combination."
+    ],
+    "cue": [
+      "ポスターが",
+      "ある"
+    ],
+    "tell": "Noun + が + 〜てある = plain 他動詞 て形 (貼ってある). Never stack passive (貼られてある).",
+    "lv": 3
+  },
+  {
+    "id": "7-EN-059",
+    "type": "p7",
+    "point": "P3-4",
+    "set": "engine",
+    "s": "お客様の前では、どんなに疲れていても笑顔を（　　）心がけている。",
+    "en": "In front of customers, no matter how tired I am, I try to make sure I show a smile.",
+    "c": [
+      "見せるように",
+      "見えるように",
+      "見せられるように",
+      "見せるために"
+    ],
+    "cp": [
+      "P3-4",
+      "P3-4",
+      "P3-6",
+      null
+    ],
+    "why": [
+      "笑顔を (particle を) requires transitive 見せる, and 心がける pairs with 〜ように (not ために).",
+      "見える is intransitive (takes が, never 笑顔を).",
+      "見せられる is passive/potential; you intentionally show a smile (見せる).",
+      "心がける ('make a point of') always takes 〜ように, never 〜ために."
+    ],
+    "cue": [
+      "笑顔を",
+      "心がけている"
+    ],
+    "tell": "笑顔を -> 他動詞 見せる (not 見える!). Plus 〜ように心がける (never ために).",
+    "lv": 3
+  },
+  {
+    "id": "7-EN-060",
+    "type": "p7",
+    "point": "P3-4",
+    "set": "engine",
+    "s": "会場のいちばん後ろの席でも声がはっきり（　　）、マイクの音量を上げた。",
+    "en": "I turned up the microphone volume so that the voice could be heard clearly even in the very back seats.",
+    "c": [
+      "聞こえるように",
+      "聞かせるように",
+      "聞こえるために",
+      "聞かされるように"
+    ],
+    "cp": [
+      "P3-4",
+      "P3-4",
+      "P3-4",
+      "P3-6"
+    ],
+    "why": [
+      "声が (particle が) requires intransitive 聞こえる, and non-volitional results take 〜ように (never ために).",
+      "聞かせる is transitive (let/make someone hear) and takes 声を, not 声が.",
+      "ために cannot follow a non-volitional perception verb like 聞こえる or 見える; use ように.",
+      "聞かされる is causative-passive (be forced to listen), which makes no sense for volume."
+    ],
+    "cue": [
+      "声が",
+      "音量を上げた"
+    ],
+    "tell": "声が -> 自動詞 聞こえる + non-volitional goal -> ように (never ために).",
+    "lv": 3
+  },
+  {
+    "id": "7-EN-061",
+    "type": "p7",
+    "point": "P3-4",
+    "set": "engine",
+    "s": "強い地震が起きたとき、棚から落ちた花瓶が粉々に（　　）。",
+    "en": "When the strong earthquake hit, the vase that fell from the shelf shattered to pieces.",
+    "c": [
+      "割れてしまった",
+      "割ってしまった",
+      "割らせてしまった",
+      "割られてしまった"
+    ],
+    "cp": [
+      "P3-4",
+      "P3-4",
+      "P3-6",
+      "P3-6"
+    ],
+    "why": [
+      "花瓶が + earthquake (no human agent) takes intransitive 割れる. Watch the -eru/-u trap: 割れる is 自動詞 and 割る is 他動詞!",
+      "割る is transitive (a person breaks something: 花瓶を割る) and cannot take 花瓶が.",
+      "割らせる is causative (made someone break it).",
+      "割られる is passive (someone broke it on me), not an earthquake shattering a fallen vase."
+    ],
+    "cue": [
+      "地震が起きたとき",
+      "花瓶が"
+    ],
+    "tell": "Trap pair 割れる(自) / 割る(他): -eru is INTRANSITIVE here! 花瓶が -> 割れてしまった.",
+    "lv": 3
+  },
+  {
+    "id": "7-EN-062",
+    "type": "p7",
+    "point": "P3-6",
+    "set": "engine",
+    "s": "この銀行では、新入社員は配属前にマナー研修を3週間（　　）。",
+    "en": "At this bank, I hear that new hires are made to take three weeks of etiquette training before placement.",
+    "c": [
+      "受けさせられるそうだ",
+      "受けさせるそうだ",
+      "受けているところだ",
+      "受けさせられたままだ"
+    ],
+    "cp": [
+      "P3-6",
+      "P3-6",
+      null,
+      "P3-6"
+    ],
+    "why": [
+      "Subject is 新入社員は (the ones being trained) + 研修を -> causative-passive 受けさせられる + hearsay そうだ for a company policy.",
+      "受けさせる is active causative (new hires make someone else take training), which flips the roles.",
+      "受けているところだ means 'right in the middle of taking it at this instant', impossible for a general company rule.",
+      "〜たままだ means 'left unchanged in that state', which does not fit a 3-week training period."
+    ],
+    "cue": [
+      "新入社員は",
+      "研修を"
+    ],
+    "tell": "Subject = trainee (新入社員は) + object (研修を) -> causative-passive させられるそうだ.",
+    "lv": 3
+  },
+  {
+    "id": "7-EN-063",
+    "type": "p7",
+    "point": "P3-6",
+    "set": "engine",
+    "s": "人気のラーメン屋に行ったら大行列で、炎天下で1時間も（　　）。",
+    "en": "When I went to the popular ramen shop there was a huge line, and I was kept waiting a whole hour under the blazing sun.",
+    "c": [
+      "待たされた",
+      "待たせた",
+      "待たれた",
+      "待たせていた"
+    ],
+    "cp": [
+      "P3-6",
+      "P3-6",
+      "P3-6",
+      "P3-6"
+    ],
+    "why": [
+      "Shortened Group 1 causative-passive: 待つ -> 待たされる (be made to wait). 炎天下で1時間も signals reluctant endurance.",
+      "待たせた is active causative: I made someone else wait.",
+      "待たれた is plain passive (was awaited by someone), not being kept waiting in line.",
+      "待たせていた is active causative progressive (I was keeping someone waiting)."
+    ],
+    "cue": [
+      "大行列で",
+      "1時間も"
+    ],
+    "tell": "Group 1 shortened causative-passive: 待つ -> 待たされる (be kept waiting).",
+    "lv": 2
+  },
+  {
+    "id": "7-EN-064",
+    "type": "p7",
+    "point": "P3-6",
+    "set": "engine",
+    "s": "終電を逃してしまい、深夜に駅から家まで40分も（　　）。",
+    "en": "I missed the last train and was forced to walk 40 whole minutes from the station to my house late at night.",
+    "c": [
+      "歩かされた",
+      "歩かせた",
+      "歩かれた",
+      "歩かせていた"
+    ],
+    "cp": [
+      "P3-6",
+      "P3-6",
+      "P3-6",
+      "P3-6"
+    ],
+    "why": [
+      "Shortened Group 1 causative-passive: 歩く -> 歩かされる (be forced to walk). 終電を逃して + 40分も confirms unwanted hardship.",
+      "歩かせた is active causative: I made someone else walk.",
+      "歩かれた is adversity passive (someone else walked on/around me, e.g. 部屋を歩かれた).",
+      "歩かせていた is active causative progressive."
+    ],
+    "cue": [
+      "終電を逃して",
+      "40分も"
+    ],
+    "tell": "Forced unwillingly to do an action (40分も) -> shortened causative-passive 歩かされた.",
+    "lv": 2
+  },
+  {
+    "id": "7-EN-065",
+    "type": "p7",
+    "point": "P3-6",
+    "set": "engine",
+    "s": "昔は職場の飲み会で、お酒が弱いのに上司に無理やり（　　）ものだった。",
+    "en": "In the old days at work drinking parties, even though I couldn't hold my alcohol, my boss used to force me to drink.",
+    "c": [
+      "飲まされた",
+      "飲ませた",
+      "飲まれた",
+      "飲んであげた"
+    ],
+    "cp": [
+      "P3-6",
+      "P3-6",
+      "P3-6",
+      "P3-7"
+    ],
+    "why": [
+      "上司に無理やり (forced by the boss) + I am the one drinking -> shortened causative-passive 飲まされた.",
+      "飲ませた is active causative: I made the boss drink.",
+      "飲まれた is plain passive (someone drank my drink, or I was swallowed up), not being forced to drink.",
+      "飲んであげた means I kindly drank for someone else, clashing with 無理やり."
+    ],
+    "cue": [
+      "上司に",
+      "無理やり"
+    ],
+    "tell": "Boss に + 無理やり + I did the verb -> causative-passive 飲まされた (not 飲まれた!).",
+    "lv": 2
+  },
+  {
+    "id": "7-EN-066",
+    "type": "p7",
+    "point": "P3-6",
+    "set": "engine",
+    "s": "巧みな営業トークに乗せられて、必要のない高価な布団を（　　）しまった。",
+    "en": "Taken in by a slick sales pitch, I ended up being pressured into buying an expensive futon I didn't need.",
+    "c": [
+      "買わされて",
+      "買わせて",
+      "買われて",
+      "買わさせて"
+    ],
+    "cp": [
+      "P3-6",
+      "P3-6",
+      "P3-6",
+      "P3-6"
+    ],
+    "why": [
+      "乗せられて + 必要のない布団を -> I was made to buy it: shortened causative-passive 買わされて.",
+      "買わせて is active causative (I let/made someone else buy it).",
+      "買われて is plain passive (someone else bought the futon before I could).",
+      "買わさせて is not a valid conjugation (the full form is 買わせられて, shortened 買わされて)."
+    ],
+    "cue": [
+      "乗せられて",
+      "高価な布団を"
+    ],
+    "tell": "Pressured into buying -> 買う -> 買わされる (watch out for わ in Group 1 う-verbs!).",
+    "lv": 3
+  },
+  {
+    "id": "7-EN-067",
+    "type": "p7",
+    "point": "P3-6",
+    "set": "engine",
+    "s": "この語学学校では、毎回の授業で生徒全員がクラスの前で3分間スピーチを（　　）。",
+    "en": "At this language school, every class all the students are made to give a three-minute speech in front of the class.",
+    "c": [
+      "話させられる",
+      "話させる",
+      "話される",
+      "話さされる"
+    ],
+    "cp": [
+      "P3-6",
+      "P3-6",
+      "P3-6",
+      "P3-6"
+    ],
+    "why": [
+      "生徒全員が (doer subject) + スピーチを -> causative-passive 話させられる. Verbs ending in す NEVER shorten!",
+      "話させる is active causative (the students make someone else speak).",
+      "話される is passive or respectful (not being made to speak by the school).",
+      "話さされる is ungrammatical: Group 1 verbs ending in す (話す・渡す・出す) never take the shortened 〜される form."
+    ],
+    "cue": [
+      "生徒全員が",
+      "スピーチを"
+    ],
+    "tell": "Verbs ending in す NEVER shorten: 話す -> 話させられる (never 話さされる!).",
+    "lv": 3
+  },
+  {
+    "id": "7-EN-068",
+    "type": "p7",
+    "point": "P3-6",
+    "set": "engine",
+    "s": "コーチは選手たちに、試合の緊張感に慣れるよう何度も練習試合を（　　）。",
+    "en": "The coach had the players play practice matches many times so they would get used to the tension of real games.",
+    "c": [
+      "やらせた",
+      "やらされた",
+      "やられた",
+      "やってあげた"
+    ],
+    "cp": [
+      "P3-6",
+      "P3-6",
+      "P3-6",
+      "P3-7"
+    ],
+    "why": [
+      "Subject = コーチは (the boss/authority) + 選手たちに -> ACTIVE causative やらせた!",
+      "やらされた is causative-passive (would mean the coach was forced by the players).",
+      "やられた is passive (the coach was beaten/had it done to them).",
+      "やってあげた means the coach played the matches himself for the players."
+    ],
+    "cue": [
+      "コーチは",
+      "選手たちに"
+    ],
+    "tell": "Authority は + Subordinate に + Obj を -> ACTIVE causative (やらせた), NOT causative-passive!",
+    "lv": 2
+  },
+  {
+    "id": "7-EN-069",
+    "type": "p7",
+    "point": "P3-6",
+    "set": "engine",
+    "s": "娘がどうしても留学したいと言うので、1年間だけ海外へ（　　）ことにした。",
+    "en": "Since my daughter insisted she wanted to study abroad, I decided to let her go overseas for just one year.",
+    "c": [
+      "行かせる",
+      "行かされる",
+      "行かれる",
+      "行ってやる"
+    ],
+    "cp": [
+      "P3-6",
+      "P3-6",
+      "P3-6",
+      "P3-7"
+    ],
+    "why": [
+      "Parent (implicit subject 私は) giving permission to daughter -> active causative 行かせる (let her go).",
+      "行かされる is causative-passive (I am forced to go overseas).",
+      "行かれる is passive (adversity: someone went and inconvenienced me).",
+      "行ってやる means I will go overseas myself for my daughter."
+    ],
+    "cue": [
+      "娘がどうしても",
+      "ことにした"
+    ],
+    "tell": "Parent granting permission (〜たいと言うので) -> active causative 〜させる (行かせる).",
+    "lv": 2
+  },
+  {
+    "id": "7-EN-070",
+    "type": "p7",
+    "point": "P3-6",
+    "set": "engine",
+    "s": "傘を持たずに外出した日に限って、帰りにひどい夕立に（　　）。",
+    "en": "Of all days, on the one day I went out without an umbrella, I got caught in a terrible evening shower on the way home.",
+    "c": [
+      "降られてしまった",
+      "降らせてしまった",
+      "降ってしまった",
+      "降らされてしまった"
+    ],
+    "cp": [
+      "P3-6",
+      "P3-6",
+      "P3-4",
+      "P3-6"
+    ],
+    "why": [
+      "夕立に (weather marked by に!) harming the speaker -> adversity passive 降られてしまった.",
+      "降らせてしまった is causative (I made it rain).",
+      "降る is intransitive and takes 夕立が, never 夕立に.",
+      "降らされてしまった would mean I was forced to fall like rain."
+    ],
+    "cue": [
+      "傘を持たずに",
+      "夕立に"
+    ],
+    "tell": "雨に / 夕立に + inconvenience to me -> adversity passive 降られる (never active with に).",
+    "lv": 2
+  },
+  {
+    "id": "7-EN-071",
+    "type": "p7",
+    "point": "P3-6",
+    "set": "engine",
+    "s": "朝ラッシュの満員電車で、隣の乗客に新しい革靴を思いきり（　　）。",
+    "en": "On the packed morning rush-hour train, the passenger next to me stepped hard on my new leather shoes.",
+    "c": [
+      "踏まれた",
+      "踏ませた",
+      "踏まされた",
+      "踏んでしまった"
+    ],
+    "cp": [
+      "P3-6",
+      "P3-6",
+      "P3-6",
+      "P3-4"
+    ],
+    "why": [
+      "隣の乗客に (doer marked by に) + my possession 革靴を -> adversity passive 踏まれた.",
+      "踏ませた is causative (I made the passenger step on my shoes).",
+      "踏まされた is causative-passive (I was forced to step on them).",
+      "踏んでしまった is active (I stepped on them), leaving 隣の乗客に with no role."
+    ],
+    "cue": [
+      "隣の乗客に",
+      "革靴を"
+    ],
+    "tell": "Someone に + my body/thing を -> adversity passive 踏まれた (not causative-passive!).",
+    "lv": 2
+  },
+  {
+    "id": "7-EN-072",
+    "type": "p7",
+    "point": "P3-6",
+    "set": "engine",
+    "s": "せっかく禁煙席を選んだのに、すぐ近くの席でタバコを（　　）不快だった。",
+    "en": "Even though I took the trouble to choose a non-smoking seat, someone smoked right nearby and it was unpleasant.",
+    "c": [
+      "吸われて",
+      "吸わせて",
+      "吸わされて",
+      "吸って"
+    ],
+    "cp": [
+      "P3-6",
+      "P3-6",
+      "P3-6",
+      "P3-4"
+    ],
+    "why": [
+      "Someone else's action bothered me (不快だった) -> adversity passive 吸われて.",
+      "吸わせて is causative (I let/made them smoke).",
+      "吸わされて is causative-passive (I was forced to smoke).",
+      "吸って is active (I smoked it myself), contradicting 禁煙席を選んだのに."
+    ],
+    "cue": [
+      "禁煙席を選んだのに",
+      "不快だった"
+    ],
+    "tell": "Someone else's act annoys you -> adversity passive 吸われて (not 吸わされて, you didn't smoke!).",
+    "lv": 3
+  },
+  {
+    "id": "7-EN-073",
+    "type": "p7",
+    "point": "P3-6",
+    "set": "engine",
+    "s": "大切に育てていた庭のチューリップを、近所の犬に全部（　　）しまった。",
+    "en": "A neighborhood dog ruined all the tulips in my garden that I had been carefully growing.",
+    "c": [
+      "荒らされて",
+      "荒れて",
+      "荒らして",
+      "荒らさせて"
+    ],
+    "cp": [
+      "P3-6",
+      "P3-4",
+      "P3-4",
+      "P3-6"
+    ],
+    "why": [
+      "チューリップを + 近所の犬に (agent causing harm) -> passive of transitive 荒らす: 荒らされてしまった.",
+      "荒れる is intransitive (takes が, never チューリップを or 犬に).",
+      "荒らして is active (I ruined my own tulips), leaving 犬に stranded.",
+      "荒らさせて is causative (I let/made the dog ruin them)."
+    ],
+    "cue": [
+      "チューリップを",
+      "近所の犬に"
+    ],
+    "tell": "My thing を + culprit に -> passive 荒らされて (kills both 自動詞 荒れて and active 荒らして).",
+    "lv": 3
+  },
+  {
+    "id": "7-EN-074",
+    "type": "p7",
+    "point": "P3-4",
+    "set": "engine",
+    "s": "パソコンで3時間かけて書いた原稿が、急な停電で一瞬にして（　　）しまった。",
+    "en": "The manuscript I spent three hours writing on my computer vanished in an instant due to a sudden power outage.",
+    "c": [
+      "消えて",
+      "消されて",
+      "消して",
+      "消させて"
+    ],
+    "cp": [
+      "P3-4",
+      "P3-6",
+      "P3-4",
+      "P3-6"
+    ],
+    "why": [
+      "原稿が (particle が) + 停電で (cause, not a human agent) takes intransitive 消える: 消えてしまった.",
+      "消されて implies a person deliberately deleted it (and would usually pair with 誰かに).",
+      "消して is transitive (I deleted it myself) and requires 原稿を.",
+      "消させて is causative (made someone delete it)."
+    ],
+    "cue": [
+      "原稿が",
+      "停電で"
+    ],
+    "tell": "Thing が + inanimate cause (停電で) -> 自動詞 消えて, NOT human passive 消されて.",
+    "lv": 3
+  },
+  {
+    "id": "7-EN-075",
+    "type": "p7",
+    "point": "P3-6",
+    "set": "engine",
+    "s": "相手の立場を考えずに発言したことを指摘され、深く（　　）。",
+    "en": "Having it pointed out that I spoke without considering the other person's position made me reflect deeply.",
+    "c": [
+      "反省させられた",
+      "反省させた",
+      "反省された",
+      "反省させていた"
+    ],
+    "cp": [
+      "P3-6",
+      "P3-6",
+      "P3-6",
+      "P3-6"
+    ],
+    "why": [
+      "Spontaneous inner realization triggered by an event (指摘され) takes causative-passive: 深く反省させられた.",
+      "反省させた is active causative (I made someone else reflect).",
+      "反省された is plain passive (someone reflected on/against me).",
+      "反省させていた is active causative progressive."
+    ],
+    "cue": [
+      "指摘され",
+      "深く"
+    ],
+    "tell": "Event triggers inner reflection -> causative-passive 反省させられた (like 考えさせられた).",
+    "lv": 3
+  },
+  {
+    "id": "7-EN-076",
+    "type": "p7",
+    "point": "P3-6",
+    "set": "engine",
+    "s": "近年のAI技術の進歩の速さには、本当に（　　）ばかりだ。",
+    "en": "I can only be amazed at the speed of recent advances in AI technology.",
+    "c": [
+      "驚かされる",
+      "驚かせる",
+      "驚かれる",
+      "驚かせている"
+    ],
+    "cp": [
+      "P3-6",
+      "P3-6",
+      "P3-6",
+      "P3-6"
+    ],
+    "why": [
+      "進歩の速さには (cause) + I am the one amazed -> causative-passive 驚かされる (made to feel amazed).",
+      "驚かせる is active causative (I amaze someone else).",
+      "驚かれる is passive (someone else is surprised by me).",
+      "驚かせている is active causative progressive."
+    ],
+    "cue": [
+      "進歩の速さには",
+      "ばかりだ"
+    ],
+    "tell": "Cause + に + emotional reaction -> 驚かされる (made to be amazed, not 驚かれる).",
+    "lv": 3
+  },
+  {
+    "id": "7-EN-077",
+    "type": "p7",
+    "point": "P3-6",
+    "set": "engine",
+    "s": "資料の内容を確認しましたので、明日の会議で私から報告（　　）。",
+    "en": "I have checked the contents of the materials, so I will humbly take the liberty of reporting on them at tomorrow's meeting.",
+    "c": [
+      "させていただきます",
+      "させられます",
+      "されます",
+      "なさいます"
+    ],
+    "cp": [
+      "P3-6",
+      "P3-6",
+      "P3-6",
+      null
+    ],
+    "why": [
+      "私から + formal business announcement of my own action -> humble causative 〜させていただきます.",
+      "させられます means 'I am forced to report', rude and unnatural in a business update.",
+      "されます is respectful/passive, wrong for your own action (私から).",
+      "なさいます is respectful for a superior's action, never for 私."
+    ],
+    "cue": [
+      "私から"
+    ],
+    "tell": "私から + polite business action -> humble causative 〜させていただきます.",
+    "lv": 2
+  },
+  {
+    "id": "7-EN-078",
+    "type": "p7",
+    "point": "P3-6",
+    "set": "engine",
+    "s": "急な家庭の事情で申し訳ありませんが、本日は早退（　　）。",
+    "en": "I apologize for the sudden family matter, but might I be allowed to leave early today?",
+    "c": [
+      "させていただけないでしょうか",
+      "させられないでしょうか",
+      "していただけないでしょうか",
+      "されていただけないでしょうか"
+    ],
+    "cp": [
+      "P3-6",
+      "P3-6",
+      "P3-7",
+      "P3-6"
+    ],
+    "why": [
+      "Asking permission for MY own action (早退) requires causative + いただける: させていただけないでしょうか.",
+      "させられないでしょうか asks 'can I be forced to leave early?'.",
+      "していただけないでしょうか asks the OTHER person to leave early!",
+      "されていただけないでしょうか is ungrammatical (passive cannot pair with いただく)."
+    ],
+    "cue": [
+      "申し訳ありませんが",
+      "早退"
+    ],
+    "tell": "Permission for MY action -> させていただける (vs していただける = asking THEM to do it).",
+    "lv": 3
+  },
+  {
+    "id": "7-EN-079",
+    "type": "p7",
+    "point": "P3-6",
+    "set": "engine",
+    "s": "退屈な自慢話を2時間も延々と（　　）、すっかり疲れてしまった。",
+    "en": "I was forced to listen to tedious bragging for two straight hours and ended up completely exhausted.",
+    "c": [
+      "聞かされて",
+      "聞かせて",
+      "聞こえて",
+      "聞かれて"
+    ],
+    "cp": [
+      "P3-6",
+      "P3-6",
+      "P3-4",
+      "P3-6"
+    ],
+    "why": [
+      "退屈な自慢話を2時間も -> forced to listen -> shortened causative-passive 聞かされて (from 聞く).",
+      "聞かせて is active causative (I made someone else listen to my story).",
+      "聞こえて is intransitive (takes が, not 自慢話を) and means passively audible.",
+      "聞かれて is plain passive (I was asked a question, or someone overheard me)."
+    ],
+    "cue": [
+      "自慢話を",
+      "2時間も"
+    ],
+    "tell": "Forced to listen (話を + 2時間も) -> 聞かされて (vs 聞かれて = asked/overheard, 聞こえて = audible).",
+    "lv": 3
   }
 ]
