@@ -8,7 +8,7 @@
   const G = window.Sync || null; // gist sync (js/sync.js). Missing means sync stays off.
   // This build. version.json on the site holds the newest; a page left open on an older build stops
   // syncing and reloads itself, so old sync code never runs against newer progress. Bump both together.
-  const APP_VERSION = "2026-12-01.1";
+  const APP_VERSION = "2026-12-10.1";
   const app = document.getElementById("app");
   const KEYS = { state: "n2drill.state.v2", settings: "n2drill.settings.v2", sync: "n2drill.sync.v1", wk: "n2drill.wk.v1", pack: "n2drill.pack.v1" };
   // rlFrom: the day reading and listening join Today. Before it they show as optional blocks.
@@ -178,7 +178,7 @@
   const isR = (q) => q.type[0] === "r"; // r10 to r14
   // Reading notes (content/notes_*.json): the lesson shown after a text's questions.
   const NOTES = D.notes || {};
-  // Final-Week Revision Pack (content/revision_pack.json): separate study area with local checklist/quiz progress.
+  // Mock #3 Revision Pack (content/revision_pack.json): separate study area with local checklist/quiz progress.
   const PACK = D.pack || null;
   const packModById = new Map(((PACK && PACK.modules) || []).map((m) => [m.id, m]));
   const packState = Object.assign({ done: {}, days: {}, checks: {}, tries: {}, engineDays: {}, engineMiss: {} }, load(KEYS.pack) || {});
@@ -245,6 +245,11 @@
   const lstatus = (it) => S.status(state.listen[it.type === "l5" ? `${it.id}#1` : it.id], S.TARGET[it.type]);
 
   const today = () => S.dayStr(new Date());
+  // The exam the countdown aims at: the date set in Settings while it is still ahead, otherwise the next JLPT
+  // (first Sunday of July or December). So a sat exam never leaves the header on "passed".
+  const examDay = () => (settings.examDate && settings.examDate >= today() ? settings.examDate : S.nextExam());
+  // The revision pack was built for one exam (PACK.summary.exam); its banner and day plan stop after it.
+  const packLive = () => !!PACK && today() <= PACK.summary.exam;
   const status = (id) => S.status(state.points[id]);
   const kstatus = (k) => S.status(state.kanji[k], S.TARGET.kr);
   const vstatus = (q) => S.status(state.vocab[q.id], S.TARGET[q.type]);
@@ -472,7 +477,7 @@
   }
 
   function header() {
-    const exam = settings.examDate || S.nextExam();
+    const exam = examDay();
     const days = exam ? S.daysBetween(today(), exam) : null;
     return `<header class="top">
       <button class="brand" data-act="nav" data-to="home"><h1>N2 文法ドリル</h1><small>pick the right form, fast</small></button>
@@ -636,7 +641,7 @@
         </div>
       </div>`;
     })();
-    const packCard = PACK
+    const packCard = packLive()
       ? (() => {
           const doneMods = PACK.modules.filter((m) => packState.done[m.id]).length;
           const totalChecks = PACK.modules.reduce((a, m) => a + m.quiz.length, 0);
@@ -728,7 +733,7 @@
       ? `<p class="muted small">${LALL.length - noAudio} of ${LALL.length} listening items have their recording so far. The rest appear here as their recordings are made${lFull ? "" : ", and the timed listening section appears once a whole section has audio"}.</p>`
       : "";
     const packRow = PACK
-      ? section("Final-Week Revision Pack", row("nav", PACK.title, `${PACK.modules.length} N3/N2 deep-dive modules + all ${PACK.autopsy.items.length} Mock #3 misses with Self-Test`, 'data-to="pack"'))
+      ? section("Revision pack", row("nav", PACK.title, `${PACK.modules.length} N3/N2 deep-dive modules + all ${PACK.autopsy.items.length} Mock #3 misses with Self-Test`, 'data-to="pack"'))
       : "";
     return `${header()}
       <h2>Practice</h2>
@@ -972,7 +977,7 @@
       );
     const days14 = Array.from({ length: 14 }, (_, i) => dayTotal(S.addDays(t, i - 13)));
     const week = days14.slice(7).reduce((a, x) => ({ n: a.n + x.n, right: a.right + x.right, secs: a.secs + x.secs }), { n: 0, right: 0, secs: 0 });
-    const exam = settings.examDate || S.nextExam();
+    const exam = examDay();
     const left = exam ? S.daysBetween(t, exam) : null;
 
     const cov = covered();
@@ -1131,7 +1136,7 @@
     document.body.appendChild(el);
   }
 
-  // ---------- Final-Week Revision Pack (#/pack) ----------
+  // ---------- Mock #3 Revision Pack (#/pack) ----------
   function packLinkBtn(ln) {
     const attrs = [];
     if (ln.to) attrs.push(`data-to="${esc(ln.to)}"`);
@@ -1200,7 +1205,7 @@
         </div>
         <p class="muted small" style="margin:0 0 8px">${esc(P.summary.paper)}</p>
         <div class="pack-grid">${scores}</div>
-        <h3 style="margin:10px 0 4px">How to cross 90 / 180 in 7 days</h3>
+        <h3 style="margin:10px 0 4px">How to cross 90 / 180</h3>
         <ol class="tiplist small">${levers}</ol>
       </div>
 
@@ -1224,9 +1229,9 @@
       <p class="muted small" style="margin:0 0 8px">Each module teaches the rule deeply, maps it to your Mock #3 miss, and ends with an interactive exam-style check.</p>
       <div class="list">${modRows}</div>
 
-      <div class="lesson-h" style="margin-top:18px">6-Day Countdown Plan (Mon 30 Nov → Sat 5 Dec)</div>
+      ${packLive() ? `<div class="lesson-h" style="margin-top:18px">6-Day Countdown Plan (Mon 30 Nov → Sat 5 Dec)</div>
       <p class="muted small" style="margin:0 0 8px">Tick off each day as you finish it. Stored locally on this device.</p>
-      ${days}`;
+      ${days}` : ""}`;
   }
 
   function viewPackModule(m) {
@@ -3291,7 +3296,7 @@
         <div class="field"><label for="s-eink">E-ink mode<small>Black on white, no animation, no ticking clock. For Boox and similar screens.</small></label><input id="s-eink" type="checkbox" ${settings.eink ? "checked" : ""} data-set="eink"></div>
         <div class="field"><label for="s-sound">Sound on answer</label><input id="s-sound" type="checkbox" ${settings.sound ? "checked" : ""} data-set="sound"></div>
         <div class="field"><label for="s-pause">Pause after a miss<small>Next waits this long after a wrong answer, so a quick Enter cannot skip the reason.</small></label><select id="s-pause" data-set="missPause" data-num>${PAUSES.map(([ms, label]) => `<option value="${ms}" ${Number(settings.missPause) === ms ? "selected" : ""}>${label}</option>`).join("")}</select></div>
-        <div class="field"><label for="s-exam">Exam date<small>Empty means the next JLPT${exam ? ` (${esc(fmtDate(exam))})` : ""}.</small></label><input id="s-exam" type="date" value="${esc(settings.examDate)}" data-set="examDate"></div>
+        <div class="field"><label for="s-exam">Exam date<small>Empty or past means the next JLPT${exam ? ` (${esc(fmtDate(exam))})` : ""}.</small></label><input id="s-exam" type="date" value="${esc(settings.examDate && settings.examDate >= today() ? settings.examDate : "")}" data-set="examDate"></div>
       </div>
       ${K.length ? `<div class="card"><h3>Kanji gap</h3>
         <div class="field"><label for="s-wk">My WaniKani level<small>Kanji WaniKani teaches at or below this level are not introduced. The list starts at level 28, so 27 or lower means all of it.</small></label><input id="s-wk" type="number" min="0" max="60" value="${settings.wk}" data-set="wk"></div>
