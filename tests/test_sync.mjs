@@ -430,3 +430,75 @@ test("both files load as classic scripts and expose window.SRS and window.Sync",
   assert.equal(typeof ctx.Sync.gistClient, "function");
   assert.equal(ctx.Sync.FILE, FILE);
 });
+
+// ---------- Shiori's reading log ----------
+
+const { SHIORI_FILE, shioriMinutes } = Sync;
+const shioriLog = (devices) => ({ app: "shiori", kind: "reading-log", v: 1, devices });
+
+test("read also hands over Shiori's reading log when the gist has one", async () => {
+  const data = { app: "n2-grammar-drill", v: 1, state: S.emptyState() };
+  const log = shioriLog({ boox: { name: "Boox", updated: 1, days: { "2026-12-10": { min: 30, s: { S1: 1800 } } } } });
+  const fetch = fakeFetch(() =>
+    reply({ id: "abc", history: [{ version: "v1" }], files: { [FILE]: { content: JSON.stringify(data) }, [SHIORI_FILE]: { content: JSON.stringify(log) } } })
+  );
+  const got = await gistClient({ token: TOKEN, fetch }).read("abc");
+  assert.deepEqual(got.data, data, "progress is read exactly as before");
+  assert.deepEqual(got.shiori, log);
+});
+
+test("a damaged Shiori log never breaks the read of progress", async () => {
+  const data = { app: "n2-grammar-drill", v: 1, state: S.emptyState() };
+  const fetch = fakeFetch(() => reply({ id: "abc", files: { [FILE]: { content: JSON.stringify(data) }, [SHIORI_FILE]: { content: "{not json" } } }));
+  const got = await gistClient({ token: TOKEN, fetch }).read("abc");
+  assert.deepEqual(got.data, data);
+  assert.equal(got.shiori, null);
+  assert.equal(shioriMinutes(got.shiori), null);
+});
+
+test("a truncated Shiori log is read from raw_url, and a failed raw read is just null", async () => {
+  const data = { app: "n2-grammar-drill", v: 1, state: S.emptyState() };
+  const log = shioriLog({ p: { days: { "2026-12-09": { min: 12 } } } });
+  const raw = "https://gist.githubusercontent.com/learner/abc/raw/x/" + SHIORI_FILE;
+  for (const rawOk of [true, false]) {
+    const fetch = fakeFetch((url) => {
+      if (url === raw) return rawOk ? reply(JSON.stringify(log)) : reply("", 500);
+      return reply({ id: "abc", files: { [FILE]: { content: JSON.stringify(data) }, [SHIORI_FILE]: { content: "{", truncated: true, raw_url: raw } } });
+    });
+    const got = await gistClient({ token: TOKEN, fetch }).read("abc");
+    assert.deepEqual(got.data, data);
+    assert.deepEqual(got.shiori, rawOk ? log : null);
+  }
+});
+
+test("a gist without a Shiori log reads as before, with no shiori key", async () => {
+  const fetch = fakeFetch(() => reply({ id: "abc", files: { [FILE]: { content: "{}" } } }));
+  const got = await gistClient({ token: TOKEN, fetch }).read("abc");
+  assert.equal("shiori" in got, false);
+});
+
+test("shioriMinutes sums devices per day and counts a session synced to two devices once", () => {
+  const log = shioriLog({
+    boox: { days: { "2026-12-10": { min: 30, s: { S1: 1200, S2: 600 } } } },
+    // The phone got S1 through Hoshi's statistics sync, and read S3 itself.
+    phone: { days: { "2026-12-10": { min: 25, s: { S1: 1200, S3: 300 } } } },
+    // An entry without session detail adds its minutes as they are.
+    old: { days: { "2026-12-10": { min: 4 }, "2026-12-09": { min: 6 } } },
+  });
+  const m = shioriMinutes(log);
+  assert.equal(Math.round(m["2026-12-10"] * 1e6) / 1e6, 20 + 10 + 5 + 4);
+  assert.equal(m["2026-12-09"], 6);
+});
+
+test("shioriMinutes refuses anything that is not a Shiori reading log and skips junk inside one", () => {
+  for (const bad of [null, undefined, "x", 5, {}, { app: "shiori", kind: "captures" }, { app: "n2-grammar-drill", state: {} }]) assert.equal(shioriMinutes(bad), null);
+  const m = shioriMinutes(
+    shioriLog({
+      a: { days: { "not-a-day": { min: 50 }, "2026-12-10": { min: -5 }, "2026-12-11": { min: "9" }, "2026-12-12": null, "2026-12-13": { s: { X: "60", Y: 120 } } } },
+      b: null,
+      c: { days: "nope" },
+    })
+  );
+  assert.deepEqual(m, { "2026-12-13": 2 });
+  assert.deepEqual(shioriMinutes(shioriLog(undefined)), {});
+});

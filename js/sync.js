@@ -10,6 +10,9 @@
   else root.Sync = api;
 })(typeof self !== "undefined" ? self : this, function () {
   const FILE = "n2-drill-progress.json";
+  // Written by Shiori (the Android reader) into the same gist: reading minutes per device and day.
+  // Read only, never written here, and never merged into progress. See shioriMinutes.
+  const SHIORI_FILE = "shiori-reading-log.json";
   const APP = "n2-grammar-drill";
   const API = "https://api.github.com";
 
@@ -95,9 +98,21 @@
       // the gist version they came from and when GitHub last changed the gist (ISO time, GitHub's clock).
       // The API cuts files over about 1 MB short and marks them `truncated`; the raw URL (no token
       // needed) has the whole file. `?_=` makes every read a new address, so no cache can answer it.
+      // When the gist also holds Shiori's reading log, `shiori` is its parsed contents, or null if it
+      // could not be read. A bad log never fails the read: it must not stop progress from syncing.
       async read(id) {
         const gist = await api("GET", `/gists/${encodeURIComponent(id)}?_=${Date.now()}`);
-        return { data: await fileOf(gist), version: versionsOf(gist)[0] || "", updated: (gist && gist.updated_at) || "" };
+        const got = { data: await fileOf(gist), version: versionsOf(gist)[0] || "", updated: (gist && gist.updated_at) || "" };
+        const log = gist && gist.files && gist.files[SHIORI_FILE];
+        if (log) {
+          try {
+            const file = log.truncated && log.raw_url ? await send(log.raw_url, { method: "GET" }) : { status: 200, text: log.content };
+            got.shiori = parse(file);
+          } catch (e) {
+            got.shiori = null;
+          }
+        }
+        return got;
       },
       // The contents of FILE as it was at one earlier version of the gist, or null.
       async readVersion(id, version) {
@@ -171,8 +186,39 @@
     return s;
   }
 
+  // Minutes read in Shiori per day, `{ "YYYY-MM-DD": minutes }`, from its reading log, or null when
+  // the log is not one. The log holds, per device and day, `min` and (usually) `s`: seconds per Hoshi
+  // reading session. Hoshi can sync its statistics between devices, so two devices may list the same
+  // session: each session id counts once (its longest copy). Days without `s` add their `min`.
+  function shioriMinutes(log) {
+    if (!log || typeof log !== "object" || log.app !== "shiori" || log.kind !== "reading-log") return null;
+    const devices = log.devices && typeof log.devices === "object" ? Object.values(log.devices) : [];
+    const num = (x) => (typeof x === "number" && Number.isFinite(x) && x > 0 ? x : 0);
+    const isDay = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d);
+    const sessions = new Map(); // id -> [day, seconds]
+    const out = {};
+    for (const dev of devices) {
+      const days = dev && dev.days && typeof dev.days === "object" ? dev.days : {};
+      for (const [day, e] of Object.entries(days)) {
+        if (!isDay(day) || !e || typeof e !== "object") continue;
+        const s = e.s && typeof e.s === "object" ? Object.entries(e.s) : [];
+        if (!s.length) {
+          if (num(e.min)) out[day] = (out[day] || 0) + num(e.min);
+          continue;
+        }
+        for (const [sid, secs] of s) {
+          const prev = sessions.get(sid);
+          const v = num(secs);
+          if (!prev || v > prev[1] || (v === prev[1] && day < prev[0])) sessions.set(sid, [day, v]);
+        }
+      }
+    }
+    for (const [day, secs] of sessions.values()) if (secs) out[day] = (out[day] || 0) + secs / 60;
+    return out;
+  }
+
   // A remote the app can merge with: this app's payload with progress in it.
   const usable = (remote) => !!(remote && remote.app === APP && remote.state && typeof remote.state === "object");
 
-  return { FILE, gistClient, stableStringify, mergePayload, missedVersions, migrateSettings, usable };
+  return { FILE, SHIORI_FILE, gistClient, stableStringify, mergePayload, missedVersions, migrateSettings, usable, shioriMinutes };
 });

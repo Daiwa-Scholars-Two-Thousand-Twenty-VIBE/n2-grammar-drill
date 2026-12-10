@@ -155,6 +155,7 @@ Outside a timed section, every text is a small lesson in three steps. A timed se
 - **Hours of Japanese** (Progress): the weekly goal is 18 hours. Time in the drill counts by itself (answer time, plus audio heard), and lesson videos log their own time. Log the rest by hand: immersion, tutor lessons, the textbook, mock papers. The table shows the last four weeks.
 - **Mock papers** (Progress): log each full mock as scaled scores out of 60 for 言語知識, 読解 and 聴解. The table marks a pass (90 of 180 and at least 19 in each section).
 - Both sync between devices like everything else. A deleted entry stays as a marked row so the deletion syncs too.
+- **Shiori reading** (Progress): reading time in Shiori (the Android reader on the Boox, books and manga) counts by itself once Shiori's **Settings → Advanced → Study Sync** has the same gist token. Shiori writes its own file, `shiori-reading-log.json`, into this gist; the drill only reads it at each sync and shows it as a separate **Shiori** column. It is kept apart from your progress (browser key `n2drill.shiori.v1`), never written back, and a session Shiori reports from two devices counts once. A missing or damaged Shiori file never stops a sync; the last good numbers stay. Do not log that reading again by hand.
 
 ## The Anki deck
 
@@ -201,6 +202,7 @@ How it behaves:
 - Nothing is lost whichever device syncs first. For each item, the copy that has seen it more wins (on a tie, the later last answer, then the earlier due date). Day logs and mix-up counts keep the larger number. Settings go to whichever device changed them last.
 - A full reset on one device stamps the progress with a `reset` time. Your other devices adopt the reset instead of merging the old progress back in.
 - The token stays in that browser's local storage (key `n2drill.sync.v1`) and is never synced.
+- Shiori (the Android reader) can use the same gist. It writes only its own files (`shiori-reading-log.json`, `shiori-captures.json`) and never touches `n2-drill-progress.json`; the drill writes only its file. A Shiori write landing between the drill's read and write shows up as a missed version; folding it in changes nothing, so the drill moves on.
 - On the Vercel copy, sync calls go through the site's own relay (`api/gh.mjs`) instead of straight to GitHub. See below.
 
 Security: pages on the same github.io address share one browser storage, so any other page you host there could read the token. That is why the token should have **only the `gist` scope**: it can then reach your gists and nothing else. Set an expiry date, and revoke the token at github.com/settings/tokens if you lose a device. A secret gist is not encrypted: anyone who has its link can read it. It holds your study progress, never the token.

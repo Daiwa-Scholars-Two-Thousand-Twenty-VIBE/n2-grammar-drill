@@ -8,9 +8,9 @@
   const G = window.Sync || null; // gist sync (js/sync.js). Missing means sync stays off.
   // This build. version.json on the site holds the newest; a page left open on an older build stops
   // syncing and reloads itself, so old sync code never runs against newer progress. Bump both together.
-  const APP_VERSION = "2026-12-10.1";
+  const APP_VERSION = "2026-12-10.2";
   const app = document.getElementById("app");
-  const KEYS = { state: "n2drill.state.v2", settings: "n2drill.settings.v2", sync: "n2drill.sync.v1", wk: "n2drill.wk.v1", pack: "n2drill.pack.v1" };
+  const KEYS = { state: "n2drill.state.v2", settings: "n2drill.settings.v2", sync: "n2drill.sync.v1", wk: "n2drill.wk.v1", pack: "n2drill.pack.v1", shiori: "n2drill.shiori.v1" };
   // rlFrom: the day reading and listening join Today. Before it they show as optional blocks.
   const DEFAULTS = { upto: "all", size: 20, newPerDay: 12, maxReviews: 40, timer: true, eink: false, sound: false, missPause: 1500, examDate: "", wk: 27, kNew: 10, kSize: 30, vNew: 10, vSize: 20, rlFrom: "2026-11-16", lDaily: 8 };
   // Seconds the real paper allows, roughly: 問題7 and 問題8 per item, 問題9 per passage, vocab per item,
@@ -127,6 +127,18 @@
   // that is a stale copy and must never be merged and written back.
   const sync = Object.assign({ token: "", gist: "", login: "", last: 0, reset: 0, seenAt: "" }, load(KEYS.sync) || {});
   const saveSync = () => save(KEYS.sync, sync);
+  // Minutes read in Shiori (the Android reader) per day, taken from its reading log in the gist at
+  // each sync. Kept apart from `state`: it is never written back, so it can never be counted twice.
+  // `at` is when it was last read. A log that cannot be read leaves the last good copy in place.
+  const shiori = Object.assign({ days: {}, at: 0 }, load(KEYS.shiori) || {});
+  function takeShiori(log) {
+    const days = G && G.shioriMinutes ? G.shioriMinutes(log) : null;
+    if (!days) return false;
+    const changed = G.stableStringify(days) !== G.stableStringify(shiori.days || {});
+    Object.assign(shiori, { days, at: Date.now() });
+    save(KEYS.shiori, shiori);
+    return changed;
+  }
 
   // ---------- indexes ----------
   const pointById = new Map(D.points.map((p) => [p.id, p]));
@@ -847,31 +859,37 @@
       <p class="small muted">${w.n ? `This week: ${w.n} answered, ${pct(w.right, w.n)} right. ` : ""}"To answer" is the usual time from the end of the audio to your answer. The paper gives about 12 seconds, 8 for 問題4.</p></div>`;
   }
 
-  // Minutes a day: answer time in the drill (plus the audio heard) and time logged by hand.
+  // Minutes a day: answer time in the drill (plus the audio heard), time logged by hand, and
+  // reading in Shiori (from its own file in the gist, see `shiori`).
   function minutesOn(d) {
     const drill = [state.days, state.kdays, state.vdays, state.rdays, state.ldays].reduce((a, l) => a + ((l[d] || {}).secs || 0), 0) / 60;
     const logged = Object.values(state.hours || {}).filter((e) => !e.del && e.d === d).reduce((a, e) => a + e.min, 0);
-    return { drill, logged };
+    const read = Number((shiori.days || {})[d]) || 0;
+    return { drill, logged, shiori: read > 0 ? read : 0 };
   }
   function weekHours(end) {
     let drill = 0;
     let logged = 0;
+    let read = 0;
     for (let i = 0; i < 7; i++) {
       const m = minutesOn(S.addDays(end, -i));
       drill += m.drill;
       logged += m.logged;
+      read += m.shiori;
     }
-    return { drill: drill / 60, logged: logged / 60, total: (drill + logged) / 60 };
+    return { drill: drill / 60, logged: logged / 60, shiori: read / 60, total: (drill + logged + read) / 60 };
   }
   const hrs = (h) => (h >= 10 ? Math.round(h) : h.toFixed(1));
 
   function hoursCard() {
     const t = today();
+    // The Shiori column shows once Shiori has sent any reading time.
+    const withShiori = Object.keys(shiori.days || {}).length > 0;
     const rows = [0, 1, 2, 3]
       .map((k) => {
         const end = S.addDays(t, -7 * k);
         const w = weekHours(end);
-        return `<tr><td>${k ? `to ${esc(fmtDate(end))}` : "Last 7 days"}</td><td>${hrs(w.drill)}</td><td>${hrs(w.logged)}</td><td><b>${hrs(w.total)}</b> / ${WEEK_GOAL}</td></tr>`;
+        return `<tr><td>${k ? `to ${esc(fmtDate(end))}` : "Last 7 days"}</td><td>${hrs(w.drill)}</td><td>${hrs(w.logged)}</td>${withShiori ? `<td>${hrs(w.shiori)}</td>` : ""}<td><b>${hrs(w.total)}</b> / ${WEEK_GOAL}</td></tr>`;
       })
       .join("");
     const recent = Object.entries(state.hours || {})
@@ -881,8 +899,9 @@
       .join("");
     const cats = Object.entries(HOUR_CATS).filter(([k]) => k !== "video").map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("");
     return `<div class="card" id="hours-card"><h3>Hours of Japanese</h3>
-      <p class="small muted">The goal is ${WEEK_GOAL} hours a week. Drill time counts by itself (answer time and audio), and lesson videos log themselves. Log the rest: immersion, tutors, the textbook, mocks.</p>
-      <table class="mini"><thead><tr><th>Week</th><th>Drill</th><th>Logged</th><th>Total</th></tr></thead><tbody>${rows}</tbody></table>
+      <p class="small muted">The goal is ${WEEK_GOAL} hours a week. Drill time counts by itself (answer time and audio), lesson videos log themselves, and so does reading in Shiori once its Study Sync is on. Log the rest: immersion, tutors, the textbook, mocks.</p>
+      <table class="mini"><thead><tr><th>Week</th><th>Drill</th><th>Logged</th>${withShiori ? "<th>Shiori</th>" : ""}<th>Total</th></tr></thead><tbody>${rows}</tbody></table>
+      ${withShiori ? `<p class="small muted">Shiori reading: ${hrs(weekHours(t).shiori)} h in the last 7 days, read from Shiori's log at the last sync (${esc(ago(shiori.at))}). It counts by itself, so do not log that reading again.</p>` : ""}
       <div class="hform">
         <select id="h-cat" aria-label="What">${cats}</select>
         <input id="h-min" type="number" min="5" max="600" step="5" value="30" aria-label="Minutes">
@@ -3526,6 +3545,8 @@
     if (!confirm("Turn off sync on this device? Progress here stays. The gist and your other devices are not changed.")) return;
     Object.assign(sync, { token: "", gist: "", login: "", last: 0, seenAt: "" });
     saveSync();
+    Object.assign(shiori, { days: {}, at: 0 });
+    save(KEYS.shiori, shiori);
     clearTimeout(syncTimer);
     syncErr = "";
     syncRefused = false;
@@ -3635,6 +3656,10 @@
           if (id) got = await gh.read(id);
         }
         if (got) ({ data: remote, version: base } = got);
+        // Shiori's reading log rides along on the same read. Its problems never stop the sync.
+        try {
+          if (got && got.shiori !== undefined && takeShiori(got.shiori)) changed = true;
+        } catch (e) {}
         // A gist that is there but holds no usable progress is never written over: that would replace
         // every other device's work with this one's. Stop and say so instead.
         if (id && !G.usable(remote)) throw Object.assign(new Error("GitHub sent back no progress, so nothing was written. Try Sync now in a minute"), { status: -1 });
