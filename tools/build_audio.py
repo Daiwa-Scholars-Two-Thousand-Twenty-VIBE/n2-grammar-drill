@@ -43,7 +43,7 @@ CACHE = os.path.join(ROOT, "tools", ".audio_cache")
 MANIFEST = os.path.join(CONTENT, "audio.json")
 
 TTS_MODEL = "gemini-3.8-flash-tts"
-ASR_MODEL = "gemini-2.5-flash"
+ASR_MODEL = "gemini-4-hydrogen"
 API = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
 OR_API = "https://openrouter.ai/api/v1"  # same Gemini models, named "google/<model>"
 RATE = 24000  # the model returns 24 kHz, 16-bit mono
@@ -278,12 +278,12 @@ def transcribe(path):
             "model": "google/" + ASR_MODEL,
             "messages": [{"role": "user", "content": [{"type": "input_audio", "input_audio": {"data": data, "format": "m4a"}}, {"type": "text", "text": ASK}]}],
             "temperature": 0,
-            "reasoning": {"enabled": False},
+            "reasoning": {"effort": "low"},
         }
         return json.loads(call_or("/chat/completions", body))["choices"][0]["message"]["content"]
     body = {
         "contents": [{"role": "user", "parts": [{"inlineData": {"mimeType": "audio/mp4", "data": data}}, {"text": ASK}]}],
-        "generationConfig": {"temperature": 0, "thinkingConfig": {"thinkingBudget": 0}},
+        "generationConfig": {"temperature": 0, "thinkingConfig": {"thinkingLevel": "low"}},
     }
     return call(body, model=ASR_MODEL)["candidates"][0]["content"]["parts"][0]["text"]
 
